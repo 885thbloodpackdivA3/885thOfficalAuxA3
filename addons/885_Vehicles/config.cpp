@@ -1429,7 +1429,7 @@ class CfgVehicles
 	class 3AS_ARC_170_Base: Plane_Fighter_03_dynamicLoadout_base_F
 	{
 		class UserActions;
-		class MFD;	// 3AS HUD - arc170_hud.hpp extends it (class MFD: MFD)
+		#include "arc170_hud_base.hpp"	// 3AS HUD skeleton - arc170_hud.hpp extends it
 	};
 	class 885th_ARC170_Base: 3AS_ARC_170_Base
 	{
