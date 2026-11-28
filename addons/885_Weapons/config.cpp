@@ -430,9 +430,9 @@ class CfgRecoils
 	// DC-15X Heavy Sniper: .50-cal style shove that takes a moment to settle (close to vanilla GM6 Lynx)
 	class 885_recoil_DC15X_Heavy : 885_recoil_DC15X
 	{
-		muzzleOuter[] = {0.4, 3.2, 0.5, 0.35};
+		muzzleOuter[] = {0, 3.2, 0.5, 0.35};   // no fixed sideways kick (was 0.4 = walked the aim right every shot); random wobble kept
 		kickBack[] = {0.08, 0.1};
-		permanent = 0.1;
+		permanent = 0;                         // returns to centre (was 0.1 = 10% of each kick stayed, stacking the drift)
 		temporary = 0.01;
 	};
 	class 885_recoil_DC17 : recoil_default
@@ -5437,9 +5437,9 @@ class CfgAmmo
 		airLock=1;
 		warheadName="AP";
 		aiAmmoUsageFlags=64;
-		typicalSpeed=880;                           
-		caliber=7.4;                                  
-		coefGravity=0.3;                                
+		typicalSpeed=880;
+		caliber=7.4;
+		coefGravity=1;                    // must stay 1 so zeroing matches (see Sniper_Standard)
 		model="\3AS\3AS_Weapons\Data\tracer_blue.p3d";
 		tracerScale=1.55;
 		airFriction=-0.00010500001;
