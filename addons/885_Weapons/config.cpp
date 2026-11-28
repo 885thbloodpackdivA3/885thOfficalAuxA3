@@ -5056,7 +5056,11 @@ class CfgAmmo
 		cost=5;
 		airLock=1;
 		caliber=4.48;
-		coefGravity=0.02;            // BF2-style ruler-flat bolt
+		// Real gravity on purpose. The engine works out scope zeroing as if coefGravity were 1, so a reduced value
+		// (it was 0.02) makes every shot land high by the drop the zeroing "corrected" for (~0.2 m at a 200 m zero,
+		// ~1.2 m at 500 m, ~4.8 m at 1000 m) and the rifle can't hit. At 1000 m/s the bolt is still very flat,
+		// and with the scope zeroed to the range (rangefinder readout) it hits the crosshair.
+		coefGravity=1;
 		typicalSpeed=1000;
 		model="\3AS\3AS_Weapons\Data\tracer_blue.p3d";
 		tracerScale=2.24;
@@ -5093,9 +5097,9 @@ class CfgAmmo
 		cost=6.5;                               
 		airLock=1;
 		caliber=6;
-		coefGravity=0.050000001;
-		deflecting=0;                               
-		typicalSpeed=815;                             
+		coefGravity=1;                    // must stay 1 so zeroing matches (see Sniper_Standard)
+		deflecting=0;
+		typicalSpeed=815;                           
 		model="\3AS\3AS_Weapons\Data\tracer_blue.p3d";
 		tracerScale=2.4;
 		airFriction=-0.000095000005;                    
@@ -5121,7 +5125,7 @@ class CfgAmmo
 		hit=75;                     // WBK B2 (300 health): 4 hits
 		caliber=2;                  // ~33 mm RHA at 1100 m/s (.50 ball class)
 		typicalSpeed=1100;
-		coefGravity=0.03;           // very little drop
+		coefGravity=1;              // must stay 1 so zeroing matches (see Sniper_Standard); 1100 m/s keeps it flat
 		airFriction=-0.00006;       // holds its speed at range
 		audibleFire=150;
 		dangerRadiusBulletClose=16;
@@ -5152,7 +5156,7 @@ class CfgAmmo
 		warheadName="AP";
 		aiAmmoUsageFlags="64 + 128 + 256 + 512";
 		typicalSpeed=2000;          // near-instant: reads as a beam, not a bolt
-		coefGravity=0;              // dead straight, no drop
+		coefGravity=1;              // must stay 1 so zeroing matches (see Sniper_Standard); ~1.2 m drop at 1 km, zeroing takes it out
 		airFriction=0;
 		audibleFire=220;
 		visibleFire=8;
