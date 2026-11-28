@@ -4,12 +4,81 @@ class CfgPatches
 	class 885th_ATRT
 	{
 		author = "885th Bloodpack Division";
-		requiredAddons[] = {"A3_Weapons_F", "ls_animations", "ls_weapons_atrt", "ls_vehicles_atrt", "3AS_Weapons"};
+		requiredAddons[] = {"A3_Weapons_F", "ls_animations", "ls_weapons_atrt", "ls_vehicles_atrt", "3AS_Weapons", "885th_Armor"};
 		requiredVersion = 0.1;
 		units[] = {"885th_ATRT"};
-		weapons[] = {"885th_ATRT_Cannon"};
+		weapons[] = {"885th_ATRT_Cannon", "885th_ARC_Rangefinder"};
 		magazines[] = {"885th_ATRT_Cannon_Mag", "885th_ATRT_Launcher_Mag"};
 		ammo[] = {"885th_ATRT_Laser_Bolt", "885th_ATRT_Mortar_HE"};
+	};
+};
+
+// ---- AT-RT Sensor Suite (scripts in ATRT\sensors, sounds in ATRT\sounds) ----
+class CfgFunctions
+{
+	class BPD
+	{
+		class atrtSensors
+		{
+			file = "885_Vehicles\ATRT\sensors";
+			class atrtSensorSettings { preInit = 1; };
+			class atrtSensorInit { postInit = 1; };
+			class atrtSensorGetATRT {};
+			class arcRangefinderGet {};
+			class sensorSource {};
+			class atrtSensorIcons {};
+			class atrtSensorUse {};
+			class atrtSensorAddContacts {};
+			class atrtSensorFeedback {};
+			class atrtSensorDraw {};
+			class atrtSensorRadar {};
+		};
+	};
+};
+
+class CfgSounds
+{
+	class BPD_ATRT_SensorPulse
+	{
+		name = "BPD_ATRT_SensorPulse";
+		sound[] = {"\885_Vehicles\ATRT\sounds\atrt_pulse.wav", 0.8, 1};
+		titles[] = {};
+	};
+	class BPD_ATRT_SensorComplete
+	{
+		name = "BPD_ATRT_SensorComplete";
+		sound[] = {"\885_Vehicles\ATRT\sounds\atrt_complete.wav", 0.8, 1};
+		titles[] = {};
+	};
+	class BPD_ATRT_SensorFail
+	{
+		name = "BPD_ATRT_SensorFail";
+		sound[] = {"\885_Vehicles\ATRT\sounds\atrt_fail.wav", 0.8, 1};
+		titles[] = {};
+	};
+};
+
+class RscTitles
+{
+	// Empty shell - fn_atrtSensorRadar.sqf builds the controls with ctrlCreate.
+	class BPD_ATRT_Radar
+	{
+		idd = -1;
+		duration = 1e+011;
+		fadeIn = 0;
+		fadeOut = 0;
+		movingEnable = 0;
+		onLoad = "uiNamespace setVariable ['BPD_ATRT_RadarDisplay', _this select 0]";
+		onUnload = "uiNamespace setVariable ['BPD_ATRT_RadarDisplay', displayNull]";
+		controls[] = {};
+	};
+};
+
+class CfgRemoteExec
+{
+	class Functions
+	{
+		class BPD_fnc_atrtSensorAddContacts { allowedTargets = 0; };
 	};
 };
 
@@ -93,6 +162,19 @@ class CfgMagazines
 
 class CfgWeapons
 {
+	// ARC Rangefinder - Officer Rangefinder kit (885_Armor); wearing it unlocks the
+	// ARC forward scan (sensors\, ACE self-interact or Ctrl+Shift+5). Lives here, not
+	// in 885_Armor, so the sensor system ships in one PBO.
+	class 885th_Officer_Rangefinder;
+	class 885th_ARC_Rangefinder : 885th_Officer_Rangefinder
+	{
+		author = "885th Bloodpack Division + IDA Devs";
+		scope = 2;
+		scopeArsenal = 2;
+		displayName = "[885th] ARC Rangefinder";
+		descriptionShort = "ARC rangefinder with a short-range forward threat scan.";
+	};
+
 	class UGL_F;
 	class ls_weapon_atrt_base;
 	class ls_weapon_atrt_laserCannon_base : ls_weapon_atrt_base
@@ -110,6 +192,7 @@ class CfgWeapons
 		baseWeapon = "885th_ATRT_Cannon";
 		magazines[] = {"885th_ATRT_Cannon_Mag"};
 		muzzles[] = {"this", "885th_ATRT_Launcher"};
+		cursorAim = "arifle";	// cross instead of LS's "gl" circle; still drawn where the gun points. Mortar muzzle keeps its circle.
 
 		class FullAuto : FullAuto
 		{

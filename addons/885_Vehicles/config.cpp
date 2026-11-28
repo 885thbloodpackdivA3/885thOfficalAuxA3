@@ -3903,3 +3903,38 @@ class RscTitles
 		};
 	};
 };
+
+// --- ARC-170 deflector shields / power routing / engine boost (scripts\arc170) ---
+// Restored: this block was dropped when the ARC-170 and LAAT jump light branches
+// were merged (both appended here). Without it no arc170 script ever runs.
+class Extended_PreInit_EventHandlers
+{
+	class 885th_ARC170_PreInit
+	{
+		init = "call compile preprocessFileLineNumbers '\885_Vehicles\scripts\arc170\XEH_preInit.sqf'";
+	};
+};
+class Extended_PostInit_EventHandlers
+{
+	class 885th_ARC170_PostInit
+	{
+		init = "call compile preprocessFileLineNumbers '\885_Vehicles\scripts\arc170\XEH_postInit.sqf'";
+	};
+};
+class Extended_Init_EventHandlers
+{
+	class 885th_ARC170
+	{
+		class 885th_ARC170_Shields
+		{
+			init = "[_this select 0] call BPD_fnc_arcInit";
+		};
+	};
+	class 885th_VWING
+	{
+		class 885th_VWING_Repair
+		{
+			init = "[_this select 0] call BPD_fnc_vwingInit";
+		};
+	};
+};
