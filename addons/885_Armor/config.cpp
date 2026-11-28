@@ -74,6 +74,7 @@ class Cfgpatches
 			"885th_Sunshine_P2_Helm",
 			"885th_Stormer_P2_Helmet",
 			"885th_Charge_P2_Helm",
+			"885th_Cutler_P2_Helm",
 			"885th_Wrath_P2_Helmet",
 			"885th_Recruit_P2_Helm",
 			"885th_Nightfall_P2_Helmet",
@@ -970,6 +971,22 @@ class CfgWeapons
 			"",
             "885_Armor\885_Armor\Customs\Charge\P2_Helmet_Visor.rvmat",
         };
+	};
+	class 885th_Cutler_P2_Helm: 885th_P2_V2_Helmet
+	{
+		author="885th Bloodpack Division";
+		displayName="[885th] Cutler's P2 Helmet";
+		hiddenselections[]=
+		{
+			"Camo",
+			"visor"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"885_Armor\885_Armor\Customs\Cutler\885th_Cutler_P2_Helm_co.paa",
+			"885_Armor\885_Armor\Customs\Cutler\885th_Cutler_P2_Helm_co.paa"
+		};
+		// no custom rvmat shipped - inherits the IDA P2 helmet/visor materials from 885th_P2_V2_Helmet
 	};
 	class 885th_Drip_P2_Helm: H_HelmetO_ViperSP_hex_F
 	{
@@ -4046,6 +4063,18 @@ class CfgWeapons
 		{
 			uniformModel = "";
 			uniformClass = "885th_Maverick_Trooper";
+			picture = "\Clone_Armor_Unit\ui\Clone_Armor_ca.paa";
+			containerClass = "Supply300";
+			mass = 40;
+		};
+	};
+	class 885th_Charge_Uniform: 885th_Vornskr_Uniform
+	{
+		displayName = "[885th] Charge Custom P2 Armor";
+		class ItemInfo: UniformItem
+		{
+			uniformModel = "";
+			uniformClass = "885th_Charge_Trooper";
 			picture = "\Clone_Armor_Unit\ui\Clone_Armor_ca.paa";
 			containerClass = "Supply300";
 			mass = 40;
@@ -13239,6 +13268,19 @@ class CfgVehicles
 		hiddenSelectionsTextures[] = {
 			"885_Armor\885_Armor\Customs\Maverick\Maverick_Armor_Upper_co.paa",
 			"885_Armor\885_Armor\Customs\Maverick\Maverick_Armor_Lower_co.paa"
+		};
+	};
+
+	class 885th_Charge_Trooper : 885th_Vornskr_Trooper {
+		scope=1;
+		scopeCurator=1;
+		scopeArsenal=2;
+		side=1;
+		uniformClass = "885th_Charge_Uniform";
+		hiddenSelections[] = {"Camo1","Camo2"};
+		hiddenSelectionsTextures[] = {
+			"885_Armor\885_Armor\Customs\Charge\Charge_Custom_Armor_Upper_co.paa",
+			"885_Armor\885_Armor\Customs\Charge\Charge_Custom_Armor_Lower_co.paa"
 		};
 	};
 
