@@ -1,5 +1,7 @@
 /*
-	885th - LAAT AT-RT rack: action conditions (kept cheap - runs every frame).
+	885th - LAAT AT-RT rack: action conditions (kept cheap - runs every frame
+	for everyone in action range, so the cheapest / most-often-false test goes
+	first).
 
 	Arguments:
 		0: OBJECT - the LAAT
@@ -12,24 +14,24 @@ params ["_laat", ["_mode", "load"]];
 
 if (!alive _laat) exitWith {false};
 
-private _lowSlow = {((getPos _laat) select 2) < 6 && {speed _laat < 15}};
+private _lowSlow = {speed _laat < 15 && {((getPos _laat) select 2) < 6}};
+private _racked  = {{_x isKindOf "ls_vehicle_atrt_base"} count attachedObjects _laat};
 
 switch (_mode) do {
 	case "load": {
 		speed _laat < 10
-		&& {count (_laat getVariable ["BPD_atrtRack", []]) < getNumber (configOf _laat >> "BPD_atrtRackMax")}
 		&& {[_laat] call BPD_fnc_jumpLightCanUse}
+		&& {(call _racked) < getNumber (configOf _laat >> "BPD_atrtRackMax")}
 	};
 	case "drop": {
-		!((_laat getVariable ["BPD_atrtRack", []]) isEqualTo [])
-		&& {[_laat] call BPD_fnc_jumpLightCanUse}
+		[_laat] call BPD_fnc_jumpLightCanUse
+		&& {(call _racked) > 0}
 		&& _lowSlow
 	};
 	case "self": {
 		private _unit = missionNamespace getVariable ["bis_fnc_moduleRemoteControl_unit", player];
 		if (isNull _unit) then {_unit = player};
 		attachedTo _unit == _laat
-		&& {(_unit getVariable ["BPD_atrtRack_laat", objNull]) == _laat}
 		&& _lowSlow
 	};
 	default {false};

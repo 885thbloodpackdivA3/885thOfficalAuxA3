@@ -21,6 +21,9 @@ BPD_CloneHUD_icon2dLastCall = -1;
 BPD_CloneHUD_fnc_drawIcon = {
 	params ["_tex", "_col", "_posAGL", ["_w", 1], ["_h", 1], ["_ang", 0], ["_text", ""], ["_shadow", 0],
 		["_tSize", 0.04], ["_font", "RobotoCondensed"], ["_align", "center"], ["_arrows", false]];
+	// pilot mode (pilotMode.sqf): no world markers in the cockpit - not
+	// drawing lets the PFH below hide the whole pool
+	if (missionNamespace getVariable ["BPD_CloneHUD_pilotHideMarkers", false]) exitWith {};
 	private _disp = uiNamespace getVariable ["BPD_CloneHUD_INDICATOR_BASE", displayNull];
 	if (isNull _disp) exitWith {};
 	private _pool = uiNamespace getVariable ["BPD_CloneHUD_icon2dPool", []];

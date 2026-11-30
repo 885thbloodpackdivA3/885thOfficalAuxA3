@@ -250,6 +250,17 @@ HUD_ENABLED = true; // safe default in case onChanged hasn't resolved yet by the
 	nil,
 	{}
 ] call CBA_fnc_addSetting;
+
+["BPD_CloneHUD_MSG_LIFETIME","SLIDER",["System Message Lifetime (s)","How long each line stays in the HUD message log before it clears. 0 = lines stay until pushed out by newer ones (15 max)."],["885th Clone HUD","1. What's On Screen"],[0,120,30,0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MSG_TYPE","CHECKBOX",["Type Out System Messages","New log lines type in letter by letter, like a terminal. Off: they appear at once."],["885th Clone HUD","1. What's On Screen"],true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MSG_STYLE","LIST",["Log Style","How new log lines type in. Classic: plain text with a _ cursor. Typewriter: uneven keystrokes with a key click per letter and a bell at the end of the line. Terminal: like the ship computers in the Aliens films - uppercase monospace, > prompt, block cursor, an electronic chirp per letter."],["885th Clone HUD","1. What's On Screen"],[[0,1,2],["Classic","Typewriter","Terminal (Aliens)"],2],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MSG_KEYSOUND","CHECKBOX",["Log Key Sounds","Typewriter / Terminal styles: play the key click or chirp for each letter and the end-of-line sound."],["885th Clone HUD","1. What's On Screen"],true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MSG_TYPE_SPEED","SLIDER",["Typing Speed (letters / s)","How fast new log lines type in. Lower = slower."],["885th Clone HUD","1. What's On Screen"],[10,200,45,0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MSG_TOP","SLIDER",["Message Log - Top","How far down the screen the message log starts. 0 = top edge (under the visor rim), 0.12 = just below the compass."],["885th Clone HUD","1. What's On Screen"],[0,0.6,0.12,2],nil,{ if (!isNil "BPD_CloneHUD_fnc_msgLayout" && {missionNamespace getVariable ["HUD_systemMessageAllowed", false]}) then { [true] call BPD_CloneHUD_fnc_msgLayout; }; }] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MSG_WIDTH","SLIDER",["Message Log - Width","Long log lines wrap onto the next line at this width. 0.48 = about half the screen."],["885th Clone HUD","1. What's On Screen"],[0.15,0.95,0.48,2],nil,{ if (!isNil "BPD_CloneHUD_fnc_msgLayout" && {missionNamespace getVariable ["HUD_systemMessageAllowed", false]}) then { [true] call BPD_CloneHUD_fnc_msgLayout; }; }] call CBA_fnc_addSetting;
+
+["BPD_CloneHUD_CRT","CHECKBOX",["CRT Scanlines","The faint horizontal scanline (CRT) texture over the visor while the HUD is up."],["885th Clone HUD","4. Look & Colors"],true,nil,{ if (!isNil "BPD_CloneHUD_fnc_crtApply") then { call BPD_CloneHUD_fnc_crtApply; }; }] call CBA_fnc_addSetting;
+["BPD_CloneHUD_CRT_OPACITY","SLIDER",["CRT Scanline Strength","How strongly the scanlines show when CRT Scanlines is on."],["885th Clone HUD","4. Look & Colors"],[0.05,1,0.3,0,true],nil,{ if (!isNil "BPD_CloneHUD_fnc_crtApply") then { call BPD_CloneHUD_fnc_crtApply; }; }] call CBA_fnc_addSetting;
 [
 	"ALLOW_LOWLIGHT",
 	"CHECKBOX",
@@ -1253,6 +1264,30 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 	{}
 ] call CBA_fnc_addSetting;
 
+[
+	"BPD_CloneHUD_NAMETAGS",
+	"LIST",
+	["Friendly Name Tags","Player / unit names above friendly heads (scanner on). Own Squad: only your squadmates (shown with their team label if that's on). All Friendlies: everyone friendly the scanner picks up, within Name Tag Range."],
+	["885th Clone HUD","6. Squad Markers"],
+	[[0, 1, 2], ["Off", "Own Squad", "All Friendlies"], 0],
+	nil,
+	{}
+] call CBA_fnc_addSetting;
+
+[
+	"BPD_CloneHUD_NAMETAGS_RANGE",
+	"SLIDER",
+	["Name Tag Range (m)","Name tags only show on friendlies closer than this."],
+	["885th Clone HUD","6. Squad Markers"],
+	[10, 500, 75, 0],
+	nil,
+	{}
+] call CBA_fnc_addSetting;
+
+["BPD_CloneHUD_NAMETAG_SCALE","SLIDER",["Name Tag Size","Size of the name tags and team labels above friendly heads. 1 = the old size."],["885th Clone HUD","6. Squad Markers"],[0.4,1.5,0.75,2],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_ICON_SCALE","SLIDER",["Scanner Icon Size","Size of the scanner icons over units, vehicles and statics (and their last-known ghosts). 1 = the old size."],["885th Clone HUD","6. Squad Markers"],[0.3,2,0.7,2],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_ICON_MAX","SLIDER",["Scanner Icon Max Size","Icons grow as units get closer - this caps how big one can get (in icon units, about 4% of screen height each)."],["885th Clone HUD","6. Squad Markers"],[0.5,6,2,1],nil,{}] call CBA_fnc_addSetting;
+
 {
 	_x params ["_team", "_title", "_default"];
 	[
@@ -1442,8 +1477,27 @@ BPD_CloneHUD_fnc_relayout = {
 	["COMMS",   "Radio Comms",           "radio comms list (who's talking)",      4,   1,    0.5, 1],
 	["TICKER",  "Radio Ticker",          "one-line radio ticker",                 1,   0.5,  0,   1],
 	["INTEL",   "Intel Log",             "intel log panel",                       1,   0.5,  0.2, 1],
-	["KILLS",   "Kill Counter",          "kill counter panel",                    8,   1,    0.25, 0.85]
+	["KILLS",   "Kill Counter",          "kill counter panel",                    8,   1,    0.25, 0.85],
+	["FLIGHT",  "Flight Readout",        "pilot flight readout (pilot helmets, in aircraft)", 3, 0, 0.5, 0.9]
 ];
+
+// Pilot mode (pilotMode.sqf) - pilot helmets only, in an aircraft only.
+// On foot a pilot gets the normal HUD.
+private _pl = ["885th Clone HUD","13. Pilot"];
+["BPD_CloneHUD_PILOT_DECLUTTER","LIST",["Cockpit Declutter","Pilot helmets only, while sitting in an aircraft (on foot the HUD is normal). Minimal: hides the trooper figure, squad list, radar, ammo counter and crosshair. Full: also the visor frame, interior overlay and CRT scanlines for a clean canopy view. Messages, radio comms, intel log, kill counter and the tactical link panel always stay."],_pl,[[0,1,2],["Off","Minimal","Full"],1],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_MARKERS","CHECKBOX",["Hide Scanner Markers in Aircraft","Pilot helmets in an aircraft: no scanner icons, team labels, name tags or other world markers over units."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_READOUT","CHECKBOX",["Flight Readout","Pilot helmets in an aircraft: a flight data panel - speed, altitude (AGL / ASL), vertical speed, heading, throttle / auto-hover, fuel, hull and engine, current weapon, LAAT jump light and AT-RT rack, with PULL UP / LOW FUEL / ENGINE warnings. Placed with 2. Layout - Flight Readout."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_READOUT_3RD","CHECKBOX",["Flight Readout in 3rd Person","Also show the flight readout in third person."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD","CHECKBOX",["Pilot HUD","Pilot helmets in an aircraft: a full flight HUD on the visor. Locked to the world: horizon and pitch ladder, flight path marker, nose (waterline) mark, your Shift+click waypoint with range and ETA, incoming missiles. Fixed to the helmet: heading / speed / altitude tapes, bank scale, G, angle of attack, Mach and throttle, radar altitude and V/S, a hover drift cue for LAATs and helicopters, and PULL UP / STALL / MISSILE / LOW FUEL / ENGINE / HULL warnings. While it's up the Flight Readout only shows the aircraft's systems."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_COLOR","LIST",["Pilot HUD Colour","Colour of the Pilot HUD symbology. 'HUD colour' follows 4. Look & Colors - Interior Overlay."],_pl,[[0,1,2,3,4],["HUD colour","Green","Amber","White","Cyan"],0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_ALPHA","SLIDER",["Pilot HUD Brightness","How solid the Pilot HUD symbology is (warnings never go below 70%)."],_pl,[0.3,1,0.85,2],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_SCALE","SLIDER",["Pilot HUD Size","Size of the helmet-fixed tapes, bank scale and text."],_pl,[0.7,1.3,1,2],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_WIDTH","SLIDER",["Pilot HUD Line Width","Line thickness of the Pilot HUD."],_pl,[1,4,2,0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_LADDER","CHECKBOX",["Pitch Ladder","Horizon line and pitch ladder on the Pilot HUD."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_WPT","CHECKBOX",["Waypoint Cue","Mark your custom waypoint (Shift+click on the map) on the Pilot HUD with range and ETA, plus a bug on the heading tape."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_HUD_3RD","CHECKBOX",["Pilot HUD in 3rd Person","Also draw the Pilot HUD in third person (from the camera)."],_pl,false,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_VANILLA","LIST",["Vanilla / ACE Vehicle HUD","Pilot helmets in an aircraft. Keep: Arma's / ACE's vehicle panels stay. Hide Vehicle Info: the vehicle name, speed, altitude, fuel and damage panel and the weapon panel go - the Pilot HUD shows all of that. Hide All: also the radar / sensor panels and compass. Uses ACE UI when ACE is loaded; works without 'Replace Vanilla HUD'."],_pl,[[0,1,2],["Keep","Hide vehicle info","Hide all"],1],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_SEATS","LIST",["Pilot Mode Seats","Which seats get pilot mode (declutter + flight readout) when wearing a pilot helmet."],_pl,[[0,1],["Any aircraft seat","Pilot and co-pilot only"],0],nil,{}] call CBA_fnc_addSetting;
 
 ["BPD_CloneHUD_KILLS_ENABLED","CHECKBOX",["Kill Counter","Counts the enemies you kill this mission, per enemy type. Press 'Show / Hide Kill Counter' (Controls > Configure Addons > 885th BPD Clone HUD) to see your top 4. Position / size are on this same page."],["885th Clone HUD","2. Layout - Kill Counter"],true,nil,{ if (!_this && {!isNil "BPD_CloneHUD_fnc_killHide"}) then { call BPD_CloneHUD_fnc_killHide; }; }] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_KILLS_TIME","SLIDER",["Kill Counter Time (s)","How long the Kill Counter stays up after it finishes typing, then it fades. 0 = until you press the key again."],["885th Clone HUD","2. Layout - Kill Counter"],[0,60,15,0],nil,{}] call CBA_fnc_addSetting;

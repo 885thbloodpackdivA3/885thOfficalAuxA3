@@ -704,7 +704,10 @@ if (isNil "BPD_CloneHUD_ctabCheck" && {BPD_CloneHUD_ctabLoaded}) then {
 		if (isNil "cTab_fnc_open") then { _missing pushBack "cTab_fnc_open (functions)"; };
 		if (isNil "cTabIfOpenStart") then { _missing pushBack "player_init.sqf"; };
 		if (count _missing > 0) then {
-			private _msg = "885th cTab is loaded but its scripts are not running - the 885_SW_cTab.pbo was probably packed without the 'cTab' prefix. cTab and the Clone HUD cTab link won't work.";
+			// Seen 2026-11-30: the PBO had its prefix under the header key
+			// "pboprefix" instead of "prefix" - the engine ignores that, so
+			// every \cTab\... script path comes up "not found" in the RPT.
+			private _msg = "885th cTab is loaded but its scripts are not running - 885_SW_cTab.pbo needs the PBO header 'prefix=cTab' (not 'pboprefix', and no blank line). Repack it with FileBank -property prefix=cTab. cTab and the Clone HUD cTab link won't work until then.";
 			systemChat ("[Clone HUD] " + _msg);
 			diag_log format ["885th_CloneHUD: %1 Missing: %2.", _msg, _missing];
 		} else {

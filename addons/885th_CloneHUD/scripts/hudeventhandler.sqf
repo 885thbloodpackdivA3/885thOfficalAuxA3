@@ -212,6 +212,13 @@ HUD_fnc_addTargetingEventhandler = {
 		if (HUD_showIcons && {isNull (findDisplay 312)} && {(missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) < 3}) then {
 			private _drawLabels = (missionNamespace getVariable ["BPD_CloneHUD_TEAM_LABELS", true]) && {!isNil "BPD_CloneHUD_fnc_buildTeamLabels"};
 			private _myGroup = group player;
+			private _nameMode = missionNamespace getVariable ["BPD_CloneHUD_NAMETAGS", 0];
+			private _nameRange = missionNamespace getVariable ["BPD_CloneHUD_NAMETAGS_RANGE", 75];
+			// size settings (6. Squad Markers): scanner icon scale + a cap so
+			// close-up icons don't fill the screen, and name tag / team label size
+			private _iScale = missionNamespace getVariable ["BPD_CloneHUD_ICON_SCALE", 0.7];
+			private _iMax = missionNamespace getVariable ["BPD_CloneHUD_ICON_MAX", 2];
+			private _tagSize = 0.032 * (missionNamespace getVariable ["BPD_CloneHUD_NAMETAG_SCALE", 0.75]);
 			if (_drawLabels && {diag_tickTime > BPD_CloneHUD_teamLabelsNext}) then { call BPD_CloneHUD_fnc_buildTeamLabels; };
 			{
 				private _unit = _x;
@@ -266,16 +273,26 @@ HUD_fnc_addTargetingEventhandler = {
 						_size = (HUD_VEHICLE_SIZE / tan(_fov /2) / _distance) max 0.5;
 					};
 				};
+				_size = (_size * _iScale) min _iMax;
 				[_icon,_color,_pos,_size,_size,0,"",0,0.04,"RobotoCondensed","center",false] call BPD_CloneHUD_fnc_drawIcon;
 
 				// Fireteam label above own squadmates' heads ("Red Team 1",
 				// "Medic 2"...), in the team's color. Labels themselves are
 				// rebuilt once a second, not every frame.
-				if (_drawLabels && {_unit isKindOf "MAN"} && {group _unit isEqualTo _myGroup}) then {
-					private _tl = _unit getVariable ["BPD_CloneHUD_teamLabel", []];
-					if (count _tl == 2) then {
+				// Friendly name tags (Addon Options > 6. Squad Markers) share the
+				// same line: "Name | Red Team 1" for squadmates, "Name" for others.
+				if (_unit isKindOf "MAN" && {_unit != player} && {alive _unit} && {_hostileCheck >= 0.6} && {_sideUnit != civilian}) then {
+					private _inSquad = group _unit isEqualTo _myGroup;
+					private _tl = if (_drawLabels && _inSquad) then { _unit getVariable ["BPD_CloneHUD_teamLabel", []] } else { [] };
+					private _showName = (_nameMode == 2 || {_nameMode == 1 && _inSquad}) && {_distance <= _nameRange};
+					if (count _tl == 2 || _showName) then {
+						private _txt = if (count _tl == 2) then { _tl select 0 } else { "" };
+						private _col = if (count _tl == 2) then { _tl select 1 } else { _color };
+						if (_showName) then {
+							_txt = if (_txt == "") then { name _unit } else { format ["%1  |  %2", name _unit, _txt] };
+						};
 						private _headPos = _unit modelToWorldVisual ((_unit selectionPosition "head") vectorAdd [0, 0, 0.45]);
-						["", _tl select 1, _headPos, 0, 0, 0, _tl select 0, 2, 0.032, "RobotoCondensedBold", "center", false] call BPD_CloneHUD_fnc_drawIcon;
+						["", _col, _headPos, 0, 0, 0, _txt, 2, _tagSize, "RobotoCondensedBold", "center", false] call BPD_CloneHUD_fnc_drawIcon;
 					};
 				};
 			} forEach HUD_nearUnits;
@@ -303,7 +320,7 @@ HUD_fnc_addTargetingEventhandler = {
 						if (_unit isKindOf "StaticWeapon") exitWith {[HUD_STATIC_ICON, HUD_STATIC_SIZE]};
 						[HUD_VEHICLE_ICON, HUD_VEHICLE_SIZE]
 					};
-					private _sz = ((_iconSize select 1) / tan (_fovLk / 2) / _d) max 0.5;
+					private _sz = ((((_iconSize select 1) / tan (_fovLk / 2) / _d) max 0.5) * _iScale) min _iMax;
 					[_iconSize select 0, _col, _lkPos, _sz, _sz, 0, "?", 2, 0.03, "RobotoCondensedBold", "center", false] call BPD_CloneHUD_fnc_drawIcon;
 				};
 			} forEach HUD_lastKnown;

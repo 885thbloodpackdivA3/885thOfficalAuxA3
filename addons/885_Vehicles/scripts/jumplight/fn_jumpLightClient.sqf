@@ -17,6 +17,40 @@
 */
 if (!hasInterface) exitWith {};
 
+// --- Keybinds (Options > Controls > Configure Addons > 885th LAAT Jump Light) ---
+// Same rule as the scroll actions: pilot / co-pilot of a LAAT that has the
+// jump light. Returning false when not usable lets the key fall through to
+// whatever else is bound to it.
+BPD_fnc_jumpLightKey = {
+	params ["_mode"];
+	private _unit = missionNamespace getVariable ["bis_fnc_moduleRemoteControl_unit", player];
+	if (isNull _unit) then {_unit = player};
+	private _veh = objectParent _unit;
+	if (isNull _veh || {!isClass (configOf _veh >> "UserActions" >> "BPD_JumpLight_Red")} || {!([_veh] call BPD_fnc_jumpLightCanUse)}) exitWith {false};
+	private _cur = _veh getVariable ["BPD_jumpLight", 0];
+	private _new = switch (_mode) do {
+		case "red":    {1};
+		case "green":  {2};
+		case "off":    {0};
+		case "toggle": {[1, 2] select (_cur == 1)};	// off/green -> red, red -> green
+		default {_cur};
+	};
+	if (_new != _cur) then {[_veh, _new] call BPD_fnc_jumpLightSet};
+	true
+};
+
+if (!isNil "CBA_fnc_addKeybind") then {
+	{
+		_x params ["_id", "_title", "_mode"];
+		["885th LAAT Jump Light", _id, _title, compile format ["['%1'] call BPD_fnc_jumpLightKey", _mode], "", [0, [false, false, false]]] call CBA_fnc_addKeybind;
+	} forEach [
+		["BPD_jumpLight_toggleKey", "Jump Light: Toggle RED / GREEN", "toggle"],
+		["BPD_jumpLight_redKey",    "Jump Light: RED (Stand By)",      "red"],
+		["BPD_jumpLight_greenKey",  "Jump Light: GREEN (Dismount)",    "green"],
+		["BPD_jumpLight_offKey",    "Jump Light: OFF",                 "off"]
+	];
+};
+
 BPD_jumpLight_handle = [] spawn {
 	// --- Tunables -----------------------------------------------------------
 	private _drawRange   = 1000;	// m - lights only drawn for aircraft this close to the camera

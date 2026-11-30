@@ -111,7 +111,7 @@ HUD_fnc_system =
 				player setvariable ["HUD_ALLOWED", true];
 				HUD_helmetOverlayShown = true;
 				INTERIOR_OVERLAY_COLOR call BPD_CloneHUD_fnc_interiorColor;
-				(HUD_visorEffect#0) ctrlSetTextColor [1,1,1,0.3];
+				(HUD_visorEffect#0) ctrlSetTextColor [1,1,1,call BPD_CloneHUD_fnc_crtAlpha];
 				call HUD_fnc_addHudEventhandler;
 				call HUD_fnc_addTargetingEventhandler;
 				[] call HUD_fnc_updateDamageIndicator;
@@ -121,11 +121,13 @@ HUD_fnc_system =
 			
 				if (DISPLAY_INFO && _p1_inhelmet) then {
 					_infoColor = INFO_TEXT_COLOR;
-					if ((vehicle player) != player) then {
-						if ((weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 0) != "") then {
-							_compatibleMagazines = (weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 3);
-							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [((assignedVehicleRole player) select 1),false]);
-							_currentAmmo = (weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 4);
+					// driver / pilot = turret [-1]; cargo has none (assignedVehicleRole is just ["Cargo"], so "select 1" threw)
+					private _bpdTurret = if (player == driver (vehicle player)) then { [-1] } else { (vehicle player) unitTurret player };
+					if ((vehicle player) != player && {_bpdTurret isNotEqualTo []}) then {
+						if ((weaponState [(vehicle player),_bpdTurret] select 0) != "") then {
+							_compatibleMagazines = (weaponState [(vehicle player),_bpdTurret] select 3);
+							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [_bpdTurret,false]);
+							_currentAmmo = (weaponState [(vehicle player),_bpdTurret] select 4);
 							if (_availableMagCount > 0) then {
 								_availableMagCount = _availableMagCount - 1;
 							};
@@ -185,11 +187,13 @@ HUD_fnc_system =
 				
 				if (DISPLAY_INFO && _p2_inhelmet) then {
 					_infoColor = INFO_TEXT_COLOR;
-					if ((vehicle player) != player) then {
-						if ((weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 0) != "") then {
-							_compatibleMagazines = (weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 3);
-							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [((assignedVehicleRole player) select 1),false]);
-							_currentAmmo = (weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 4);
+					// driver / pilot = turret [-1]; cargo has none (assignedVehicleRole is just ["Cargo"], so "select 1" threw)
+					private _bpdTurret = if (player == driver (vehicle player)) then { [-1] } else { (vehicle player) unitTurret player };
+					if ((vehicle player) != player && {_bpdTurret isNotEqualTo []}) then {
+						if ((weaponState [(vehicle player),_bpdTurret] select 0) != "") then {
+							_compatibleMagazines = (weaponState [(vehicle player),_bpdTurret] select 3);
+							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [_bpdTurret,false]);
+							_currentAmmo = (weaponState [(vehicle player),_bpdTurret] select 4);
 							if (_availableMagCount > 0) then {
 								_availableMagCount = _availableMagCount - 1;
 							};
@@ -249,11 +253,13 @@ HUD_fnc_system =
 				
 				if (DISPLAY_INFO && _rc_inhelmet) then {
 					_infoColor = INFO_TEXT_COLOR;
-					if ((vehicle player) != player) then {
-						if ((weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 0) != "") then {
-							_compatibleMagazines = (weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 3);
-							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [((assignedVehicleRole player) select 1),false]);
-							_currentAmmo = (weaponState [(vehicle player),((assignedVehicleRole player) select 1)] select 4);
+					// driver / pilot = turret [-1]; cargo has none (assignedVehicleRole is just ["Cargo"], so "select 1" threw)
+					private _bpdTurret = if (player == driver (vehicle player)) then { [-1] } else { (vehicle player) unitTurret player };
+					if ((vehicle player) != player && {_bpdTurret isNotEqualTo []}) then {
+						if ((weaponState [(vehicle player),_bpdTurret] select 0) != "") then {
+							_compatibleMagazines = (weaponState [(vehicle player),_bpdTurret] select 3);
+							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [_bpdTurret,false]);
+							_currentAmmo = (weaponState [(vehicle player),_bpdTurret] select 4);
 							if (_availableMagCount > 0) then {
 								_availableMagCount = _availableMagCount - 1;
 							};

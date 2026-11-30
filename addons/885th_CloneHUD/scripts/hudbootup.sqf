@@ -240,7 +240,7 @@ HUD_fnc_hudBootUp = {
 
 	private _effectColor = [_color1R,_color1G,_color1B,_color1A];
 	_textField ctrlSetTextColor INTERIOR_OVERLAY_COLOR;
-	(HUD_visorEffect#0) ctrlSetTextColor [1,1,1,0.3];
+	(HUD_visorEffect#0) ctrlSetTextColor [1,1,1,call BPD_CloneHUD_fnc_crtAlpha];
 
 	_iterations = 0;
 	_indicatorLine = parseNumber BOOTUP_INDICATOR_LINE;
@@ -271,6 +271,14 @@ HUD_fnc_hudBootUp = {
 	//};
 	
 	sleep 0.5;
+	// the system message log moves/narrows this group (BPD_CloneHUD_fnc_msgLayout) -
+	// put it back where config.cpp has it so the boot text lays out as before
+	private _bootGrp = HUD_bootUpControlGroup param [0, controlNull];
+	if (!isNull _bootGrp) then {
+		_bootGrp ctrlSetPosition [0.0101562 * safezoneW + safezoneX, 0.049 * safezoneH + safezoneY, 0.599062 * safezoneW, 1.374 * safezoneH];
+		_bootGrp ctrlCommit 0;
+		BPD_CloneHUD_msgLayoutKey = [];
+	};
 	_textField ctrlCommit 0;
 	diag_log format ["885th_CloneHUD: typing loop starting, %1 entries (BOOTUP_OVERWRITE_TEXT=%2).", count _bootupText, BOOTUP_OVERWRITE_TEXT];
 	{
@@ -585,6 +593,8 @@ HUD_fnc_hudBootUp = {
 
 	_textField ctrlSetPosition [-5.40912e-007 * safezoneW,0 * safezoneH,0.984844 * safezoneW,1.946 * safezoneH];
 	_textField ctrlcommit 0;
+	// system message log placement + wrap width (systemmessages.sqf)
+	if (!isNil "BPD_CloneHUD_fnc_msgLayout") then { [true] call BPD_CloneHUD_fnc_msgLayout; };
 
 	// Safety net: if BOOTUP_SCANNER_LINE (or a customized HUD_bootText)
 	// is longer/shorter than expected, the loop above may finish

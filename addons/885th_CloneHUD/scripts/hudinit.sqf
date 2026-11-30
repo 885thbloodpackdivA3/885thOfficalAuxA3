@@ -210,3 +210,19 @@ HUD_fnc_hudInit = {
 
 	call HUD_fnc_addHudEventhandler;
 };
+
+// CRT scanlines (HUD_visorEffect texture) - on / off + strength from Addon
+// Options (4. Look & Colors).
+BPD_CloneHUD_fnc_crtAlpha = {
+	if (missionNamespace getVariable ["BPD_CloneHUD_CRT", true]) then {
+		missionNamespace getVariable ["BPD_CloneHUD_CRT_OPACITY", 0.3]
+	} else { 0 }
+};
+
+// Re-apply live when the setting changes, but only while the visor is up.
+BPD_CloneHUD_fnc_crtApply = {
+	if (isNil "HUD_visorEffect") exitWith {};
+	if ((missionNamespace getVariable ["HUD_helmetOverlayShown", false]) && {player getVariable ["HUD_hudInitiated", false]}) then {
+		(HUD_visorEffect#0) ctrlSetTextColor [1, 1, 1, call BPD_CloneHUD_fnc_crtAlpha];
+	};
+};

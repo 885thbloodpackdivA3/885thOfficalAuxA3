@@ -186,3 +186,49 @@ private _cat = "885th ARC-170";
     [[0, 1, 2, 3], ["Bottom Center", "Bottom Left", "Bottom Right", "Top Center"], 0],
     0
 ] call CBA_fnc_addSetting;
+
+// --- Keybinds (Controls > Configure Addons > 885th ARC-170) ---
+// Unbound by default. Same rules as the scroll-menu actions: pilot seat
+// only, aircraft alive, shields master switch on. The old "Use Action
+// 11-14" custom-control shortcuts keep working alongside these.
+//   mode: 0 / 1 / 2 = Balanced / Max Shields / Max Engines,
+//         "cycle" = Balanced > Shields > Engines > Balanced,
+//         "repair" = emergency repair (ARC-170 and V-wing)
+BPD_fnc_arcKey = {
+    params ["_what"];
+    private _veh = objectParent player;
+    if (isNull _veh || {!alive _veh} || {driver _veh != player}) exitWith {false};
+    private _isARC = _veh getVariable ["BPD_arc_registered", false];
+    if (_what isEqualTo "repair") exitWith {
+        if (!_isARC && {!(_veh getVariable ["BPD_vwing_registered", false])}) exitWith {false};
+        [_veh] call BPD_fnc_arcRepair;
+        true
+    };
+    if (!_isARC || {!(missionNamespace getVariable ["AUX_885th_ARC_Enabled", true])}) exitWith {false};
+    private _cur = _veh getVariable ["BPD_arc_power", 0];
+    private _mode = if (_what isEqualTo "cycle") then {
+        private _next = (_cur + 1) mod 3;
+        // skip Max Engines when there's no reserve to burn
+        if (_next == 2 && {(_veh getVariable ["BPD_arc_shield", 0]) <= 0}) then { 0 } else { _next }
+    } else { _what };
+    if (_mode == _cur) exitWith {
+        hintSilent parseText (["<t color='#9fdcff'>POWER: BALANCED</t>", "<t color='#40c8ff'>POWER: MAX SHIELDS</t>", "<t color='#ffb030'>POWER: MAX ENGINES</t>"] select _mode);
+        true
+    };
+    [_veh, _mode] call BPD_fnc_arcSetPower;
+    true
+};
+
+if (hasInterface) then {
+    private _kc = "885th ARC-170";
+    {
+        _x params ["_id", "_name", "_tip", "_arg"];
+        [_kc, _id, [_name, _tip], compile format ["[%1] call BPD_fnc_arcKey", str _arg], {}, [0, [false, false, false]]] call CBA_fnc_addKeybind;
+    } forEach [
+        ["BPD_arc_key_cycle",    "Deflectors: Cycle Power", "Balanced > Max Shields > Max Engines > Balanced (skips Max Engines with an empty shield). Pilot seat only.", "cycle"],
+        ["BPD_arc_key_balanced", "Deflectors: Balanced",    "Route power evenly: normal shield recharge. Pilot seat only.", 0],
+        ["BPD_arc_key_shields",  "Deflectors: Max Shields", "Shield recharge x2, hits cost the shield 25% less. Pilot seat only.", 1],
+        ["BPD_arc_key_engines",  "Deflectors: Max Engines", "No recharge, hits cost 25% more; full throttle burns shield power for boost. Pilot seat only.", 2],
+        ["BPD_arc_key_repair",   "Emergency Repair",        "Start an emergency repair (uses a charge). ARC-170 and V-wing, pilot seat only.", "repair"]
+    ];
+};

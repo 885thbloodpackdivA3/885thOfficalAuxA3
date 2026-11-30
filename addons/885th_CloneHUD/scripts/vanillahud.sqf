@@ -51,8 +51,52 @@ BPD_CloneHUD_vanillaHudMask = [];
 BPD_CloneHUD_duiSaved = nil;
 BPD_CloneHUD_aceShowHud = isClass (configFile >> "CfgPatches" >> "ace_common");
 
+// Pilot override (13. Pilot > Vanilla / ACE Vehicle HUD): while pilot mode
+// is on (pilot helmet, in an aircraft) the Pilot HUD replaces the vehicle
+// panels. Returns 0 Keep / 1 Hide vehicle info / 2 Hide all, or -1 when
+// not in pilot mode (the normal rules apply).
+BPD_CloneHUD_fnc_pilotVanillaMode = {
+	if (!(missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false]) || {vehicle player == player}) exitWith {-1};
+	missionNamespace getVariable ["BPD_CloneHUD_PILOT_VANILLA", 1]
+};
+
+// ACE UI vehicle panel elements the pilot override hides
+BPD_CloneHUD_ACEUI_VEHICLE = ["vehicleName","vehicleNameBackground","vehicleFuelBar","vehicleSpeed","vehicleAltitude","vehicleDamage","vehicleInfoBackground"];
+BPD_CloneHUD_ACEUI_VEHICLE_ALL = ["vehicleRadar","vehicleCompass"];
+
+// The "cursors" layer isn't just the crosshair: it also carries the action
+// icon in the middle of the screen, the brackets around what you're looking
+// at, and the scroll menu. Hiding it on foot made doors, crates, vehicles and
+// ACE interaction feel dead. So it only goes off when nothing is close
+// enough to interact with (5 m along your view), the ACE interaction menu is
+// shut, and no action / scroll key was used in the last few seconds.
+BPD_CloneHUD_fnc_lookingAtNear = {
+	private _eye = eyePos player;
+	private _dir = getCameraViewDirection player;
+	private _hit = lineIntersectsSurfaces [_eye, _eye vectorAdd (_dir vectorMultiply 5), player, objNull, true, 1, "GEOM", "FIRE"];
+	// bare ground doesn't count - only an object (door, crate, vehicle, person...)
+	_hit isNotEqualTo [] && {!isNull ((_hit select 0) select 2)}
+};
+if (hasInterface && {isNil "BPD_CloneHUD_aceMenuEHs"} && {isClass (configFile >> "CfgPatches" >> "ace_interact_menu")}) then {
+	BPD_CloneHUD_aceMenuEHs = [
+		["ace_interactMenuOpened", {
+			BPD_CloneHUD_aceMenuOpen = true;
+			if (!isNil "BPD_CloneHUD_fnc_actionMenuUsed") then { call BPD_CloneHUD_fnc_actionMenuUsed; };
+		}] call CBA_fnc_addEventHandler,
+		["ace_interactMenuClosed", { BPD_CloneHUD_aceMenuOpen = false; }] call CBA_fnc_addEventHandler
+	];
+};
+
 // 10-element showHUD mask: [hud, info, radar, compass, direction, menu, group, cursors, panels, kills]
 BPD_CloneHUD_fnc_vanillaMask = {
+	private _pm = call BPD_CloneHUD_fnc_pilotVanillaMode;
+	if (_pm > 0) exitWith {
+		private _m = [true,true,true,true,true,true,true,true,true,true];
+		// with ACE UI the vehicle / weapon panels go per-control (aceUiWanted)
+		if (isNil "ace_ui_fnc_setElementVisibility") then { _m set [1, false]; };
+		if (_pm == 2) then { _m set [2, false]; _m set [3, false]; _m set [4, false]; _m set [8, false]; };
+		_m
+	};
 	private _m = [true,true,true,true,true,true,true,true,true,true];
 	// With ACE UI loaded the weapon/ammo/stance panel is hidden per-control
 	// (BPD_CloneHUD_fnc_aceUiHide), so leave showHUD "info" alone: mods
@@ -71,7 +115,9 @@ BPD_CloneHUD_fnc_vanillaMask = {
 	if ((missionNamespace getVariable ["BPD_CloneHUD_HIDE_CURSORS", true])
 		&& {(missionNamespace getVariable ["BPD_CloneHUD_CROSSHAIR", 1]) != 4}
 		&& {diag_tickTime > (missionNamespace getVariable ["BPD_CloneHUD_actionMenuUntil", -1])}
-		&& {vehicle player == player}) then { _m set [7, false]; };
+		&& {vehicle player == player}
+		&& {!(missionNamespace getVariable ["BPD_CloneHUD_aceMenuOpen", false])}
+		&& {!(call BPD_CloneHUD_fnc_lookingAtNear)}) then { _m set [7, false]; };
 	_m
 };
 
@@ -100,30 +146,50 @@ BPD_CloneHUD_ACEUI_ELEMENTS = [
 BPD_CloneHUD_aceUiApplied = false;
 BPD_CloneHUD_aceUiOwned = []; // only the elements WE set - never unset another mod's
 
-BPD_CloneHUD_fnc_aceUiHide = {
-	if (BPD_CloneHUD_aceUiApplied || {isNil "ace_ui_fnc_setElementVisibility"}) exitWith {};
-	BPD_CloneHUD_aceUiApplied = true;
+BPD_CloneHUD_aceUiTried = []; // asked for since the last restore - a refusal isn't retried every tick
+
+// Make the set of ACE UI elements we hide match _want: hand back what's no
+// longer wanted, take what's newly wanted.
+BPD_CloneHUD_fnc_aceUiSync = {
+	params ["_want"];
+	if (isNil "ace_ui_fnc_setElementVisibility") exitWith {};
+	private _drop = BPD_CloneHUD_aceUiOwned - _want;
+	{
+		// hand the element back at whatever the player's own ACE UI setting says
+		["bpd_clonehud", false, _x, missionNamespace getVariable ["ace_ui_" + _x, true]] call ace_ui_fnc_setElementVisibility;
+	} forEach _drop;
+	BPD_CloneHUD_aceUiOwned = BPD_CloneHUD_aceUiOwned - _drop;
+	BPD_CloneHUD_aceUiTried = BPD_CloneHUD_aceUiTried arrayIntersect _want;
 	private _failed = [];
 	{
+		BPD_CloneHUD_aceUiTried pushBack _x;
 		if (["bpd_clonehud", true, _x, false] call ace_ui_fnc_setElementVisibility) then {
 			BPD_CloneHUD_aceUiOwned pushBack _x;
 		} else {
 			_failed pushBack _x;
 		};
-	} forEach BPD_CloneHUD_ACEUI_ELEMENTS;
+	} forEach (_want - BPD_CloneHUD_aceUiTried);
 	if (count _failed > 0) then {
 		diag_log format ["885th_CloneHUD: ACE UI refused to hide %1 (already set by another mod, or not on screen yet).", _failed];
 	};
+	BPD_CloneHUD_aceUiApplied = BPD_CloneHUD_aceUiOwned isNotEqualTo [];
 };
 
+// What ACE UI should hide right now
+BPD_CloneHUD_fnc_aceUiWanted = {
+	private _pm = call BPD_CloneHUD_fnc_pilotVanillaMode;
+	if (_pm > 0) exitWith {
+		BPD_CloneHUD_ACEUI_ELEMENTS + BPD_CloneHUD_ACEUI_VEHICLE + ([[], BPD_CloneHUD_ACEUI_VEHICLE_ALL] select (_pm == 2))
+	};
+	if (missionNamespace getVariable ["BPD_CloneHUD_HIDE_INFO", true]) then { BPD_CloneHUD_ACEUI_ELEMENTS } else { [] }
+};
+
+BPD_CloneHUD_fnc_aceUiHide = { [BPD_CloneHUD_ACEUI_ELEMENTS] call BPD_CloneHUD_fnc_aceUiSync; };
+
 BPD_CloneHUD_fnc_aceUiRestore = {
-	if (!BPD_CloneHUD_aceUiApplied || {isNil "ace_ui_fnc_setElementVisibility"}) exitWith {};
-	BPD_CloneHUD_aceUiApplied = false;
-	{
-		// hand the element back at whatever the player's own ACE UI setting says
-		["bpd_clonehud", false, _x, missionNamespace getVariable ["ace_ui_" + _x, true]] call ace_ui_fnc_setElementVisibility;
-	} forEach BPD_CloneHUD_aceUiOwned;
-	BPD_CloneHUD_aceUiOwned = [];
+	if (isNil "ace_ui_fnc_setElementVisibility") exitWith {};
+	[[]] call BPD_CloneHUD_fnc_aceUiSync;
+	BPD_CloneHUD_aceUiTried = [];
 };
 
 BPD_CloneHUD_vanillaLastPush = 0;
@@ -175,11 +241,7 @@ BPD_CloneHUD_fnc_hideVanillaHud = {
 		};
 	};
 
-	if (missionNamespace getVariable ["BPD_CloneHUD_HIDE_INFO", true]) then {
-		call BPD_CloneHUD_fnc_aceUiHide;
-	} else {
-		call BPD_CloneHUD_fnc_aceUiRestore;
-	};
+	[call BPD_CloneHUD_fnc_aceUiWanted] call BPD_CloneHUD_fnc_aceUiSync;
 
 	// DUI Squad Radar
 	if ((missionNamespace getVariable ["BPD_CloneHUD_HIDE_DUI", true]) && {!isNil "diwako_dui_main_toggled_off"}) then {
@@ -271,14 +333,15 @@ BPD_CloneHUD_fnc_restoreVanillaHud = {
 };
 
 BPD_CloneHUD_fnc_shouldReplaceVanillaHud = {
-	if (!(missionNamespace getVariable ["BPD_CloneHUD_REPLACE_VANILLA_HUD", true])) exitWith {false};
+	private _pilot = (call BPD_CloneHUD_fnc_pilotVanillaMode) > 0;
+	if (!(missionNamespace getVariable ["BPD_CloneHUD_REPLACE_VANILLA_HUD", true]) && {!_pilot}) exitWith {false};
 	if (!alive player) exitWith {false};
 	if (!(headgear player in (missionNamespace getVariable ["HUD_helmets", []]))) exitWith {false};
 	// an EMP outage holds HUD_bootComplete false - the vanilla HUD stays hidden
 	if (!(player getVariable ["HUD_bootComplete", false]) && {!(missionNamespace getVariable ["BPD_CloneHUD_empOffline", false])}) exitWith {false};
 	if (!isNull (findDisplay 312)) exitWith {false}; // Zeus
 	if (!(cameraView in ["INTERNAL","GUNNER"]) && {!(missionNamespace getVariable ["BPD_CloneHUD_REPLACE_VANILLA_HUD_3RD", true])}) exitWith {false};
-	if ((vehicle player != player) && {!(missionNamespace getVariable ["BPD_CloneHUD_REPLACE_VANILLA_HUD_VEHICLES", false])}) exitWith {false};
+	if ((vehicle player != player) && {!_pilot} && {!(missionNamespace getVariable ["BPD_CloneHUD_REPLACE_VANILLA_HUD_VEHICLES", false])}) exitWith {false};
 	true
 };
 

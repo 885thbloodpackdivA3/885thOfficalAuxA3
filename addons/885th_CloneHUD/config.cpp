@@ -343,4 +343,13 @@ class CfgSounds
 		sound[] = { "\885th_CloneHUD\sounds\hud_flatline.wav", 0.25, 1 };
 		titles[] = {};
 	};
+	// Message log keystrokes (systemmessages.sqf, Log Style). Synthesized
+	// for the 885th - no third-party audio.
+	class BPD_CloneHUD_logKey1     { sound[] = { "\885th_CloneHUD\sounds\log_key_1.wav", 0.18, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_logKey2     { sound[] = { "\885th_CloneHUD\sounds\log_key_2.wav", 0.18, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_logKey3     { sound[] = { "\885th_CloneHUD\sounds\log_key_3.wav", 0.18, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_logBell     { sound[] = { "\885th_CloneHUD\sounds\log_bell.wav", 0.12, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_logTerm1    { sound[] = { "\885th_CloneHUD\sounds\log_term_1.wav", 0.06, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_logTerm2    { sound[] = { "\885th_CloneHUD\sounds\log_term_2.wav", 0.06, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_logTermEnd  { sound[] = { "\885th_CloneHUD\sounds\log_term_end.wav", 0.08, 1 }; titles[] = {}; };
 };
