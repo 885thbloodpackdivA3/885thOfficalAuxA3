@@ -107,8 +107,12 @@ HUD_fnc_msgUpper = {
 	is re-applied whenever the log redraws and the values have changed.
 */
 BPD_CloneHUD_fnc_msgLayout = {
-	params [["_force", false]];
+	// typed: callers that `call` this without args would otherwise pass
+	// their own _this (e.g. a message string) in as _force
+	params [["_force", false, [false]]];
 	private _top = 0 max ((missionNamespace getVariable ["BPD_CloneHUD_MSG_TOP", 0.12]) min 0.8);
+	// Clone Immersive Mode: the GPS readout sits in the top-left - start the log under it
+	if (missionNamespace getVariable ["BPD_CloneHUD_immActive", false]) then { _top = (_top max 0.3) min 0.8; };
 	private _wid = 0.15 max ((missionNamespace getVariable ["BPD_CloneHUD_MSG_WIDTH", 0.48]) min 0.95);
 	private _key = [_top, _wid, safezoneW, safezoneH];
 	if (!_force && {_key isEqualTo (missionNamespace getVariable ["BPD_CloneHUD_msgLayoutKey", []])}) exitWith {};
@@ -127,8 +131,8 @@ BPD_CloneHUD_fnc_msgLayout = {
 
 HUD_fnc_parseText = {
 	if (!HUD_systemMessageAllowed) exitWith {};
-	call BPD_CloneHUD_fnc_msgLayout;
-	private _textScale = safezoneH / 1.81818;
+	[false] call BPD_CloneHUD_fnc_msgLayout;
+	private _textScale = (safezoneH / 1.81818) * (0.3 max (missionNamespace getVariable ["BPD_CloneHUD_MSG_SCALE", 1]));
 	private _style = missionNamespace getVariable ["BPD_CloneHUD_MSG_STYLE", 2];
 	private _font = if (_style == 2) then { " font='EtelkaMonospacePro'" } else { "" };
 	private _structuredText = "<t align='left'" + format [" size='%1'%2>", [_textScale, _textScale * 0.92] select (_style == 2), _font] + "%1</t>";

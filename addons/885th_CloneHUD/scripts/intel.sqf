@@ -19,7 +19,11 @@
 	  squad - with an optional marker (your aim point, or where the Zeus
 	  module was placed). Shown as a priority HUD line; players without a
 	  booted HUD get it in chat + a hint instead. Who may send: squad
-	  leaders + Zeus (or everyone - server setting).
+	  leaders + Zeus (or everyone - server setting). Yellow fireteam
+	  troopers can send too, to every player squad in the mission
+	  (BPD_CloneHUD_INTEL_YELLOW). Zeus can pick any single player squad,
+	  and any sender can narrow it to one fireteam colour (each receiver
+	  checks its own assignedTeam).
 
 	  "Clone HUD > Intel Log" lists the last 10 pings / intel received.
 
@@ -223,48 +227,230 @@ BPD_CloneHUD_fnc_pingReceive = {
 // ------------------------------------------------------------
 //  Intel broadcasts
 // ------------------------------------------------------------
-BPD_CloneHUD_fnc_canSendIntel = {
-	if ((missionNamespace getVariable ["BPD_CloneHUD_INTEL_SENDERS", 0]) == 1) exitWith {true};
-	(leader group player == player) || {!isNull (getAssignedCuratorLogic player)}
+// Yellow fireteam = intel relay: mission-wide sending (server setting)
+BPD_CloneHUD_fnc_isIntelRelay = {
+	(missionNamespace getVariable ["BPD_CloneHUD_INTEL_YELLOW", true]) && {assignedTeam player == "YELLOW"}
 };
 
+BPD_CloneHUD_fnc_canSendIntel = {
+	if ((missionNamespace getVariable ["BPD_CloneHUD_INTEL_SENDERS", 0]) == 1) exitWith {true};
+	(leader group player == player) || {!isNull (getAssignedCuratorLogic player)} || {call BPD_CloneHUD_fnc_isIntelRelay}
+};
+
+// Every group with at least one player in it, optionally only sides
+// friendly to _side.
+BPD_CloneHUD_fnc_playerGroups = {
+	params [["_side", sideUnknown]];
+	allGroups select {
+		private _g = _x;
+		(units _g) findIf { isPlayer _x } > -1
+		&& {_side isEqualTo sideUnknown || {_side getFriend (side _g) >= 0.6}}
+	}
+};
+
+// Shared clock for marker lifetimes / the active-intel list (server time
+// in MP so every machine agrees, mission time in SP).
+BPD_CloneHUD_fnc_intelNow = { [time, serverTime] select isMultiplayer };
+
+// Marker lifetimes the send window offers (seconds). -1 = the server
+// default (Intel Marker Time), 0 = until Zeus completes / removes it.
+BPD_CloneHUD_intelDurations = [
+	["Default", -1], ["1 min", 60], ["5 min", 300], ["15 min", 900],
+	["30 min", 1800], ["1 hour", 3600], ["Until completed / removed", 0]
+];
+
+// Map marker look per intel type: [marker type, colour]
+BPD_CloneHUD_intelMapStyle = [
+	["hd_unknown", "ColorBlue"],
+	["hd_warning", "ColorOrange"],
+	["hd_objective", "ColorGreen"]
+];
+
+BPD_CloneHUD_intelReceived = createHashMap;	// id -> [type, text, label, markPos] (what this client got)
+BPD_CloneHUD_intelMapMarkers = createHashMap;	// id -> [marker name, local expiry (diag_tickTime, -1 = none)]
+
+// Active intel with a marker, shared with everyone (Zeus lists it in the
+// Complete / Remove module): [id, type, text, markPos, expiresAt (intelNow, -1 none), fromName]
+BPD_CloneHUD_fnc_intelActive = {
+	private _now = call BPD_CloneHUD_fnc_intelNow;
+	(missionNamespace getVariable ["BPD_CloneHUD_intelActiveList", []]) select { (_x select 4) < 0 || {(_x select 4) > _now} }
+};
+BPD_CloneHUD_fnc_intelActiveSet = {
+	params ["_add", "_removeId"];
+	private _list = call BPD_CloneHUD_fnc_intelActive;	// also drops expired entries
+	if (_removeId isNotEqualTo "") then { _list = _list select { (_x select 0) != _removeId }; };
+	if (_add isNotEqualTo []) then { _list pushBack _add; };
+	missionNamespace setVariable ["BPD_CloneHUD_intelActiveList", _list, true];
+};
+
+// _team: "" = everyone reached, or "RED" / "GREEN" / "BLUE" / "YELLOW" /
+// "MAIN" (white) = only that fireteam (each receiver checks its own team).
+// _duration: marker lifetime in s (-1 default, 0 until completed / removed).
+// _onMap: also put it on the map.
 BPD_CloneHUD_fnc_intelSend = {
-	params ["_type", "_text", "_target", "_markPos", "_fromName", "_fromGroup"];
+	params ["_type", "_text", "_target", "_markPos", "_fromName", "_fromGroup", ["_team", ""], ["_duration", -1], ["_onMap", true]];
 	if (_text isEqualTo "") exitWith { hint "Type a message first."; };
+	if (_target isEqualTo []) exitWith { hint "Nobody to send it to."; };
 	private _id = format ["%1_%2", _fromName, round (diag_tickTime * 100)];
-	[[_type, _text select [0, 160], _fromName, _fromGroup, _markPos, _id]] remoteExec ["BPD_CloneHUD_fnc_intelReceive", _target];
+	if (_duration < 0) then { _duration = missionNamespace getVariable ["BPD_CloneHUD_INTEL_MARKER_TIME", 120]; };
+	_text = _text select [0, 160];
+	if !(_markPos isEqualTo []) then {
+		private _exp = if (_duration == 0) then {-1} else { (call BPD_CloneHUD_fnc_intelNow) + _duration };
+		[[_id, _type, _text, _markPos, _exp, _fromName], ""] call BPD_CloneHUD_fnc_intelActiveSet;
+	};
+	[[_type, _text, _fromName, _fromGroup, _markPos, _id, _team, _duration, _onMap]] remoteExec ["BPD_CloneHUD_fnc_intelReceive", _target];
 };
 
 BPD_CloneHUD_fnc_intelReceive = {
 	params ["_data"];
 	if (!hasInterface) exitWith {};
-	_data params ["_type", "_text", "_fromName", "_fromGroup", "_markPos", "_id"];
+	_data params ["_type", "_text", "_fromName", "_fromGroup", "_markPos", "_id", ["_team", ""], ["_duration", -1], ["_onMap", true]];
+	if (_team isNotEqualTo "" && {assignedTeam player != _team}) exitWith {};
 	// datalink jammed: the broadcast never arrives (a short note says so)
 	if ((missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2) exitWith {
 		if (call BPD_CloneHUD_fnc_hudUp) then {
 			["<t color='#ff3b30'>INCOMING INTEL LOST</t> - jamming", "bpdIntelLost", 5] call HUD_fnc_addSystemMessage;
 		};
 	};
+	if (_duration < 0) then { _duration = missionNamespace getVariable ["BPD_CloneHUD_INTEL_MARKER_TIME", 120]; };
 	(BPD_CloneHUD_intelTypes param [_type, BPD_CloneHUD_intelTypes select 0]) params ["_label", "_hex", "_rgba", "_icon", "_sound"];
 	private _safe = [_text] call BPD_CloneHUD_fnc_intelEscape;
 	private _from = if (_fromGroup isEqualTo "") then {_fromName} else { format ["%1 (%2)", _fromName, _fromGroup] };
 	private _where = if (_markPos isEqualTo []) then {""} else {
 		format [" - grid %1, %2", mapGridPosition (ASLToAGL _markPos), [_markPos] call BPD_CloneHUD_fnc_bearingText]
 	};
+	if (_team isNotEqualTo "") then {
+		_label = _label + " " + (["WHITE", _team] select (_team != "MAIN")) + " TEAM";
+	};
 	private _line = format ["<t color='%1' font='PuristaBold'>%2</t>  %3<t color='#8aa0a8'>%4 - %5</t>", _hex, _label, _safe, _where, _from];
 	[_line] call BPD_CloneHUD_fnc_intelLogAdd;
 	playSound _sound;
+	BPD_CloneHUD_intelReceived set [_id, [_type, _text, _label, _markPos]];
+
+	if !(_markPos isEqualTo []) then {
+		private _exp = if (_duration == 0) then {1e10} else { diag_tickTime + _duration };
+		// 3D marker (drawn while the HUD is up, so it's there once you boot)
+		BPD_CloneHUD_intelMarkers set ["intel_" + _id, [_markPos, _icon, _rgba, _label, _exp]];
+		// map marker
+		if (_onMap && {missionNamespace getVariable ["BPD_CloneHUD_INTEL_MAP", true]}) then {
+			(BPD_CloneHUD_intelMapStyle param [_type, BPD_CloneHUD_intelMapStyle select 0]) params ["_mType", "_mCol"];
+			private _mk = createMarkerLocal ["bpdIntel_" + _id, ASLToAGL _markPos];
+			_mk setMarkerTypeLocal _mType;
+			_mk setMarkerColorLocal _mCol;
+			_mk setMarkerTextLocal format ["%1: %2", _label, _text select [0, 48]];
+			BPD_CloneHUD_intelMapMarkers set [_id, [_mk, [diag_tickTime + _duration, -1] select (_duration == 0)]];
+		};
+	};
 
 	if (call BPD_CloneHUD_fnc_hudUp) then {
 		[_line, "bpdIntel_" + _id, missionNamespace getVariable ["BPD_CloneHUD_INTEL_MSG_TIME", 20]] call HUD_fnc_addSystemMessage;
-		if !(_markPos isEqualTo []) then {
-			BPD_CloneHUD_intelMarkers set ["intel_" + _id, [_markPos, _icon, _rgba, _label, diag_tickTime + (missionNamespace getVariable ["BPD_CloneHUD_INTEL_MARKER_TIME", 120])]];
-		};
 	} else {
 		// no visor HUD: still get the intel
 		systemChat format ["[%1] %2%3 - %4", _label, _text, _where, _from];
 		hint parseText _line;
 	};
+};
+
+// Objective complete / intel removed - sent to everyone; only clients that
+// got that intel react. _complete: true = OBJECTIVE COMPLETE fanfare,
+// false = just clear it quietly.
+BPD_CloneHUD_fnc_intelResolve = {
+	params ["_id", ["_complete", true], ["_by", ""]];
+	if (!hasInterface) exitWith {};
+	private _got = BPD_CloneHUD_intelReceived getOrDefault [_id, []];
+	if (_got isEqualTo []) exitWith {};
+	_got params ["_type", "_text", "_label", "_markPos"];
+	BPD_CloneHUD_intelReceived deleteAt _id;
+	private _keep = missionNamespace getVariable ["BPD_CloneHUD_OBJ_DONE_TIME", 60];
+	private _mm = BPD_CloneHUD_intelMapMarkers getOrDefault [_id, []];
+
+	if (!_complete) exitWith {
+		BPD_CloneHUD_intelMarkers deleteAt ("intel_" + _id);
+		if (_mm isNotEqualTo []) then { deleteMarkerLocal (_mm select 0); BPD_CloneHUD_intelMapMarkers deleteAt _id; };
+		if (call BPD_CloneHUD_fnc_hudUp) then {
+			[format ["<t color='#8aa0a8'>%1 CLEARED</t>  %2", _label, [_text select [0, 60]] call BPD_CloneHUD_fnc_intelEscape], "bpdIntelClr_" + _id, 8] call HUD_fnc_addSystemMessage;
+		};
+	};
+
+	private _safe = [_text] call BPD_CloneHUD_fnc_intelEscape;
+	private _what = ["INTEL RESOLVED", "OBJECTIVE COMPLETE"] select (_type == 2);
+	private _line = format ["<t color='#3cb371' font='PuristaBold'>%1</t>  %2%3", _what, _safe, (if (_by isEqualTo "") then {""} else { format ["<t color='#8aa0a8'> - %1</t>", _by] })];
+	[_line] call BPD_CloneHUD_fnc_intelLogAdd;
+	// the 3D marker turns green and reads COMPLETE for a while
+	if !(_markPos isEqualTo []) then {
+		BPD_CloneHUD_intelMarkers set ["intel_" + _id, [_markPos, "\A3\ui_f\data\map\markers\military\objective_CA.paa", [0.24, 0.85, 0.44, 0.95], "COMPLETE", diag_tickTime + (_keep min 30)]];
+	};
+	// the map marker goes grey with a tick, then clears
+	if (_mm isNotEqualTo []) then {
+		private _mk = _mm select 0;
+		_mk setMarkerColorLocal "ColorGrey";
+		_mk setMarkerTextLocal format ["COMPLETE: %1", _text select [0, 44]];
+		_mm set [1, [diag_tickTime + _keep, -1] select (_keep <= 0)];
+	};
+	if (call BPD_CloneHUD_fnc_hudUp) then {
+		[_line, "bpdIntelDone_" + _id, missionNamespace getVariable ["BPD_CloneHUD_INTEL_MSG_TIME", 20]] call HUD_fnc_addSystemMessage;
+	};
+	// the game's own task-complete card + sound
+	if (missionNamespace getVariable ["BPD_CloneHUD_OBJ_NOTIFY", true]) then {
+		["TaskSucceeded", ["", (["Intel resolved: ", ""] select (_type == 2)) + (_text select [0, 80])]] call BIS_fnc_showNotification;
+	} else {
+		playSound "BPD_CloneHUD_logBell";
+	};
+};
+
+// Zeus: complete or remove an active objective / intel (ZEN module).
+// Lists everything still active, nearest to where the module was placed first.
+BPD_CloneHUD_fnc_intelResolveDialog = {
+	params [["_pos", []]];
+	private _list = call BPD_CloneHUD_fnc_intelActive;
+	if (_list isEqualTo []) exitWith { ["No active objectives or intel markers.", "bpdResolveNone", 4] call HUD_fnc_addSystemMessage; systemChat "[Clone HUD] No active objectives or intel markers."; };
+	if (_pos isNotEqualTo []) then {
+		_list = _list apply { [(_x select 3) distance2D _pos, _x] };
+		_list sort true;
+		_list = _list apply { _x select 1 };
+	};
+	private _parent = findDisplay ([46, 312] select (!isNull findDisplay 312));
+	private _d = _parent createDisplay "RscDisplayEmpty";
+	if (isNull _d) exitWith {};
+	private _mk = {
+		params ["_cls", "_p", ["_text", ""]];
+		private _c = _d ctrlCreate [_cls, -1];
+		_c ctrlSetPosition _p;
+		if (_text != "") then { _c ctrlSetText _text; };
+		_c ctrlCommit 0;
+		_c
+	};
+	private _x0 = 0.18; private _w = 0.64;
+	(["RscText", [_x0, 0.3, _w, 0.34]] call _mk) ctrlSetBackgroundColor [0.04, 0.07, 0.09, 0.94];
+	(["RscText", [_x0, 0.3, _w, 0.06], "COMPLETE OBJECTIVE / CLEAR INTEL (ZEUS)"] call _mk) ctrlSetBackgroundColor [0.1, 0.4, 0.22, 1];
+	["RscText", [_x0 + 0.02, 0.38, 0.4, 0.04], "Objective / intel (nearest first)"] call _mk;
+	private _combo = ["RscCombo", [_x0 + 0.02, 0.42, _w - 0.04, 0.045]] call _mk;
+	private _now = call BPD_CloneHUD_fnc_intelNow;
+	{
+		_x params ["", "_type", "_text", "_mpos", "_exp"];
+		private _left = if (_exp < 0) then {"no time limit"} else { format ["%1 min left", ceil ((_exp - _now) / 60)] };
+		_combo lbAdd format ["%1: %2  (grid %3, %4)", (BPD_CloneHUD_intelTypes param [_type, ["INTEL"]]) select 0, _text select [0, 50], mapGridPosition (ASLToAGL _mpos), _left];
+	} forEach _list;
+	_combo lbSetCurSel 0;
+	["RscText", [_x0 + 0.02, 0.48, _w - 0.04, 0.05], "Complete: green COMPLETE marker + task card for everyone who got it. Clear: just remove it."] call _mk;
+	private _done = ["RscButton", [_x0 + 0.02, 0.57, 0.18, 0.05], "COMPLETE"] call _mk;
+	private _clear = ["RscButton", [_x0 + 0.22, 0.57, 0.18, 0.05], "CLEAR"] call _mk;
+	private _cancel = ["RscButton", [_x0 + _w - 0.16, 0.57, 0.14, 0.05], "CANCEL"] call _mk;
+	_d setVariable ["bpd", [_combo, _list]];
+	private _act = {
+		params ["_btn", "_complete"];
+		private _d = ctrlParent _btn;
+		(_d getVariable "bpd") params ["_combo", "_list"];
+		private _e = _list param [0 max lbCurSel _combo, []];
+		if (_e isEqualTo []) exitWith {};
+		[[], _e select 0] call BPD_CloneHUD_fnc_intelActiveSet;
+		[_e select 0, _complete, "COMMAND"] remoteExec ["BPD_CloneHUD_fnc_intelResolve", 0];
+		_d closeDisplay 1;
+	};
+	_d setVariable ["bpdAct", _act];
+	_done ctrlAddEventHandler ["ButtonClick", { params ["_b"]; [_b, true] call ((ctrlParent _b) getVariable "bpdAct"); }];
+	_clear ctrlAddEventHandler ["ButtonClick", { params ["_b"]; [_b, false] call ((ctrlParent _b) getVariable "bpdAct"); }];
+	_cancel ctrlAddEventHandler ["ButtonClick", { (ctrlParent (_this select 0)) closeDisplay 2; }];
 };
 
 // Send-intel window. _markPos: ASL position for the optional marker
@@ -285,48 +471,79 @@ BPD_CloneHUD_fnc_intelDialog = {
 		_c
 	};
 	private _x0 = 0.18; private _w = 0.64;
-	private _bg = ["RscText", [_x0, 0.22, _w, 0.56]] call _mk;
+	private _bg = ["RscText", [_x0, 0.16, _w, 0.7]] call _mk;
 	_bg ctrlSetBackgroundColor [0.04, 0.07, 0.09, 0.94];
-	private _title = ["RscText", [_x0, 0.22, _w, 0.06], (["SEND INTEL", "SEND INTEL (ZEUS)"] select _zeus)] call _mk;
+	private _title = ["RscText", [_x0, 0.16, _w, 0.06], (["SEND INTEL", "SEND INTEL (ZEUS)"] select _zeus)] call _mk;
 	_title ctrlSetBackgroundColor [0.1, 0.32, 0.4, 1];
-	["RscText", [_x0 + 0.02, 0.3, 0.3, 0.04], "Message"] call _mk;
-	private _edit = ["RscEdit", [_x0 + 0.02, 0.34, _w - 0.04, 0.05]] call _mk;
-	["RscText", [_x0 + 0.02, 0.41, 0.3, 0.04], "Send to"] call _mk;
-	private _toCombo = ["RscCombo", [_x0 + 0.02, 0.45, 0.29, 0.045]] call _mk;
-	["RscText", [_x0 + 0.33, 0.41, 0.3, 0.04], "Type"] call _mk;
-	private _typeCombo = ["RscCombo", [_x0 + 0.33, 0.45, 0.29, 0.045]] call _mk;
-	private _cb = ["RscCheckBox", [_x0 + 0.02, 0.52, 0.04, 0.05]] call _mk;
-	["RscText", [_x0 + 0.07, 0.52, 0.55, 0.05], (if (_markPos isEqualTo []) then {"No marker position available"} else {
+	["RscText", [_x0 + 0.02, 0.24, 0.3, 0.04], "Message"] call _mk;
+	private _edit = ["RscEdit", [_x0 + 0.02, 0.28, _w - 0.04, 0.05]] call _mk;
+	["RscText", [_x0 + 0.02, 0.35, 0.3, 0.04], "Send to"] call _mk;
+	private _toCombo = ["RscCombo", [_x0 + 0.02, 0.39, 0.29, 0.045]] call _mk;
+	["RscText", [_x0 + 0.33, 0.35, 0.3, 0.04], "Type"] call _mk;
+	private _typeCombo = ["RscCombo", [_x0 + 0.33, 0.39, 0.29, 0.045]] call _mk;
+	["RscText", [_x0 + 0.02, 0.45, 0.3, 0.04], "Fireteam"] call _mk;
+	private _teamCombo = ["RscCombo", [_x0 + 0.02, 0.49, 0.29, 0.045]] call _mk;
+	["RscText", [_x0 + 0.33, 0.45, 0.3, 0.04], "Marker stays"] call _mk;
+	private _durCombo = ["RscCombo", [_x0 + 0.33, 0.49, 0.29, 0.045]] call _mk;
+	private _cb = ["RscCheckBox", [_x0 + 0.02, 0.56, 0.04, 0.05]] call _mk;
+	["RscText", [_x0 + 0.07, 0.56, 0.55, 0.05], (if (_markPos isEqualTo []) then {"No marker position available"} else {
 		format ["Place a marker at %1 (grid %2)", ["my aim point", "the module position"] select _zeus, mapGridPosition (ASLToAGL _markPos)]
 	})] call _mk;
-	private _send = ["RscButton", [_x0 + _w - 0.32, 0.7, 0.14, 0.05], "SEND"] call _mk;
-	private _cancel = ["RscButton", [_x0 + _w - 0.16, 0.7, 0.14, 0.05], "CANCEL"] call _mk;
+	private _cbMap = ["RscCheckBox", [_x0 + 0.02, 0.62, 0.04, 0.05]] call _mk;
+	["RscText", [_x0 + 0.07, 0.62, 0.55, 0.05], "Also mark it on the map"] call _mk;
+	["RscText", [_x0 + 0.02, 0.69, _w - 0.04, 0.05], "Objectives stay until Zeus completes them with 'Complete HUD Objective' when set to Until completed."] call _mk;
+	private _send = ["RscButton", [_x0 + _w - 0.32, 0.78, 0.14, 0.05], "SEND"] call _mk;
+	private _cancel = ["RscButton", [_x0 + _w - 0.16, 0.78, 0.14, 0.05], "CANCEL"] call _mk;
 
 	private _targets = [];
+	private _add = { params ["_n", "_t"]; _toCombo lbAdd _n; _targets pushBack _t; };
 	if (_zeus) then {
-		{ _x params ["_n", "_t"]; _toCombo lbAdd _n; _targets pushBack _t; } forEach [["BLUFOR", west], ["OPFOR", east], ["Independent", resistance], ["Everyone", 0]];
-		if (!isNull _zeusObj && {_zeusObj isKindOf "CAManBase"}) then {
-			_toCombo lbAdd format ["%1's squad (%2)", name _zeusObj, groupId group _zeusObj];
-			_targets pushBack (group _zeusObj);
-			_toCombo lbSetCurSel (count _targets - 1);
-		} else {
-			_toCombo lbSetCurSel 0;
+		{ _x call _add; } forEach [["BLUFOR", west], ["OPFOR", east], ["Independent", resistance], ["Everyone", 0], ["All player squads", [] call BPD_CloneHUD_fnc_playerGroups]];
+		// every player squad on its own, so Zeus can give each team its own intel
+		private _sel = 0;
+		{
+			private _g = _x;
+			[format ["Squad: %1 (%2, %3 players)", groupId _g, side _g, { isPlayer _x } count units _g], _g] call _add;
+			if (!isNull _zeusObj && {group _zeusObj == _g}) then { _sel = count _targets - 1; };
+		} forEach ([] call BPD_CloneHUD_fnc_playerGroups);
+		// placed on an AI unit's squad that isn't a player squad
+		if (_sel == 0 && {!isNull _zeusObj} && {_zeusObj isKindOf "CAManBase"}) then {
+			[format ["%1's squad (%2)", name _zeusObj, groupId group _zeusObj], group _zeusObj] call _add;
+			_sel = count _targets - 1;
 		};
+		_toCombo lbSetCurSel _sel;
 	} else {
-		_toCombo lbAdd format ["My squad (%1)", groupId group player]; _targets pushBack (group player);
-		_toCombo lbAdd "All friendlies"; _targets pushBack (side group player);
+		[format ["My squad (%1)", groupId group player], group player] call _add;
+		if (call BPD_CloneHUD_fnc_isIntelRelay) then {
+			["All squads in the mission (Yellow relay)", [side group player] call BPD_CloneHUD_fnc_playerGroups] call _add;
+		};
+		if (leader group player == player || {!isNull (getAssignedCuratorLogic player)} || {(missionNamespace getVariable ["BPD_CloneHUD_INTEL_SENDERS", 0]) == 1}) then {
+			["All friendlies", side group player] call _add;
+		};
 		_toCombo lbSetCurSel 0;
 	};
+	private _teams = ["", "RED", "GREEN", "BLUE", "YELLOW", "MAIN"];
+	{ _teamCombo lbAdd _x; } forEach ["Everyone in it", "Red", "Green", "Blue", "Yellow", "White"];
+	_teamCombo lbSetCurSel 0;
 	{ _typeCombo lbAdd (_x select 0); } forEach BPD_CloneHUD_intelTypes;
 	_typeCombo lbSetCurSel 0;
+	{ _durCombo lbAdd (_x select 0); } forEach BPD_CloneHUD_intelDurations;
+	_durCombo lbSetCurSel 0;
+	// picking OBJECTIVE defaults the marker to "until completed"
+	_typeCombo setVariable ["bpdDur", _durCombo];
+	_typeCombo ctrlAddEventHandler ["LBSelChanged", {
+		params ["_c", "_i"];
+		if (_i == 2) then { (_c getVariable "bpdDur") lbSetCurSel (count BPD_CloneHUD_intelDurations - 1); };
+	}];
 	_cb cbSetChecked !(_markPos isEqualTo []);
-	if (_markPos isEqualTo []) then { _cb ctrlEnable false; };
+	_cbMap cbSetChecked !(_markPos isEqualTo []);
+	if (_markPos isEqualTo []) then { _cb ctrlEnable false; _cbMap ctrlEnable false; };
 
-	_d setVariable ["bpd", [_edit, _toCombo, _typeCombo, _cb, _targets, _markPos, _zeus]];
+	_d setVariable ["bpd", [_edit, _toCombo, _typeCombo, _cb, _targets, _markPos, _zeus, _teamCombo, _teams, _durCombo, _cbMap]];
 	_send ctrlAddEventHandler ["ButtonClick", {
 		params ["_btn"];
 		private _d = ctrlParent _btn;
-		(_d getVariable "bpd") params ["_edit", "_toCombo", "_typeCombo", "_cb", "_targets", "_markPos", "_zeus"];
+		(_d getVariable "bpd") params ["_edit", "_toCombo", "_typeCombo", "_cb", "_targets", "_markPos", "_zeus", "_teamCombo", "_teams", "_durCombo", "_cbMap"];
 		private _text = ctrlText _edit;
 		if (_text isEqualTo "") exitWith { hint "Type a message first."; };
 		private _from = if (_zeus) then {["COMMAND", ""]} else {[name player, groupId group player]};
@@ -336,7 +553,10 @@ BPD_CloneHUD_fnc_intelDialog = {
 			_targets select (0 max lbCurSel _toCombo),
 			[[], _markPos] select (cbChecked _cb),
 			_from select 0,
-			_from select 1
+			_from select 1,
+			_teams select (0 max lbCurSel _teamCombo),
+			(BPD_CloneHUD_intelDurations select (0 max lbCurSel _durCombo)) select 1,
+			cbChecked _cbMap
 		] call BPD_CloneHUD_fnc_intelSend;
 		_d closeDisplay 1;
 	}];
@@ -362,6 +582,14 @@ BPD_CloneHUD_fnc_intelDialogPlayer = {
 		if (!isNull _c && {ctrlShown _c} && {BPD_CloneHUD_intelLogUntil <= diag_tickTime || {!(call BPD_CloneHUD_fnc_hudUp)}}) then {
 			_c ctrlShow false;
 		};
+		// intel / objective map markers past their time
+		private _now = diag_tickTime;
+		private _gone = [];
+		{
+			_y params ["_mk", "_exp"];
+			if (_exp >= 0 && {_now > _exp}) then { deleteMarkerLocal _mk; _gone pushBack _x; };
+		} forEach BPD_CloneHUD_intelMapMarkers;
+		{ BPD_CloneHUD_intelMapMarkers deleteAt _x; BPD_CloneHUD_intelReceived deleteAt _x; } forEach _gone;
 	};
 };
 
@@ -429,5 +657,11 @@ if (hasInterface && {!isNil "zen_custom_modules_fnc_register"} && {isNil "BPD_Cl
 	["885th Clone HUD", "Send HUD Intel", {
 		params ["_posASL", "_obj"]; // ZEN passes the module position as ASL
 		[_posASL, true, _obj] call BPD_CloneHUD_fnc_intelDialog;
+	}] call zen_custom_modules_fnc_register;
+	// place it on / near an objective marker: lists active objectives and
+	// intel, nearest first - Complete (fanfare) or Clear (remove quietly)
+	["885th Clone HUD", "Complete HUD Objective", {
+		params ["_posASL"];
+		[_posASL] call BPD_CloneHUD_fnc_intelResolveDialog;
 	}] call zen_custom_modules_fnc_register;
 };

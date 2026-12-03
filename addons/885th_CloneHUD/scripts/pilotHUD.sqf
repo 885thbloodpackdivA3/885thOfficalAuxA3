@@ -68,6 +68,109 @@ BPD_CloneHUD_fnc_phudWatch = {
 	}]];
 };
 
+// Any LAAT (LAAT/i, LAAT/c, 885th variants): class name has "laat" in it
+BPD_CloneHUD_fnc_isLAAT = {
+	params ["_veh"];
+	private _t = typeOf _veh;
+	private _cache = missionNamespace getVariable ["BPD_CloneHUD_laatCache", ["", false]];
+	if (_t isEqualTo (_cache select 0)) exitWith { _cache select 1 };
+	private _is = ((toLower _t) find "laat") >= 0;
+	BPD_CloneHUD_laatCache = [_t, _is];
+	_is
+};
+
+// Active warnings, most urgent first: [[text, level], ...]
+// level 2 = PULL UP / MISSILE (red, fast tone), 1 = the rest (amber, soft tone)
+BPD_CloneHUD_fnc_phudWarnings = {
+	params ["_veh"];
+	private _out = [];
+	private _v = velocity _veh;
+	private _vs = _v select 2;
+	private _agl = (getPos _veh) select 2;
+	private _air = !isTouchingGround _veh;
+	// PULL UP: under 3 s to the ground, or nose well down and low and fast.
+	// Not on LAATs - they drop fast into hover / landing all the time.
+	private _pitch = asin ((((vectorDir _veh) select 2) max -1) min 1);
+	if (!([_veh] call BPD_CloneHUD_fnc_isLAAT) && {_air} && {_vs < -8} && {_agl < 300} && {(_agl / (-_vs)) < 3 || {_pitch < -25 && {_agl < 120}}}) then {
+		_out pushBack ["PULL UP", 2];
+	};
+	// MISSILE: tracked by the IncomingMissile watcher, with a clock bearing
+	BPD_CloneHUD_phudThreats = BPD_CloneHUD_phudThreats select {
+		!isNull (_x select 0) && {time - (_x select 1) < ([6, 20] select (_x select 2))}
+	};
+	private _msl = BPD_CloneHUD_phudThreats select { _x select 2 };
+	if (_msl isNotEqualTo []) then {
+		private _near = (_msl apply { [_veh distance (_x select 0), _x select 0] });
+		_near sort true;
+		private _m = (_near select 0) select 1;
+		private _clock = round ((_veh getRelDir _m) / 30) mod 12;
+		if (_clock == 0) then { _clock = 12; };
+		_out pushBack [format ["MISSILE  %1 O'CLOCK  %2 m", _clock, round (_veh distance _m)], 2];
+	} else {
+		if (BPD_CloneHUD_phudThreats isNotEqualTo []) then { _out pushBack ["LAUNCH", 2]; };
+	};
+	if (_veh isKindOf "Plane" && {_air} && {speed _veh < getNumber (configOf _veh >> "stallSpeed")}) then { _out pushBack ["STALL", 1]; };
+	private _engD = _veh getHitPointDamage "HitEngine";
+	if (!isNil "_engD" && {_engD > 0.7}) then { _out pushBack ["ENGINE FAILURE", 1]; };
+	if (damage _veh > 0.7) then { _out pushBack ["HULL CRITICAL", 1]; };
+	if (fuel _veh < 0.1) then { _out pushBack ["LOW FUEL", 1]; };
+	_out
+};
+
+// Big flashing warning banner + tones, run from the pilot-mode loop (10 Hz)
+// so it works with the Pilot HUD off and in 3rd person too.
+BPD_CloneHUD_phudWarnNextTone = 0;
+BPD_CloneHUD_fnc_phudWarnTick = {
+	params ["_on"];
+	private _d = uiNamespace getVariable ["BPD_CloneHUD_INDICATOR_BASE", displayNull];
+	if (isNull _d) exitWith {};
+	private _c = _d displayCtrl 27771;
+	if (isNull _c) then {
+		_c = _d ctrlCreate ["RscStructuredText", 27771];
+		_c ctrlShow false;
+		_c ctrlCommit 0;
+	};
+	// size (Warning Banner Size): width and text scale together, centred
+	private _sz = 0.5 max ((missionNamespace getVariable ["BPD_CloneHUD_PILOT_WARN_SIZE", 1]) min 2);
+	if !(_sz isEqualTo (_c getVariable ["bpdSize", -1])) then {
+		_c setVariable ["bpdSize", _sz];
+		private _w = 0.24 * safezoneW * _sz;
+		_c ctrlSetPosition [safezoneX + (safezoneW - _w) / 2, safezoneY + 0.62 * safezoneH, _w, 0.05 * safezoneH];
+		_c ctrlSetFontHeight (0.026 * safezoneH * _sz);
+		_c ctrlCommit 0;
+	};
+	private _veh = objectParent player;
+	private _list = if (_on && {!isNull _veh} && {missionNamespace getVariable ["BPD_CloneHUD_PILOT_WARN_BANNER", true]} && {!visibleMap} && {isNull curatorCamera}) then {
+		if !(_veh isEqualTo (missionNamespace getVariable ["BPD_CloneHUD_phudWarnVeh", objNull])) then {
+			BPD_CloneHUD_phudWarnVeh = _veh;
+			[_veh] call BPD_CloneHUD_fnc_phudWatch;
+		};
+		[_veh] call BPD_CloneHUD_fnc_phudWarnings
+	} else { [] };
+	if (_list isEqualTo []) exitWith { if (ctrlShown _c) then { _c ctrlShow false; }; };
+
+	(_list select 0) params ["_top", "_lvl"];
+	private _flash = (diag_tickTime % 0.6) < 0.38;
+	private _bg = if (_lvl == 2) then { [[0.55, 0.03, 0.02, 0.55], [0.85, 0.06, 0.04, 0.85]] select _flash } else { [[0.45, 0.28, 0.02, 0.5], [0.7, 0.45, 0.05, 0.75]] select _flash };
+	_c ctrlSetBackgroundColor _bg;
+	private _rest = (_list select [1]) apply { _x select 0 };
+	_c ctrlSetStructuredText parseText format [
+		"<t align='center' valign='middle' font='PuristaBold' size='%1' color='#ffffff' shadow='2'>%2</t>%3",
+		1,
+		_top,
+		(if (_rest isEqualTo []) then {""} else { format ["<br/><t align='center' font='PuristaMedium' size='0.7' color='#ffe0d0'>%1</t>", _rest joinString "  ·  "] })
+	];
+	private _p = ctrlPosition _c;
+	_c ctrlSetPosition [_p select 0, _p select 1, _p select 2, (ctrlTextHeight _c) + 0.006 * safezoneH];
+	_c ctrlCommit 0;
+	if (!ctrlShown _c) then { _c ctrlShow true; };
+
+	if ((missionNamespace getVariable ["BPD_CloneHUD_PILOT_WARN_SOUND", true]) && {diag_tickTime > BPD_CloneHUD_phudWarnNextTone}) then {
+		playSound (["BPD_CloneHUD_pilotWarnLow", "BPD_CloneHUD_pilotWarnHigh"] select (_lvl == 2));
+		BPD_CloneHUD_phudWarnNextTone = diag_tickTime + ([2.2, 0.75] select (_lvl == 2));
+	};
+};
+
 BPD_CloneHUD_fnc_phudDraw = {
 	if !(missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false]) exitWith {};
 	if !(missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD", true]) exitWith {};
@@ -401,16 +504,13 @@ BPD_CloneHUD_fnc_phudDraw = {
 	};
 
 	// ---- warnings ----
-	private _warn = [];
-	if (_air && {_vs < -8} && {_agl < 250} && {(_agl / (-_vs)) < 3}) then { _warn pushBack "PULL UP"; };
-	if (_isPlane && {_air} && {_spd < getNumber (configOf _veh >> "stallSpeed")}) then { _warn pushBack "STALL"; };
-	if (_msl) then { _warn pushBack "MISSILE"; };
-	if (fuel _veh < 0.1) then { _warn pushBack "LOW FUEL"; };
-	private _engD = _veh getHitPointDamage "HitEngine";
-	if (!isNil "_engD" && {_engD > 0.7}) then { _warn pushBack "ENGINE"; };
-	if (damage _veh > 0.7) then { _warn pushBack "HULL"; };
-	if (_warn isNotEqualTo [] && {(diag_tickTime % 0.8) < 0.5}) then {
-		[[0, -0.28], _warn joinString "   ", 1.3, _red] call _T;
+	// normally the big 2D banner (BPD_CloneHUD_fnc_phudWarnTick) shows them;
+	// drawn here only with the banner turned off
+	if !(missionNamespace getVariable ["BPD_CloneHUD_PILOT_WARN_BANNER", true]) then {
+		private _warn = ([_veh] call BPD_CloneHUD_fnc_phudWarnings) apply { _x select 0 };
+		if (_warn isNotEqualTo [] && {(diag_tickTime % 0.8) < 0.5}) then {
+			[[0, -0.28], _warn joinString "   ", 1.3, _red] call _T;
+		};
 	};
 
 	// ---- status line ----

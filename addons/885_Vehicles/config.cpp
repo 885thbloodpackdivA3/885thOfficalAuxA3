@@ -6,7 +6,7 @@ class Cfgpatches
 	class 885th_Vehicles
 	{
 		author = "885th Bloodpack Div";
-		requiredAddons[] = {"A3_Data_F", "A3_Weapons_F", "A3_Characters_F", "3AS_LAAT", "3AS_ARC_170", "3AS_Republic_Heli_LAS", "3AS_ITT", "TKE_Ext_Core_V", "ls_core", "FIR_AirWeaponSystem_US", "cba_main", "885th_Armor"};
+		requiredAddons[] = {"A3_Data_F", "A3_Weapons_F", "A3_Characters_F", "3AS_LAAT", "3AS_ARC_170", "3AS_Vwing","3AS_Republic_Heli_LAS", "3AS_ITT", "TKE_Ext_Core_V", "ls_core", "FIR_AirWeaponSystem_US", "cba_main", "885th_Armor"};
 		requiredVersion = 0.1;
 		units[] = {
 			"885th_LSV_base_F",
@@ -1636,7 +1636,16 @@ class CfgVehicles
 		};
 	};
 
-	class 3AS_Vwing_base;
+	class Plane_Fighter_03_base_F;
+	// Reference only: lets 885th_VWING extend the 3AS Components (sensors) and
+	// inherit the base UserActions. Without "class UserActions;" here, the V-wing's
+	// "class UserActions : UserActions" bound to the empty root stub and wiped the
+	// vanilla Plane_Fighter_03_Eject action (driverCanEject=0, so no eject at all).
+	class 3AS_Vwing_base: Plane_Fighter_03_base_F
+	{
+		class UserActions;
+		class Components;
+	};
 	class 885th_VWING_Base: 3AS_Vwing_base
 	{
 		scope = 0;
@@ -1662,15 +1671,19 @@ class CfgVehicles
 		author = "ONIBushido";
 		scope = 2;
 		scopeCurator = 2;
-		displayname = "[885th] V-WING Mk.1";
+		// Lore: Kuat Systems Engineering Alpha-3 Nimbus-class V-wing. Short-range,
+		// carrier-launched Republic interceptor: fastest and lightest Republic fighter,
+		// twin laser cannons only (no missiles, no ground attack), Q7 astromech.
+		// Flight model stays the 3AS one (maxSpeed 1100 vs ARC-170 738).
+		displayname = "[885th] Alpha-3 Nimbus V-Wing";
 		class UserActions : UserActions
 		{
 			// Emergency repair (scripts\arc170, shared with the ARC-170): patches hull +
 			// components up to the CBA cap. 1 charge, reloaded by refueling while landed.
-			// Bindable as Custom Controls "Use Action 14".
+			// Shown as the Q7 astromech's damage control. Bindable as "Use Action 14".
 			class BPD_EmergencyRepair
 			{
-				displayName="<t color='#7dff9a'>Emergency Repair</t>";
+				displayName="<t color='#7dff9a'>Q7 Damage Control</t>";
 				position="action";
 				radius=10;
 				onlyForPlayer=0;
@@ -1687,7 +1700,71 @@ class CfgVehicles
 		editorSubcategory = "Sub885thLWFighters";
 		camouflage = 6.0;
 		ejectSpeed[] = { 0, 60, 0 };
-		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3as_Z95_1000Rnd_Light_shells","3as_Z95_1000Rnd_Light_shells","3AS_LAAT_8Rnd_Missile_AGM","120Rnd_CMFlare_Chaff_Magazine","3AS_PylonMissile_ARC_2Rnd_Missile_AA","3AS_PylonMissile_ARC_2Rnd_Missile_AA","3AS_PylonMissile_ARC_2Rnd_Missile_AA","3AS_PylonMissile_ARC_2Rnd_Missile_AA","3AS_PylonMissile_ARC_2Rnd_Missile_AA","3AS_PylonMissile_ARC_2Rnd_Missile_AA","PylonRack_Missile_AMRAAM_C_x2","PylonRack_Missile_AMRAAM_C_x2","PylonRack_Missile_AMRAAM_C_x2","PylonRack_Missile_AMRAAM_C_x2","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
+		// Guns only: the twin laser cannons (3 x 700) + 2 flare mags. No missiles / AGM.
+		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
+		// Short-range, carrier-dependent: less fuel than the 3AS default (2000).
+		// Refuelling while landed also reloads the Q7 damage-control charge.
+		fuelCapacity = 1200;
+		// No laser-guided weapons / ground designation on an interceptor
+		laserScanner = 0;
+		// Air-superiority sensors: longer air radar, radar blind to ground targets,
+		// no laser sensor, datalink to the fleet. Other values as 3AS.
+		class Components: Components
+		{
+			class SensorsManagerComponent
+			{
+				class Components
+				{
+					class IRSensorComponent: SensorTemplateIR
+					{
+						class AirTarget { minRange=8000; maxRange=8000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
+						class GroundTarget { minRange=3000; maxRange=3000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
+						angleRangeHorizontal=360;
+						angleRangeVertical=360;
+						maxTrackableSpeed=600;
+						typeRecognitionDistance=2000;
+						maxFogSeeThrough=0.995;
+					};
+					class VisualSensorComponent: SensorTemplateVisual
+					{
+						class AirTarget { minRange=10000; maxRange=10000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
+						class GroundTarget { minRange=4000; maxRange=4000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
+						angleRangeHorizontal=360;
+						angleRangeVertical=360;
+						maxTrackableSpeed=400;
+						typeRecognitionDistance=2000;
+					};
+					class PassiveRadarSensorComponent: SensorTemplatePassiveRadar
+					{
+						class AirTarget { minRange=32000; maxRange=32000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						class GroundTarget { minRange=20000; maxRange=20000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						typeRecognitionDistance=12000;
+						angleRangeHorizontal=360;
+						angleRangeVertical=360;
+					};
+					class ActiveRadarSensorComponent: SensorTemplateActiveRadar
+					{
+						class AirTarget { minRange=18000; maxRange=18000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						class GroundTarget { minRange=0; maxRange=0; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						typeRecognitionDistance=12000;
+						angleRangeHorizontal=180;
+						angleRangeVertical=200;
+						groundNoiseDistanceCoef=0.2;
+						maxGroundNoiseDistance=200;
+						minSpeedThreshold=30;
+						maxSpeedThreshold=40;
+					};
+					class NVSensorComponent: SensorTemplateNV
+					{
+						class AirTarget { minRange=8000; maxRange=8000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						class GroundTarget { minRange=4000; maxRange=4000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						angleRangeHorizontal=90;
+						angleRangeVertical=90;
+					};
+					class DataLinkSensorComponent: SensorTemplateDataLink {};
+				};
+			};
+		};
 		armor = 125;
 		armorStructural = 1.0;
 		armorFuel = 1.5;
@@ -1695,7 +1772,7 @@ class CfgVehicles
 		armorAvionics = 1.0;
 		crew = "885th_Pilot";
 		cost = 1000;
-		weapons[] = {"3AS_Vwing_Medium_Cannon", "3AS_Z95_Light_Cannon", "CMFlareLauncher", "3AS_ARC_Missile_AA", "3AS_LAAT_Missile_AGM", "weapon_AMRAAMLauncher"};
+		weapons[] = {"3AS_Vwing_Medium_Cannon", "CMFlareLauncher"};
 		textureList[] = {
 			"885th_LC",
 			1,

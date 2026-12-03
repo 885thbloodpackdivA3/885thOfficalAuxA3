@@ -46,7 +46,7 @@ isNil {
 		"icon2d", "layout", "ammoStyle", "hudEventhandler", "hudBootUp", "hudInit",
 		"systemMessages", "updateDamageIndicator", "squadMed", "teamList",
 		"radar", "system", "vanillaHud", "ctab", "intel", "comms", "jamming",
-		"mineDetect", "visorCrack", "killCounter", "downed", "emp", "crosshair", "pilotMode", "pilotHUD"
+		"mineDetect", "visorCrack", "killCounter", "downed", "emp", "crosshair", "pilotMode", "pilotHUD", "immersive"
 	];
 };
 
@@ -181,6 +181,18 @@ HUD_SUIT_LABEL = "[UNKNOWN]";
 	if (isNil "BPD_CloneHUD_fnc_cycleLink") exitWith {false};
 	call BPD_CloneHUD_fnc_cycleLink
 }, "", [0x23, [true, false, false]]] call CBA_fnc_addKeybind;
+
+// Tac Map zoom - only acts while the Tac Map is up (otherwise the key passes
+// through). Steps the same zoom the cTab device uses.
+["885th BPD Clone HUD","BPD_CloneHUD_tacZoomInKey", "Tac Map Zoom In", {
+	if (isNil "BPD_CloneHUD_fnc_tacmapZoom") exitWith {false};
+	[true] call BPD_CloneHUD_fnc_tacmapZoom
+}, "", [0xC9, [true, false, false]]] call CBA_fnc_addKeybind; // Shift+Page Up
+
+["885th BPD Clone HUD","BPD_CloneHUD_tacZoomOutKey", "Tac Map Zoom Out", {
+	if (isNil "BPD_CloneHUD_fnc_tacmapZoom") exitWith {false};
+	[false] call BPD_CloneHUD_fnc_tacmapZoom
+}, "", [0xD1, [true, false, false]]] call CBA_fnc_addKeybind; // Shift+Page Down
 
 ["885th BPD Clone HUD","BPD_CloneHUD_nextHcamKey", "Next Helm Cam Feed", {
 	if (isNil "BPD_CloneHUD_fnc_nextHcam") exitWith {false};

@@ -212,11 +212,88 @@ BPD_CloneHUD_fnc_exitMode = {
 // on the player at the chosen zoom and draws cTab's own BFT + user
 // markers with cTab's own functions, so it matches the tablet; plus the
 // HUD's pings / intel markers. Datalink jammed: own position only.
+// Which device the Tac Map stands in for (frame setting, or Auto = the
+// device carried: Tablet > Holo-pad > DAGR): 1 DAGR, 2 Android, 3 Tablet.
+BPD_CloneHUD_fnc_tacmapFrameSel = {
+	private _sel = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_FRAME", 0];
+	if (_sel in [0, 4]) then {
+		private _dev = call BPD_CloneHUD_fnc_deviceState;
+		private _auto = call {
+			if ((_dev select 0) select 1) exitWith {3};
+			if ((_dev select 1) select 1) exitWith {2};
+			if ((_dev select 2) select 1) exitWith {1};
+			1
+		};
+		// "None" keeps its plain panel, but still zooms like the carried device
+		if (_sel == 0) then { _sel = _auto; } else { _sel = -_auto; };
+	};
+	_sel
+};
+
+// cTab display + setting that hold that device's zoom (km across the screen)
+BPD_CloneHUD_fnc_tacmapDevice = {
+	switch (abs (call BPD_CloneHUD_fnc_tacmapFrameSel)) do {
+		case 3: { ["cTab_Tablet_dlg", "mapScaleDlg"] };
+		case 2: { ["cTab_Android_dsp", "mapScaleDsp"] };
+		default { ["cTab_microDAGR_dsp", "mapScaleDsp"] };
+	}
+};
+
+// Map scale for the Tac Map. Zoom mode "Match cTab" (default) uses the same
+// zoom as the device's own cTab screen, with cTab's own formula - zoom in /
+// out on the device and the Tac Map follows (and the Tac Map zoom keys
+// change the device's zoom). "Fixed" uses the Tac Map Zoom slider.
+BPD_CloneHUD_tacmapScaleCache = [-1, 0.06];
+BPD_CloneHUD_fnc_tacmapScale = {
+	private _fixed = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM", 0.06];
+	if ((missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM_MODE", 0]) == 1) exitWith {_fixed};
+	if (isNil "cTab_fnc_getSettings" || {isNil "cTabMapScaleFactor"} || {cTabMapScaleFactor <= 0}) exitWith {_fixed};
+	if (diag_tickTime < (BPD_CloneHUD_tacmapScaleCache select 0)) exitWith { BPD_CloneHUD_tacmapScaleCache select 1 };
+	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key"];
+	private _km = [_dn, _key] call cTab_fnc_getSettings;
+	private _s = if (isNil "_km" || {!(_km isEqualType 0)} || {_km <= 0}) then {_fixed} else {
+		if (_key == "mapScaleDlg") then {
+			_km / cTabMapScaleFactor * 0.86 / (safezoneH * 0.8)	// cTab dialog formula (Tablet)
+		} else {
+			_km / cTabMapScaleFactor	// cTab display formula (DAGR / Android)
+		}
+	};
+	BPD_CloneHUD_tacmapScaleCache = [diag_tickTime + 0.5, _s];
+	_s
+};
+
+// Tac Map zoom keys: step the device's cTab zoom like cTab does
+// (doubling / halving between its min and max), so both stay in step.
+BPD_CloneHUD_fnc_tacmapZoom = {
+	params ["_in"];
+	if !(missionNamespace getVariable ["BPD_CloneHUD_tacmapActive", false]) exitWith {false};
+	if ((missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM_MODE", 0]) == 1 || {isNil "cTab_fnc_getSettings"}) exitWith {
+		private _z = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM", 0.06];
+		BPD_CloneHUD_TACMAP_ZOOM = 0.01 max ((_z * ([2, 0.5] select _in)) min 0.4);
+		true
+	};
+	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key"];
+	private _km = [_dn, _key] call cTab_fnc_getSettings;
+	private _min = [_dn, "mapScaleMin"] call cTab_fnc_getSettings;
+	private _max = [_dn, "mapScaleMax"] call cTab_fnc_getSettings;
+	if (isNil "_km" || {isNil "_min"} || {isNil "_max"}) exitWith {true};
+	_km = _min max ((_km * ([2, 0.5] select _in)) min _max);
+	_km = _min * 2 ^ round (log (_km / _min) / log 2);
+	[_dn, [[_key, _km]], false] call cTab_fnc_setSettings;
+	BPD_CloneHUD_tacmapScaleCache = [-1, 0];
+	[format ["Tac Map zoom: %1 km", _km], "bpdTacZoom", 2] call HUD_fnc_addSystemMessage;
+	true
+};
+
 BPD_CloneHUD_fnc_tacmapDraw = {
 	params ["_map"];
 	if (!BPD_CloneHUD_tacmapActive) exitWith {};
-	private _zoom = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM", 0.06];
-	_map ctrlMapAnimAdd [0, _zoom, getPosASL (vehicle player)];
+	// follow exactly like cTab's DAGR / Android screens: centred on your
+	// vehicle (or you) every frame
+	private _me = missionNamespace getVariable ["cTab_player", player];
+	if (isNull _me) then { _me = player; };
+	private _veh = vehicle _me;
+	_map ctrlMapAnimAdd [0, call BPD_CloneHUD_fnc_tacmapScale, getPosASL _veh];
 	ctrlMapAnimCommit _map;
 	private _jammed = (missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2;
 	if (!_jammed && {!isNil "cTabIconSize"} && {!isNil "cTabBFTmembers"}) then {
@@ -229,8 +306,15 @@ BPD_CloneHUD_fnc_tacmapDraw = {
 			_map drawIcon [_icon, _rgba, _pos, 20, 20, 0, "", 0, 0.03, "RobotoCondensedBold", "right"];
 		} forEach BPD_CloneHUD_intelMarkers;
 	};
-	// self
-	_map drawIcon ["\A3\ui_f\data\map\VehicleIcons\iconmanvirtual_ca.paa", [1, 0.85, 0.2, 1], getPosASL (vehicle player), 22, 22, getDirVisual (vehicle player), "", 0, 0.03, "RobotoCondensedBold", "right"];
+	// self - cTab's own arrow, colour and size
+	_map drawIcon [
+		"\A3\ui_f\data\map\VehicleIcons\iconmanvirtual_ca.paa",
+		missionNamespace getVariable ["cTabMicroDAGRfontColour", [1, 0.85, 0.2, 1]],
+		getPosASL _veh,
+		missionNamespace getVariable ["cTabTADownIconBaseSize", 22],
+		missionNamespace getVariable ["cTabTADownIconBaseSize", 22],
+		direction _veh, "", 1, 0.03, "TahomaB", "right"
+	];
 };
 
 // Feedback that reaches the player even before the HUD has booted

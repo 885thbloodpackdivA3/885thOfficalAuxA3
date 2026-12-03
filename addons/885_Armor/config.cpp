@@ -6,9 +6,13 @@
 #define HFX_TROOPER  "comp:thr=-18,ratio=4|hp:hz=300|lp:hz=3200|dist:drive=3,mix=0.4"
 #define HFX_PILOT    HFX_TROOPER
 // Heavier sealed-commando voice: slightly lower pitch, more chest/low-end, darker top,
-// harder compression and grit, short metallic helmet resonance. Used by Katarn and ONI MC helms.
+// harder compression and grit, short metallic helmet resonance. Used by Katarn (RC) helms.
 #define HFX_COMMANDO "pitch:semi=-1|hp:hz=180|ls:hz=250,db=4|lp:hz=2800|comp:thr=-22,ratio=6|dist:drive=5,mix=0.5|comb:ms=3,fb=0.3|limit:ceil=-1"
 #define HFX_HAZARD   HFX_TROOPER
+// ONI veteran: the trooper chain, a little deeper. Lower high-pass and a small chest lift
+// for more weight, slightly darker top, a touch firmer compression. No pitch shift or
+// helmet resonance, so it stays clearly a clone voice and not the RC/commando sound.
+#define HFX_ONI      "comp:thr=-20,ratio=4.5|hp:hz=220|ls:hz=250,db=2.5|lp:hz=3000|dist:drive=3,mix=0.4"
 
 class Cfgpatches
 {
@@ -634,7 +638,7 @@ class CfgWeapons
 	};
 	class 885th_ONI_MC_Helmet_Base: JLTS_CloneHelmetP2MC
 	{
-		HelmetFXChain = HFX_COMMANDO;
+		HelmetFXChain = HFX_ONI;
 		scope=0;
 		author = "885th Bloodpack Division";
 		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneHelmetP2_ui_ca.paa";

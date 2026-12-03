@@ -24,6 +24,7 @@ BPD_CloneHUD_fnc_drawIcon = {
 	// pilot mode (pilotMode.sqf): no world markers in the cockpit - not
 	// drawing lets the PFH below hide the whole pool
 	if (missionNamespace getVariable ["BPD_CloneHUD_pilotHideMarkers", false]) exitWith {};
+	if (missionNamespace getVariable ["BPD_CloneHUD_immHideMarkers", false]) exitWith {};	// Clone Immersive Mode, squad list & intel only
 	private _disp = uiNamespace getVariable ["BPD_CloneHUD_INDICATOR_BASE", displayNull];
 	if (isNull _disp) exitWith {};
 	private _pool = uiNamespace getVariable ["BPD_CloneHUD_icon2dPool", []];

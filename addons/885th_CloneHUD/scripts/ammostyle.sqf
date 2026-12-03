@@ -106,8 +106,40 @@ BPD_CloneHUD_fnc_fireMode = {
 	"SEMI"
 };
 
+// Style in use right now: in the cockpit (pilot mode) "Cockpit Ammo
+// Counter" (BPD_CloneHUD_PILOT_AMMO: 0 off, 1 A, 2 B, 3 same as on foot)
+// overrides the on-foot style.
+BPD_CloneHUD_fnc_ammoStyleNow = {
+	private _foot = missionNamespace getVariable ["BPD_CloneHUD_AMMO_STYLE", 0];
+	if !(missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false]) exitWith { _foot };
+	private _p = missionNamespace getVariable ["BPD_CloneHUD_PILOT_AMMO", 2];
+	[_p, _foot] select (_p == 3)
+};
+
+// Cockpit: countermeasure launcher of your seat -> [rounds left, magazines]
+BPD_CloneHUD_fnc_ammoCM = {
+	params ["_veh", "_turret"];
+	private _rounds = 0;
+	private _mags = 0;
+	{
+		private _w = _x;
+		if (getText (configFile >> "CfgWeapons" >> _w >> "simulation") == "cmlauncher") then {
+			private _compat = compatibleMagazines _w;
+			{
+				if ((_x select 0) in _compat && {(_x select 1) isEqualTo _turret}) then {
+					_rounds = _rounds + (_x select 2);
+					_mags = _mags + 1;
+				};
+			} forEach magazinesAllTurrets _veh;
+		};
+	} forEach (_veh weaponsTurret _turret);
+	[_rounds, _mags]
+};
+
 BPD_CloneHUD_fnc_ammoVitalsOn = {
-	(missionNamespace getVariable ["BPD_CloneHUD_AMMO_VITALS", 1]) > 0
+	// cockpit: no bar / status line - hull, engine and fuel are on the Flight Readout
+	!(missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false])
+	&& {(missionNamespace getVariable ["BPD_CloneHUD_AMMO_VITALS", 1]) > 0}
 };
 
 // Called from hudInit once the indicator display exists.
@@ -138,7 +170,7 @@ BPD_CloneHUD_fnc_ammoCreate = {
 BPD_CloneHUD_fnc_ammoLayout = {
 	private _ctrls = uiNamespace getVariable ["BPD_CloneHUD_ammoCtrls", createHashMap];
 	if (count _ctrls == 0) exitWith {};
-	private _style = missionNamespace getVariable ["BPD_CloneHUD_AMMO_STYLE", 0];
+	private _style = call BPD_CloneHUD_fnc_ammoStyleNow;
 	if (_style < 1 || {_style > 2}) exitWith {};
 	private _vitals = call BPD_CloneHUD_fnc_ammoVitalsOn;
 	((BPD_CloneHUD_ammoArt select _style) select ([0, 1] select _vitals)) params ["_tex", "_cw", "_ch", "_wFrac", "_rects"];
@@ -219,7 +251,7 @@ BPD_CloneHUD_fnc_ammoVitals = {
 	};
 	// healthy = the style's own accent instead of the list's green
 	private _rgba = if (_level == 0 && {_label == "OK"}) then {
-		[[0.27, 0.78, 0.84, 0.9], [0.16, 0.51, 0.86, 0.9]] select ((missionNamespace getVariable ["BPD_CloneHUD_AMMO_STYLE", 1]) == 2)
+		[[0.27, 0.78, 0.84, 0.9], [0.16, 0.51, 0.86, 0.9]] select ((call BPD_CloneHUD_fnc_ammoStyleNow) == 2)
 	} else {
 		[_color, 0.9] call BPD_CloneHUD_fnc_hexToRGBA
 	};
@@ -232,7 +264,8 @@ BPD_CloneHUD_fnc_ammoVitals = {
 BPD_CloneHUD_fnc_ammoState = {
 	private _veh = vehicle player;
 	if (_veh != player) exitWith {
-		private _turret = (assignedVehicleRole player) param [1, [-1]];
+		private _turret = if (player == driver _veh) then { [-1] } else { _veh unitTurret player };
+		if (_turret isEqualTo []) exitWith { ["", "---", "--"] };
 		private _ws = weaponState [_veh, _turret];
 		if ((_ws select 0) == "") exitWith { ["", "---", "--"] };
 		private _mags = { _x in (_ws select 3) } count (_veh magazinesTurret [_turret, false]);
@@ -294,8 +327,10 @@ BPD_CloneHUD_fnc_ammoUpdate = {
 	params ["_show"];
 	private _ctrls = uiNamespace getVariable ["BPD_CloneHUD_ammoCtrls", createHashMap];
 	if (count _ctrls == 0) exitWith {};
-	private _style = missionNamespace getVariable ["BPD_CloneHUD_AMMO_STYLE", 0];
-	[_style > 0] call BPD_CloneHUD_fnc_ammoInfoArt;
+	private _style = call BPD_CloneHUD_fnc_ammoStyleNow;
+	private _cockpit = missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false];
+	private _veh = vehicle player;
+	[(missionNamespace getVariable ["BPD_CloneHUD_AMMO_STYLE", 0]) > 0] call BPD_CloneHUD_fnc_ammoInfoArt;
 	private _modeOn = missionNamespace getVariable ["BPD_CloneHUD_AMMO_FIREMODE", true];
 	private _modeLabel = if (_show && {_modeOn}) then { call BPD_CloneHUD_fnc_fireMode } else { "" };
 	[_ctrls, _show && {_modeOn} && {_style == 0}, _modeLabel] call BPD_CloneHUD_fnc_modeDefault;
@@ -331,6 +366,8 @@ BPD_CloneHUD_fnc_ammoUpdate = {
 	// weapon + ammo
 	(call BPD_CloneHUD_fnc_ammoState) params ["_weap", "_rounds", "_mags"];
 	private _pic = if (_weap == "") then {""} else { getText (configFile >> "CfgWeapons" >> _weap >> "picture") };
+	// aircraft guns rarely have a picture - show the aircraft instead
+	if (_cockpit && {_pic == ""}) then { _pic = getText (configOf _veh >> "picture"); };
 	if (_pic != (_ctrls get "weap") getVariable ["bpdPic", "?"]) then {
 		(_ctrls get "weap") ctrlSetText _pic;
 		(_ctrls get "weap") setVariable ["bpdPic", _pic];
@@ -347,14 +384,31 @@ BPD_CloneHUD_fnc_ammoUpdate = {
 
 	// grenades / throwables: icon and count of the SELECTED throwable only
 	// (e.g. 3 blue smokes -> 3), not every throwable you carry
-	private _cur = currentThrowable player;
-	private _cls = _cur param [0, ""];
-	private _gCount = if (_cls == "") then { 0 } else { { _x == _cls } count (magazines player) };
-	private _gPic = if (_cls != "") then { getText (configFile >> "CfgMagazines" >> _cls >> "picture") } else { "" };
+	// (cockpit: countermeasures of your seat instead)
+	private _gCount = 0;
+	private _gPic = "";
+	private _gCol = "#ebf0f2";
+	if (_cockpit) then {
+		private _turret = if (player == driver _veh) then { [-1] } else { _veh unitTurret player };
+		([_veh, _turret] call BPD_CloneHUD_fnc_ammoCM) params ["_cmRounds", "_cmMags"];
+		_gCount = _cmRounds;
+		_gPic = "\885th_CloneHUD\textures\ammo\cm_icon_ca.paa";
+		_gCol = ["#ebf0f2", "#ffb347", "#ff5a4a"] select ((parseNumber (_cmRounds < 20)) + (parseNumber (_cmRounds <= 0)));
+		// spelled out in the strip above the weapon (zeroing isn't used in the cockpit)
+		(_ctrls get "zero") ctrlSetStructuredText parseText (if (_cmMags == 0 && {_cmRounds == 0}) then {
+			"<t align='center' valign='middle' font='PuristaBold' color='#8aa0a8'>NO COUNTERMEASURES</t>"
+		} else {
+			format ["<t align='center' valign='middle' font='PuristaBold' color='%1'>CM %2 LEFT  <t color='#8aa0a8' font='PuristaMedium'>%3 MAG%4</t></t>", _gCol, _cmRounds, _cmMags, ["S", ""] select (_cmMags == 1)]
+		});
+	} else {
+		private _cls = (currentThrowable player) param [0, ""];
+		_gCount = if (_cls == "") then { 0 } else { { _x == _cls } count (magazines player) };
+		_gPic = if (_cls != "") then { getText (configFile >> "CfgMagazines" >> _cls >> "picture") } else { "" };
+	};
 	if (_gPic != (_ctrls get "gren") getVariable ["bpdPic", "?"]) then {
 		(_ctrls get "gren") ctrlSetText _gPic;
 		(_ctrls get "gren") setVariable ["bpdPic", _gPic];
 	};
 	(_ctrls get "gren") ctrlSetTextColor [1, 1, 1, [_alpha, 0.35 * _alpha] select (_gCount == 0)];
-	(_ctrls get "grenN") ctrlSetStructuredText parseText format ["<t align='right' valign='middle' font='PuristaBold' color='#ebf0f2'>%1</t>", _gCount];
+	(_ctrls get "grenN") ctrlSetStructuredText parseText format ["<t align='right' valign='middle' font='PuristaBold' color='%2'>%1</t>", _gCount, _gCol];
 };

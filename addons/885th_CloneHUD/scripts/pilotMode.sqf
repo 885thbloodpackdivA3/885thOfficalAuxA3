@@ -71,6 +71,10 @@ BPD_CloneHUD_fnc_pilotDeclutter = {
 	private _ids = if (!_on || _level == 0) then { [] } else {
 		if (_level == 2) then { BPD_CloneHUD_pilotHideMinimal + BPD_CloneHUD_pilotHideFull } else { BPD_CloneHUD_pilotHideMinimal }
 	};
+	// Cockpit Ammo Counter on: the ammo panel stays (it shows the aircraft's weapon)
+	if (_on && {!isNil "BPD_CloneHUD_fnc_ammoStyleNow"} && {(call BPD_CloneHUD_fnc_ammoStyleNow) > 0}) then {
+		_ids = _ids - [27690, 27691, 27692, 27693, 27694, 27695, 27696, 27697, 27698, 27699];
+	};
 	{
 		private _d = uiNamespace getVariable [_x, displayNull];
 		if (!isNull _d) then {
@@ -114,7 +118,7 @@ BPD_CloneHUD_fnc_flightCtrl = {
 	private _c = _d displayCtrl 27770;
 	if (isNull _c) then {
 		_c = _d ctrlCreate ["RscStructuredText", 27770];
-		_c ctrlSetBackgroundColor [0, 0, 0, 0.35];
+		_c ctrlSetBackgroundColor [0.02, 0.05, 0.07, 0.55];
 		_c ctrlShow false;
 		_c ctrlCommit 0;
 		_c setVariable ["bpdLayoutDone", false];
@@ -126,11 +130,11 @@ BPD_CloneHUD_fnc_flightLayout = {
 	private _c = call BPD_CloneHUD_fnc_flightCtrl;
 	if (isNull _c) exitWith {};
 	private _s = ["FLIGHT"] call BPD_CloneHUD_fnc_layoutScale;
-	private _w = 0.17 * safezoneW * _s;
-	private _h = 0.25 * safezoneH * _s;
+	private _w = 0.19 * safezoneW * _s;
+	private _h = 0.2 * safezoneH * _s;	// placement size; the tick shrinks it to the text
 	(["FLIGHT", _w, _h] call BPD_CloneHUD_fnc_layoutPos) params ["_px", "_py"];
 	_c ctrlSetPosition [_px, _py, _w, _h];
-	_c ctrlSetFontHeight (0.018 * safezoneH * _s);
+	_c ctrlSetFontHeight (0.022 * safezoneH * _s);
 	_c ctrlCommit 0;
 	_c setVariable ["bpdLayoutDone", true];
 };
@@ -146,10 +150,28 @@ BPD_CloneHUD_fnc_flightText = {
 	private _ok = "#3cb371";
 	private _row = {
 		params ["_label", "_value", ["_col", _val]];
-		format ["<t align='left' color='%1'>%2</t><t align='right' color='%3'>%4</t>", _hud, _label, _col, _value]
+		format ["<t align='left' color='%1' font='PuristaBold'>%2</t><t align='right' color='%3' font='PuristaMedium'>%4</t>", _hud, _label, _col, _value]
+	};
+	// segmented bar row: LABEL  ■■■■■■■□□□  value
+	private _bar = {
+		params ["_label", "_frac", ["_value", ""], ["_rgb", []]];
+		_frac = 0 max (_frac min 1);
+		if (_rgb isEqualTo []) then {
+			_rgb = [[0.27, 0.78, 0.84], [1, 0.7, 0.28], [1, 0.23, 0.19]] select ((parseNumber (_frac < 0.6)) + (parseNumber (_frac < 0.3)));
+		};
+		private _on = round (_frac * 10);
+		private _seg = "";
+		for "_i" from 1 to 10 do {
+			private _a = [0.18, 0.95] select (_i <= _on);
+			_seg = _seg + format ["<img size='0.62' image='#(argb,8,8,3)color(%1,%2,%3,%4)'/><t size='0.25'> </t>", _rgb select 0, _rgb select 1, _rgb select 2, _a];
+		};
+		if (_value isEqualTo "") then { _value = (round (_frac * 100)) call _pct; };
+		format ["<t align='left' color='%1' font='PuristaBold'>%2</t><t align='right'>%3  <t color='%4' font='PuristaMedium'>%5</t></t>", _hud, _label, _seg, [_rgb select 0, _rgb select 1, _rgb select 2] call BIS_fnc_colorRGBtoHTML, _value]
 	};
 
-	private _lines = [format ["<t color='%1' size='0.8'>&gt; FLIGHT DATA</t>", _hud]];
+	private _name = getText (configOf _veh >> "displayName");
+	_name = toUpper ((((_name select [0, 22]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
+	private _lines = [format ["<t align='left' color='%1' font='PuristaBold'>&gt; FLIGHT DATA</t><t align='right' color='#8aa0a8' size='0.8'>%2</t>", _hud, _name]];
 
 	private _spd = round (speed _veh);
 	private _agl = round ((getPos _veh) select 2);
@@ -157,66 +179,81 @@ BPD_CloneHUD_fnc_flightText = {
 	private _vs = (velocity _veh) select 2;
 	private _vsTxt = format ["%1%2 m/s", ["", "+"] select (_vs >= 0), (round (_vs * 10)) / 10];
 	private _vsCol = if (_vs < -10 && {_agl < 150}) then {_caution} else {_val};
+	private _isPlane = _veh isKindOf "Plane";
 
 	// the Pilot HUD (pilotHUD.sqf) already shows speed / altitude / heading -
 	// while it's up the readout keeps to the aircraft's systems
 	private _phudUp = diag_tickTime - (missionNamespace getVariable ["BPD_CloneHUD_phudShownAt", -1]) < 0.5;
 	if (!_phudUp) then {
-		_lines pushBack (["SPD", format ["%1 km/h", _spd]] call _row);
-		_lines pushBack (["ALT", format ["%1 m AGL", _agl]] call _row);
-		_lines pushBack (["", format ["<t size='0.8'>%1 m ASL</t>", _asl]] call _row);
-		_lines pushBack (["V/S", _vsTxt, _vsCol] call _row);
 		private _hdg = (round (getDir _veh)) mod 360;
+		_lines pushBack (["SPD", format ["%1 km/h", _spd]] call _row);
+		_lines pushBack (["ALT", format ["%1 m <t color='#8aa0a8' size='0.8'>AGL</t>   %2 m <t color='#8aa0a8' size='0.8'>ASL</t>", _agl, _asl]] call _row);
+		_lines pushBack (["V/S", _vsTxt, _vsCol] call _row);
 		_lines pushBack (["HDG", format ["%1%2°", ["", "0", "00"] select ((3 - count str _hdg) max 0), _hdg]] call _row);
-
-		if (_veh isKindOf "Plane") then {
-			_lines pushBack (["THR", (round ((airplaneThrottle _veh) * 100)) call _pct] call _row);
-		};
 	};
-	if (!(_veh isKindOf "Plane") && {isAutoHoverOn _veh}) then { _lines pushBack (["HOVER", "AUTO", _ok] call _row); };
 
-	private _fuel = round ((fuel _veh) * 100);
-	_lines pushBack (["FUEL", _fuel call _pct, [_val, _caution, _warn] select ((parseNumber (_fuel < 25)) + (parseNumber (_fuel < 10)))] call _row);
-
-	private _hull = round ((1 - damage _veh) * 100);
+	// ---- systems as bars ----
+	_lines pushBack (["FUEL", fuel _veh] call _bar);
 	private _engD = _veh getHitPointDamage "HitEngine";
 	if (isNil "_engD") then { _engD = 0; };
-	private _eng = round ((1 - _engD) * 100);
-	private _hCol = [_val, _caution, _warn] select ((parseNumber (_hull < 60)) + (parseNumber (_hull < 30)));
-	private _eCol = [_val, _caution, _warn] select ((parseNumber (_eng < 60)) + (parseNumber (_eng < 30)));
-	_lines pushBack (["HULL", format ["<t color='%1'>%2</t>  <t color='%3'>ENG</t> <t color='%4'>%5</t>", _hCol, _hull call _pct, _hud, _eCol, _eng call _pct]] call _row);
-
-	// current weapon of the seat you're in
-	private _turret = if (player == driver _veh) then { [-1] } else { _veh unitTurret player };
-	if !(_turret isEqualTo []) then {
-		private _ws = weaponState [_veh, _turret];
-		private _w = _ws param [0, ""];
-		if (_w != "") then {
-			private _name = getText (configFile >> "CfgWeapons" >> _w >> "displayName");
-			if (_name == "") then { _name = _w; };
-			_name = toUpper ((((_name select [0, 18]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
-			_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2", _name, _ws param [4, 0]]] call _row);
-		};
+	_lines pushBack (["HULL", 1 - damage _veh] call _bar);
+	_lines pushBack (["ENG", 1 - _engD] call _bar);
+	if (_isPlane) then {
+		_lines pushBack (["THR", airplaneThrottle _veh, "", [0.27, 0.78, 0.84]] call _bar);
+	};
+	// 885th ARC-170 deflectors + emergency repair
+	if (_veh getVariable ["BPD_arc_registered", false]) then {
+		private _max = (missionNamespace getVariable ["AUX_885th_ARC_ShieldMax", 1]) max 0.001;
+		private _sh = (_veh getVariable ["BPD_arc_shield", 0]) / _max;
+		private _pw = ["BAL", "SHLD", "ENG"] select ((_veh getVariable ["BPD_arc_power", 0]) min 2);
+		_lines pushBack (["DEF", _sh, format ["%1%2 %3", round (_sh * 100), "%", _pw], [0.45, 0.75, 1]] call _bar);
 	};
 
-	// 885th LAAT systems
+	// ---- status chips ----
+	private _chips = [];
+	private _chip = { params ["_t", ["_c", _val]]; format ["<t color='%1' font='PuristaBold'>%2</t>", _c, _t] };
+	if (!_isPlane && {isAutoHoverOn _veh}) then { _chips pushBack (["AUTO HOVER", _ok] call _chip); };
+	if (_veh getVariable ["BPD_arc_repairing", false]) then {
+		_chips pushBack (["REPAIRING", _ok] call _chip);
+	} else {
+		private _rc = _veh getVariable ["BPD_arc_repairCharges", -1];
+		if (_rc >= 0) then { _chips pushBack ([format ["REP %1", _rc], [_val, _caution] select (_rc == 0)] call _chip); };
+	};
 	private _jl = _veh getVariable ["BPD_jumpLight", -1];
-	if (_jl > 0) then {
-		_lines pushBack (["JUMP", ["", "RED", "GREEN"] select _jl, ["", _warn, _ok] select _jl] call _row);
-	};
+	if (_jl > 0) then { _chips pushBack ([["", "JUMP RED", "JUMP GREEN"] select _jl, ["", _warn, _ok] select _jl] call _chip); };
 	private _rackMax = getNumber (configOf _veh >> "BPD_atrtRackMax");
 	if (_rackMax > 0) then {
 		private _n = {_x isKindOf "ls_vehicle_atrt_base"} count attachedObjects _veh;
-		_lines pushBack (["AT-RT", format ["%1/%2", _n, _rackMax], [_val, _ok] select (_n > 0)] call _row);
+		_chips pushBack ([format ["AT-RT %1/%2", _n, _rackMax], [_val, _ok] select (_n > 0)] call _chip);
 	};
 
-	// warnings
-	private _warns = [];
-	if (!isTouchingGround _veh && {_agl < 60} && {_vs < -12}) then { _warns pushBack "PULL UP"; };
-	if (_fuel < 10) then { _warns pushBack "LOW FUEL"; };
-	if (_eng < 30) then { _warns pushBack "ENGINE"; };
-	if (_warns isNotEqualTo [] && {(diag_tickTime % 1) < 0.6}) then {
-		_lines pushBack format ["<t align='center' color='%1'>%2</t>", _warn, _warns joinString "  |  "];
+	// current weapon - only when the cockpit ammo counter isn't showing it
+	if ((isNil "BPD_CloneHUD_fnc_ammoStyleNow") || {(call BPD_CloneHUD_fnc_ammoStyleNow) == 0}) then {
+		private _turret = if (player == driver _veh) then { [-1] } else { _veh unitTurret player };
+		if !(_turret isEqualTo []) then {
+			private _ws = weaponState [_veh, _turret];
+			private _w = _ws param [0, ""];
+			if (_w != "") then {
+				private _wn = getText (configFile >> "CfgWeapons" >> _w >> "displayName");
+				if (_wn == "") then { _wn = _w; };
+				_wn = toUpper ((((_wn select [0, 18]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
+				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2", _wn, _ws param [4, 0]]] call _row);
+			};
+		};
+	};
+	if (_chips isNotEqualTo []) then {
+		_lines pushBack format ["<t align='left' size='0.85'>%1</t>", _chips joinString "<t color='#8aa0a8'>  ·  </t>"];
+	};
+
+	// warnings live in the big banner (pilotHUD.sqf) - only here when that's off
+	if !(missionNamespace getVariable ["BPD_CloneHUD_PILOT_WARN_BANNER", true]) then {
+		private _warns = [];
+		if (!isTouchingGround _veh && {_agl < 60} && {_vs < -12} && {((toLower (typeOf _veh)) find "laat") < 0}) then { _warns pushBack "PULL UP"; };
+		if (fuel _veh < 0.1) then { _warns pushBack "LOW FUEL"; };
+		if (_engD > 0.7) then { _warns pushBack "ENGINE"; };
+		if (_warns isNotEqualTo [] && {(diag_tickTime % 1) < 0.6}) then {
+			_lines pushBack format ["<t align='center' color='%1' font='PuristaBold'>%2</t>", _warn, _warns joinString "  |  "];
+		};
 	};
 
 	_lines joinString "<br/>"
@@ -234,6 +271,13 @@ BPD_CloneHUD_fnc_flightTick = {
 	if (!_show) exitWith { if (ctrlShown _c) then { _c ctrlShow false; }; };
 	if !(_c getVariable ["bpdLayoutDone", false]) then { call BPD_CloneHUD_fnc_flightLayout; };
 	_c ctrlSetStructuredText parseText ([objectParent player] call BPD_CloneHUD_fnc_flightText);
+	// shrink the panel to its text, so no empty box hangs below it
+	private _p = ctrlPosition _c;
+	private _th = (ctrlTextHeight _c) + 0.004 * safezoneH;
+	if (abs ((_p select 3) - _th) > 0.002) then {
+		_c ctrlSetPosition [_p select 0, _p select 1, _p select 2, _th];
+		_c ctrlCommit 0;
+	};
 	if (!ctrlShown _c) then { _c ctrlShow true; };
 };
 
@@ -252,5 +296,6 @@ if (hasInterface && {isNil "BPD_CloneHUD_pilotPFH"}) then {
 		if (!_fxBusy) then { [_on] call BPD_CloneHUD_fnc_pilotDeclutter; };
 
 		[_on && {!_fxBusy}] call BPD_CloneHUD_fnc_flightTick;
+		if (!isNil "BPD_CloneHUD_fnc_phudWarnTick") then { [_on && {!_fxBusy}] call BPD_CloneHUD_fnc_phudWarnTick; };
 	}, 0.1] call CBA_fnc_addPerFrameHandler;
 };

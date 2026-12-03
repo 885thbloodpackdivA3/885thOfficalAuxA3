@@ -92,8 +92,11 @@ BPD_CloneHUD_fnc_vanillaMask = {
 	private _pm = call BPD_CloneHUD_fnc_pilotVanillaMode;
 	if (_pm > 0) exitWith {
 		private _m = [true,true,true,true,true,true,true,true,true,true];
-		// with ACE UI the vehicle / weapon panels go per-control (aceUiWanted)
-		if (isNil "ace_ui_fnc_setElementVisibility") then { _m set [1, false]; };
+		// "info" = the weapon panel (top right) and the aircraft status icons
+		// (top left). ACE UI's per-element list doesn't cover the aircraft
+		// icons, so in the cockpit the whole layer goes - the Clone HUD ammo
+		// counter and flight data replace it.
+		_m set [1, false];
 		if (_pm == 2) then { _m set [2, false]; _m set [3, false]; _m set [4, false]; _m set [8, false]; };
 		_m
 	};
@@ -112,7 +115,11 @@ BPD_CloneHUD_fnc_vanillaMask = {
 	// ("Vanilla Crosshair" picked as the HUD Crosshair keeps Arma's own)
 	// The scroll/action menu draws in the "cursors" layer too, so it is let
 	// back on for a few seconds after any scroll / action key press.
-	if ((missionNamespace getVariable ["BPD_CloneHUD_HIDE_CURSORS", true])
+	// BPD_CloneHUD_CURSOR_MODE: 0 keep, 1 smart (also back on while a unit /
+	// vehicle is under the cursor, so its brackets show), 2 hide
+	private _cm = missionNamespace getVariable ["BPD_CloneHUD_CURSOR_MODE", 0];
+	if (_cm > 0
+		&& {_cm == 2 || {isNull cursorTarget}}
 		&& {(missionNamespace getVariable ["BPD_CloneHUD_CROSSHAIR", 1]) != 4}
 		&& {diag_tickTime > (missionNamespace getVariable ["BPD_CloneHUD_actionMenuUntil", -1])}
 		&& {vehicle player == player}

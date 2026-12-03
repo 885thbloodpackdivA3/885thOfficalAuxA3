@@ -4,7 +4,7 @@ class CfgPatches
 	{
 		author = "885th Bloodpack Division + Indecisive Armoury Team";
 		name = "885th REP Weapons";
-		requiredAddons[] = {"A3_data_F", "A3_anims_F", "A3_Sounds_F", "A3_weapons_F", "A3_characters_F", "A3_Characters_F_Proxies","cba_main","cba_jr","cba_xeh","3AS_Weapons_Republic","3AS_Weapons","3AS_Weapons_DC15SA","3AS_Weapons_Republic_DP23","3AS_Weapons_Republic_DC17S","3AS_Weapons_ACC","JLTS_weapons_DC15X"};
+		requiredAddons[] = {"A3_data_F", "A3_anims_F", "A3_Sounds_F", "A3_weapons_F", "A3_characters_F", "A3_Characters_F_Proxies","cba_main","cba_jr","cba_xeh","3AS_Weapons_Republic","3AS_Weapons","3AS_Weapons_DC15SA","3AS_Weapons_Republic_DP23","3AS_Weapons_Republic_DC17S","3AS_Weapons_ACC","JLTS_weapons_DC15X","3AS_Weapons_Roleplay"};
 		units[] = {};
 		weapons[] = {
 			"885th_A180",
@@ -78,7 +78,8 @@ class CfgPatches
 			"885th_773_Firepuncher",
 			"885th_773_Firepuncher_MKII",
 			"885th_773_FireSpitter",
-			"885th_773_FireSpitter_MKII"
+			"885th_773_FireSpitter_MKII",
+			"885th_FusionCutter_F"
 		};
 		magazines[] = {
 			"885th_dc_cell_blue",
@@ -183,7 +184,8 @@ class CfgPatches
 			"885th_MPL_3Rnd_Smoke_Purple_shell",
 			"885th_MPL_3Rnd_Smoke_Blue_shell",
 			"885th_MPL_3Rnd_Smoke_Orange_shell",
-			"IDA_Stun_cell"
+			"IDA_Stun_cell",
+			"885th_FusionCutter_Cell"
 		};
 	};
 };
@@ -6082,6 +6084,7 @@ class CfgAmmo
 		indirectHitRange = 2.5;
 		caliber = 2;
 	};
+	#include "FusionCutter\CfgAmmo.hpp"
 };
 class CfgMagazines
 {
@@ -7501,6 +7504,7 @@ class CfgMagazines
 		tracersEvery = 1;
 		mass = 10;
 	};
+	#include "FusionCutter\CfgMagazines.hpp"
 };
 class CfgMagazineWells
 {
@@ -20264,6 +20268,7 @@ class CfgWeapons
 		IMS_WeaponEventHandler_Special="[player, 'ShdwCmpny_Vibroblade_r'] spawn WBK_IMS_WeaponAbility_Rotate;";
 		IMS_Melee_Param_Damage=0.34999999;
 	};
+	#include "FusionCutter\CfgWeapons.hpp"
 };
 
 class CfgMovesBasic
@@ -20397,6 +20402,10 @@ class Extended_PreInit_EventHandlers
     {
         init = "call compile preprocessFileLineNumbers '\885_Weapons\ion_ammo\XEH_preInit.sqf'";
     };
+	class BPD_FusionCutter_Pre
+	{
+		init = "call compile preprocessFileLineNumbers '\885_Weapons\FusionCutter\XEH_preInit.sqf'";
+	};
 };
 class Extended_PostInit_EventHandlers
 {
@@ -20416,6 +20425,10 @@ class Extended_PostInit_EventHandlers
 	{
 		init = "call compile preprocessFileLineNumbers '\885_Weapons\DC15X\XEH_postInit.sqf'";
 	};
+	class BPD_FusionCutter_Post
+	{
+		init = "call compile preprocessFileLineNumbers '\885_Weapons\FusionCutter\XEH_postInit.sqf'";
+	};
 };
 // DC-15X anti-materiel cell: layer the overcharge crack on top of the rifle's normal shot.
 // A magazine can't carry its own firing sound, so this checks the magazine on every infantry shot (one string
@@ -20427,6 +20440,10 @@ class Extended_FiredBIS_EventHandlers
 		class BPD_DC15X_AM_Fired
 		{
 			firedBIS = "if ((_this select 5) isEqualTo '885th_dc15x_am_cell') then {_this call BPD_fnc_dc15xAMFired};";
+		};
+		class BPD_FusionCutter_Fired
+		{
+			firedBIS = "if ((_this select 1) isEqualTo '885th_FusionCutter_F') then {_this call BPD_fnc_fusionFired};";
 		};
 	};
 };

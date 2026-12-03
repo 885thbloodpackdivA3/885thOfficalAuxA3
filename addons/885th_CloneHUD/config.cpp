@@ -352,4 +352,7 @@ class CfgSounds
 	class BPD_CloneHUD_logTerm1    { sound[] = { "\885th_CloneHUD\sounds\log_term_1.wav", 0.06, 1 }; titles[] = {}; };
 	class BPD_CloneHUD_logTerm2    { sound[] = { "\885th_CloneHUD\sounds\log_term_2.wav", 0.06, 1 }; titles[] = {}; };
 	class BPD_CloneHUD_logTermEnd  { sound[] = { "\885th_CloneHUD\sounds\log_term_end.wav", 0.08, 1 }; titles[] = {}; };
+	// Pilot HUD warning tones (pilotHUD.sqf): high = PULL UP / MISSILE, low = the rest
+	class BPD_CloneHUD_pilotWarnHigh { sound[] = { "\885th_CloneHUD\sounds\pilot_warn_high.wav", 0.35, 1 }; titles[] = {}; };
+	class BPD_CloneHUD_pilotWarnLow  { sound[] = { "\885th_CloneHUD\sounds\pilot_warn_low.wav", 0.2, 1 }; titles[] = {}; };
 };
