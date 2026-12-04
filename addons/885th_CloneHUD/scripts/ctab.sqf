@@ -231,12 +231,34 @@ BPD_CloneHUD_fnc_tacmapFrameSel = {
 };
 
 // cTab display + setting that hold that device's zoom (km across the screen)
+// + the config path of that display's BFT map screen
 BPD_CloneHUD_fnc_tacmapDevice = {
 	switch (abs (call BPD_CloneHUD_fnc_tacmapFrameSel)) do {
-		case 3: { ["cTab_Tablet_dlg", "mapScaleDlg"] };
-		case 2: { ["cTab_Android_dsp", "mapScaleDsp"] };
-		default { ["cTab_microDAGR_dsp", "mapScaleDsp"] };
+		case 3: { ["cTab_Tablet_dlg", "mapScaleDlg", configFile >> "cTab_Tablet_dlg" >> "controlsBackground" >> "screen"] };
+		case 2: { ["cTab_Android_dsp", "mapScaleDsp", configFile >> "RscTitles" >> "cTab_Android_dsp" >> "controlsBackground" >> "screen"] };
+		default { ["cTab_microDAGR_dsp", "mapScaleDsp", configFile >> "RscTitles" >> "cTab_microDAGR_dsp" >> "controlsBackground" >> "screen"] };
 	}
+};
+
+// Height of the device's own map screen, read from cTab's config (whichever
+// cTab build is loaded). cTab's zoom is metres per screen unit, so a screen
+// of a different size shows a different patch of ground at the same zoom -
+// the Tac Map scales by (device screen height / panel height) to show
+// exactly what the device shows top to bottom.
+BPD_CloneHUD_fnc_tacmapDeviceH = {
+	params ["_cfg"];
+	private _cache = missionNamespace getVariable ["BPD_CloneHUD_tacmapDevHCache", createHashMap];
+	private _k = str _cfg;
+	if (_k in _cache) exitWith { _cache get _k };
+	private _h = 0;
+	if (isClass _cfg) then {
+		private _e = _cfg >> "h";
+		_h = if (isText _e) then { call compile getText _e } else { getNumber _e };
+	};
+	if (isNil "_h" || {!(_h isEqualType 0)}) then { _h = 0; };
+	_cache set [_k, _h];
+	BPD_CloneHUD_tacmapDevHCache = _cache;
+	_h
 };
 
 // Map scale for the Tac Map. Zoom mode "Match cTab" (default) uses the same
@@ -245,18 +267,33 @@ BPD_CloneHUD_fnc_tacmapDevice = {
 // change the device's zoom). "Fixed" uses the Tac Map Zoom slider.
 BPD_CloneHUD_tacmapScaleCache = [-1, 0.06];
 BPD_CloneHUD_fnc_tacmapScale = {
+	params [["_panelH", 0, [0]]];
 	private _fixed = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM", 0.06];
 	if ((missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM_MODE", 0]) == 1) exitWith {_fixed};
 	if (isNil "cTab_fnc_getSettings" || {isNil "cTabMapScaleFactor"} || {cTabMapScaleFactor <= 0}) exitWith {_fixed};
 	if (diag_tickTime < (BPD_CloneHUD_tacmapScaleCache select 0)) exitWith { BPD_CloneHUD_tacmapScaleCache select 1 };
-	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key"];
+	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key", "_cfg"];
 	private _km = [_dn, _key] call cTab_fnc_getSettings;
 	private _s = if (isNil "_km" || {!(_km isEqualType 0)} || {_km <= 0}) then {_fixed} else {
-		if (_key == "mapScaleDlg") then {
-			_km / cTabMapScaleFactor * 0.86 / (safezoneH * 0.8)	// cTab dialog formula (Tablet)
+		// snapped like cTab does (min x 2^n, between its min and max)
+		private _min = [_dn, "mapScaleMin"] call cTab_fnc_getSettings;
+		private _max = [_dn, "mapScaleMax"] call cTab_fnc_getSettings;
+		if (!isNil "_min" && {!isNil "_max"} && {_min > 0}) then {
+			_km = call {
+				if (_km >= _max) exitWith {_max};
+				if (_km <= _min) exitWith {_min};
+				_min * 2 ^ round (log (_km / _min) / log 2)
+			};
+		};
+		// the device's own map scale, cTab's formulas
+		private _dev = if (_key == "mapScaleDlg") then {
+			_km / cTabMapScaleFactor * 0.86 / (safezoneH * 0.8)	// dialog (Tablet)
 		} else {
-			_km / cTabMapScaleFactor	// cTab display formula (DAGR / Android)
-		}
+			_km / cTabMapScaleFactor	// display (DAGR / Android)
+		};
+		// same ground top to bottom as the device's screen
+		private _devH = [_cfg] call BPD_CloneHUD_fnc_tacmapDeviceH;
+		if (_devH > 0 && {_panelH > 0}) then { _dev * _devH / _panelH } else { _dev }
 	};
 	BPD_CloneHUD_tacmapScaleCache = [diag_tickTime + 0.5, _s];
 	_s
@@ -281,7 +318,8 @@ BPD_CloneHUD_fnc_tacmapZoom = {
 	_km = _min * 2 ^ round (log (_km / _min) / log 2);
 	[_dn, [[_key, _km]], false] call cTab_fnc_setSettings;
 	BPD_CloneHUD_tacmapScaleCache = [-1, 0];
-	[format ["Tac Map zoom: %1 km", _km], "bpdTacZoom", 2] call HUD_fnc_addSystemMessage;
+	// same number the device shows (cTab displays the radius: half the scale)
+	[format ["Tac Map zoom: %1 km", _km / 2], "bpdTacZoom", 2] call HUD_fnc_addSystemMessage;
 	true
 };
 
@@ -293,11 +331,17 @@ BPD_CloneHUD_fnc_tacmapDraw = {
 	private _me = missionNamespace getVariable ["cTab_player", player];
 	if (isNull _me) then { _me = player; };
 	private _veh = vehicle _me;
-	_map ctrlMapAnimAdd [0, call BPD_CloneHUD_fnc_tacmapScale, getPosASL _veh];
+	_map ctrlMapAnimAdd [0, [(ctrlPosition _map) select 3] call BPD_CloneHUD_fnc_tacmapScale, getPosASL _veh];
 	ctrlMapAnimCommit _map;
 	private _jammed = (missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2;
 	if (!_jammed && {!isNil "cTabIconSize"} && {!isNil "cTabBFTmembers"}) then {
-		[_map, 0] call cTab_fnc_drawBftMarkers;
+		// same marker set as the device: the DAGR uses its own BFT mode
+		if (diag_tickTime > (missionNamespace getVariable ["BPD_CloneHUD_tacmapDagrUntil", -1])) then {
+			BPD_CloneHUD_tacmapDagrUntil = diag_tickTime + 1;
+			BPD_CloneHUD_tacmapIsDagr = abs (call BPD_CloneHUD_fnc_tacmapFrameSel) == 1;
+		};
+		private _bftMode = if (missionNamespace getVariable ["BPD_CloneHUD_tacmapIsDagr", false]) then { missionNamespace getVariable ["cTabMicroDAGRmode", 0] } else { 0 };
+		[_map, _bftMode] call cTab_fnc_drawBftMarkers;
 		if (!isNil "cTabUserMarkerList") then { [_map, false] call cTab_fnc_drawUserMarkers; };
 	};
 	if (!_jammed && {!isNil "BPD_CloneHUD_intelMarkers"}) then {
