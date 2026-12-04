@@ -81,8 +81,10 @@ private _cat = "885th Fusion Cutter";
 
 ["BPD_fusion_range", "SLIDER", ["Reach (m)", "How close you must be to what you're cutting."],
     [_cat, "Repair"], [2, 10, 5, 1], 1] call CBA_fnc_addSetting;
-["BPD_fusion_repairPerShot", "SLIDER", ["Repair per pulse", "Damage removed from a part per pulse (4 pulses a second, 1% charge each)."],
-    [_cat, "Repair"], [0.005, 0.05, 0.015, 3], 1] call CBA_fnc_addSetting;
+["BPD_fusion_repairMult", "SLIDER", ["Repair speed multiplier", "1x = 1.5% part health per pulse (4 pulses a second, 1% charge each). 5x = 7.5% per pulse for the same charge."],
+    [_cat, "Repair"], [0.25, 5, 1, 2], 1] call CBA_fnc_addSetting;
+
+BPD_fusion_repairBase = 0.015;   // damage removed per pulse at 1x
 ["BPD_fusion_repairCap", "SLIDER", ["Field repair limit", "Parts can only be repaired up to this health. Above it needs a repair vehicle or facility."],
     [_cat, "Repair"], [0.5, 1, 0.8, 2, true], 1] call CBA_fnc_addSetting;
 

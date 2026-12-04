@@ -56,7 +56,7 @@ if (_cands isEqualTo []) exitWith {
 _cands sort true;
 (_cands select 0) params ["", "_negD", "_idx", "_name"];
 
-private _new = ((-_negD) - BPD_fusion_repairPerShot) max _floor;
+private _new = ((-_negD) - BPD_fusion_repairBase * BPD_fusion_repairMult) max _floor;
 ["BPD_fusion_setHit", [_veh, _idx, _new], _veh] call CBA_fnc_targetEvent;
 _unit setVariable ["BPD_fusion_pending", [_veh, _idx, _new, time]];
 
