@@ -613,6 +613,7 @@ class CfgVehicles
 				class pylons {};
 				class presets {};
 			};
+			#include "laat_sensors.hpp"	// 3AS IR/Visual are 0-range -> AGMs needed someone else's laser/datalink
 		};
 		// Light quick-response handling: faster top speed, more pitch/roll authority than the gunships (3AS defaults: 600 / 2.0 / 2.8 / 3.0)
 		maxSpeed = 600;					// km/h
@@ -748,7 +749,7 @@ class CfgVehicles
 		airBrakeFrictionCoef = 3;
 		airCapacity = 10;
 		// Pylons for FIR AMS: same 4 slots/positions as 3AS, but empty by default (no 3AS High Energy / Concussion missiles)
-		// and with FIR + vanilla BLUFOR hardpoints added so FIR weapons can be loaded. Sensors/displays still inherited.
+		// and with FIR + vanilla BLUFOR hardpoints added so FIR weapons can be loaded. Displays inherited; sensors from laat_sensors.hpp.
 		class Components: Components
 		{
 			class TransportPylonsComponent
@@ -792,6 +793,7 @@ class CfgVehicles
 					};
 				};
 			};
+			#include "laat_sensors.hpp"	// 3AS IR/Visual are 0-range -> AGMs needed someone else's laser/datalink
 		};
 		// Heavier gunship plating: a bit tougher than the transport (250 / 1.6), trading speed for survivability
 		armor = 280;
@@ -930,7 +932,7 @@ class CfgVehicles
 		airBrakeFrictionCoef = 3;
 		airCapacity = 10;
 		// Pylons for FIR AMS: same 4 slots/positions as 3AS, but empty by default (no 3AS High Energy / Concussion missiles)
-		// and with FIR + vanilla BLUFOR hardpoints added so FIR weapons can be loaded. Sensors/displays still inherited.
+		// and with FIR + vanilla BLUFOR hardpoints added so FIR weapons can be loaded. Displays inherited; sensors from laat_sensors.hpp.
 		class Components: Components
 		{
 			class TransportPylonsComponent
@@ -974,6 +976,7 @@ class CfgVehicles
 					};
 				};
 			};
+			#include "laat_sensors.hpp"	// 3AS IR/Visual are 0-range -> AGMs needed someone else's laser/datalink
 		};
 		// Heavier gunship plating: a bit tougher than the transport (250 / 1.6), trading speed for survivability
 		armor = 280;
@@ -1429,6 +1432,7 @@ class CfgVehicles
 	class 3AS_ARC_170_Base: Plane_Fighter_03_dynamicLoadout_base_F
 	{
 		class UserActions;
+		class Components;	// reference: 885th_ARC170 extends it (keeps 3AS pylons/displays)
 		#include "arc170_hud_base.hpp"	// 3AS HUD skeleton - arc170_hud.hpp extends it
 	};
 	class 885th_ARC170_Base: 3AS_ARC_170_Base
@@ -1542,6 +1546,87 @@ class CfgVehicles
 			// it refuels AND reloads the emergency repair charge.
 			CustomFuelEnabled = 1;
 			CustomFuelScript = "\885_Vehicles\scripts\arc170\fn_arcAMSRefuel.sqf";
+		};
+		// Fleet datalink, as the LAATs: shares and receives targets.
+		receiveRemoteTargets = 1;
+		reportRemoteTargets = 1;
+		reportOwnPosition = 1;
+		// CAS-tuned sensors so the pilot can find AGM targets alone. Changes from 3AS:
+		// IR cone 50x37 fixed ahead -> 90x60 angled 15 deg down (covers a dive / the
+		// ground under the nose), IR + Visual ground minRange 500 -> 0, and a datalink
+		// sensor. The Torrent seeker still needs a HOT target 500 m+ out; infantry and
+		// cold vehicles need a laser spot (the ARC's own targeting pod can lase).
+		class Components: Components
+		{
+			class SensorsManagerComponent
+			{
+				class Components
+				{
+					class IRSensorComponent: SensorTemplateIR
+					{
+						class AirTarget { minRange=500; maxRange=5000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
+						class GroundTarget { minRange=0; maxRange=4000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
+						angleRangeHorizontal=90;
+						angleRangeVertical=60;
+						aimDown=15;
+						animDirection="";
+						maxTrackableSpeed=100;
+						typeRecognitionDistance=2000;
+						maxFogSeeThrough=0.995;
+						allowsMarking=1;
+						groundNoiseDistanceCoef=-1;
+						maxGroundNoiseDistance=-1;
+						minSpeedThreshold=0;
+						maxSpeedThreshold=0;
+					};
+					class VisualSensorComponent: SensorTemplateVisual
+					{
+						class AirTarget { minRange=500; maxRange=4000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
+						class GroundTarget { minRange=0; maxRange=3000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
+						angleRangeHorizontal=26;
+						angleRangeVertical=20;
+						maxTrackableSpeed=100;
+						aimDown=1;
+						animDirection="pilotCameraRotY";	// follows the targeting pod
+					};
+					class PassiveRadarSensorComponent: SensorTemplatePassiveRadar
+					{
+						class AirTarget { minRange=12000; maxRange=12000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						class GroundTarget { minRange=8000; maxRange=8000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						typeRecognitionDistance=8000;
+						angleRangeHorizontal=150;
+						angleRangeVertical=90;
+						groundNoiseDistanceCoef=-1;
+						maxGroundNoiseDistance=-1;
+						minSpeedThreshold=0;
+						maxSpeedThreshold=0;
+						animDirection="";
+						aimDown=0;
+						allowsMarking=0;
+					};
+					class ActiveRadarSensorComponent: SensorTemplateActiveRadar
+					{
+						class AirTarget { minRange=10000; maxRange=10000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						class GroundTarget { minRange=8000; maxRange=8000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						typeRecognitionDistance=4000;
+						angleRangeHorizontal=45;
+						angleRangeVertical=45;
+						groundNoiseDistanceCoef=0.2;
+					};
+					class AntiRadiationSensorComponent: SensorTemplateAntiRadiation
+					{
+						class AirTarget { minRange=6000; maxRange=6000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						class GroundTarget { minRange=6000; maxRange=6000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=-1; };
+						maxTrackableATL=100;
+						maxTrackableSpeed=60;
+						angleRangeHorizontal=70;
+						angleRangeVertical=60;
+					};
+					class LaserSensorComponent: SensorTemplateLaser {};
+					class NVSensorComponent: SensorTemplateNV {};
+					class DataLinkSensorComponent: SensorTemplateDataLink {};
+				};
+			};
 		};
 		side = 1;
 		faction = "885th_Faction";
