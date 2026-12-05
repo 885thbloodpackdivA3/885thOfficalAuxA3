@@ -58,7 +58,9 @@ HUD_fnc_addHudEventhandler = {
 			};
 		};
 
-		oldViewAngle = _newViewAngle;
+		if (finite _newViewAngle) then { oldViewAngle = _newViewAngle; };
+		// a NaN view direction / frame time can leave this NaN - reset instead of erroring
+		if (!finite hudAngle) then { hudAngle = 0; };
 
 		private _hudX = -0.1259 * safezoneW + safezoneX + abs(safezoneX) * hudAngle / 80;
 		private _hudY = -0.61 * safezoneH + safezoneY + (_cameraview select 2) / 5;
@@ -67,8 +69,12 @@ HUD_fnc_addHudEventhandler = {
 
 		private _hudPosition = [_hudX, _hudY, _hudW, _hudH];
 
-		_overlay ctrlSetPosition _hudPosition;
-		_overlayColor ctrlSetPosition _hudPosition;
+		// the first frames after spawning the camera direction can be NaN
+		// (21 errors in a row at mission start) - skip the move until it's real
+		if (finite _hudX && {finite _hudY}) then {
+			_overlay ctrlSetPosition _hudPosition;
+			_overlayColor ctrlSetPosition _hudPosition;
+		};
 
 		// Cosmetic "cracked visor" swap - now driven by real head-hitpoint
 		// damage instead of a custom armor pool.

@@ -180,13 +180,11 @@ BPD_CloneHUD_fnc_applyLayout = {
 		(HUD_feedLabel#0) ctrlSetPosition [_fx, _fy + _headerH + _picH - (0.03 * safezoneH * _fScale), _fW, 0.03 * safezoneH * _fScale];
 		{ (_x#0) ctrlCommit 0; } forEach [HUD_feedBack, HUD_feedHeader, HUD_feedPicture, HUD_feedLabel];
 		BPD_CloneHUD_feedTextScale = _fScale;
-		// Tac Map: square (in real pixels) under the header
-		if (!isNil "HUD_feedMap" && {!isNull (HUD_feedMap#0)}) then {
-			private _mapH = _fW * (pixelH / pixelW) * (missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ASPECT", 1]);
-			(HUD_feedMap#0) ctrlSetPosition [_fx, _fy + _headerH, _fW, _mapH];
-			(HUD_feedMap#0) ctrlCommit 0;
-			BPD_CloneHUD_feedMapH = _mapH;
-		};
+		// Tac Map: sized by the feed panel (inside the device frame's screen,
+		// or square with no frame). Setting it here too made it jump to a
+		// full-width square for a moment every time the layout re-ran
+		// (gear change - e.g. every weapon reload).
+		if (!isNil "BPD_CloneHUD_fnc_updateFeedPanel") then { call BPD_CloneHUD_fnc_updateFeedPanel; };
 	};
 
 	// ---- Ammo counter (Style A / B) ----

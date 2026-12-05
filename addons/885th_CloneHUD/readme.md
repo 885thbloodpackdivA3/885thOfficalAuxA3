@@ -173,7 +173,11 @@ The squad list now shows each member's real medical state
   the 885th cTab device art (`\cTab\img\*_background_ca.paa`) - Auto
   picks the device carried (Tablet > Holo-pad > DAGR), or force DAGR /
   Holo-pad / Tablet / None. The device is scaled to the panel width and
-  the map fills its screen opening; Tac Map Height only applies to None.
+  the map fills its screen opening; with None the map is square.
+- **Tac Map zoom** always matches the cTab device: cTab's own scale,
+  rescaled by its screen height so the Tac Map shows the same ground top
+  to bottom, centred on you. Shift+Page Up / Down zooms both. (The old
+  Zoom Mode, fixed Zoom and Tac Map Height settings are gone.)
 - **Comms List Style** (9. Radio Comms): *Default* (one row per
   transmission) or *Grouped* - one vertical block with a **Sending**
   heading over your transmissions and a **Receiving** heading over

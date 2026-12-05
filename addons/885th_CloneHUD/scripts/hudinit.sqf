@@ -137,9 +137,7 @@ HUD_fnc_hudInit = {
 	if (!isNull (HUD_feedMap#0)) then {
 		(HUD_feedMap#0) ctrlShow false;
 		(HUD_feedMap#0) ctrlCommit 0;
-		if (!isNil "BPD_CloneHUD_fnc_tacmapDraw") then {
-			(HUD_feedMap#0) ctrlAddEventHandler ["Draw", { with missionNamespace do { _this call BPD_CloneHUD_fnc_tacmapDraw; }; }];
-		};
+		if (!isNil "BPD_CloneHUD_fnc_tacmapHook") then { [HUD_feedMap#0] call BPD_CloneHUD_fnc_tacmapHook; };
 	};
 
 	(HUD_startUpImage#0) ctrlSetPosition [safezoneX,safezoneY,safezoneW,safezoneH];

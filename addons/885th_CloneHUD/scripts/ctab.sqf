@@ -261,15 +261,13 @@ BPD_CloneHUD_fnc_tacmapDeviceH = {
 	_h
 };
 
-// Map scale for the Tac Map. Zoom mode "Match cTab" (default) uses the same
-// zoom as the device's own cTab screen, with cTab's own formula - zoom in /
-// out on the device and the Tac Map follows (and the Tac Map zoom keys
-// change the device's zoom). "Fixed" uses the Tac Map Zoom slider.
+// Map scale for the Tac Map: always the same zoom as the device's own cTab
+// screen, with cTab's own formula - zoom in / out on the device and the Tac
+// Map follows (and the Tac Map zoom keys change the device's zoom).
 BPD_CloneHUD_tacmapScaleCache = [-1, 0.06];
 BPD_CloneHUD_fnc_tacmapScale = {
 	params [["_panelH", 0, [0]]];
-	private _fixed = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM", 0.06];
-	if ((missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM_MODE", 0]) == 1) exitWith {_fixed};
+	private _fixed = 0.06;	// only until cTab has its settings up
 	if (isNil "cTab_fnc_getSettings" || {isNil "cTabMapScaleFactor"} || {cTabMapScaleFactor <= 0}) exitWith {_fixed};
 	if (diag_tickTime < (BPD_CloneHUD_tacmapScaleCache select 0)) exitWith { BPD_CloneHUD_tacmapScaleCache select 1 };
 	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key", "_cfg"];
@@ -304,11 +302,7 @@ BPD_CloneHUD_fnc_tacmapScale = {
 BPD_CloneHUD_fnc_tacmapZoom = {
 	params ["_in"];
 	if !(missionNamespace getVariable ["BPD_CloneHUD_tacmapActive", false]) exitWith {false};
-	if ((missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM_MODE", 0]) == 1 || {isNil "cTab_fnc_getSettings"}) exitWith {
-		private _z = missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ZOOM", 0.06];
-		BPD_CloneHUD_TACMAP_ZOOM = 0.01 max ((_z * ([2, 0.5] select _in)) min 0.4);
-		true
-	};
+	if (isNil "cTab_fnc_getSettings") exitWith {true};
 	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key"];
 	private _km = [_dn, _key] call cTab_fnc_getSettings;
 	private _min = [_dn, "mapScaleMin"] call cTab_fnc_getSettings;
@@ -323,16 +317,76 @@ BPD_CloneHUD_fnc_tacmapZoom = {
 	true
 };
 
+// Centre on you at cTab's zoom - like cTab's DAGR / Android screens.
+// Run from the map's Draw event AND from the PFH below, so the map still
+// follows and zooms right if the Draw event isn't firing.
+BPD_CloneHUD_fnc_tacmapFollow = {
+	params ["_map"];
+	private _me = missionNamespace getVariable ["cTab_player", player];
+	if (isNil "_me" || {isNull _me}) then { _me = player; };
+	private _veh = vehicle _me;
+	private _pos = getPosASL _veh;
+	private _cp = ctrlPosition _map;
+	private _scale = [_cp select 3] call BPD_CloneHUD_fnc_tacmapScale;
+	// A map control moved / resized by script (ctrlSetPosition) doesn't put
+	// the animated position in its own middle - the view lands off to one
+	// side. Measure where the middle of the control really is in the world,
+	// and aim off by that gap so the middle lands on you.
+	private _mid = _map ctrlMapScreenToWorld [(_cp select 0) + (_cp select 2) / 2, (_cp select 1) + (_cp select 3) / 2];
+	private _last = _map getVariable ["bpdAim", []];
+	private _gap = [0, 0];
+	if (_last isNotEqualTo [] && {(_last select 2) == _scale}) then {
+		_gap = [(_mid select 0) - (_last select 0), (_mid select 1) - (_last select 1)];
+		// a jump (teleport, respawn) - start over rather than chase it
+		if ((abs (_gap select 0)) + (abs (_gap select 1)) > 20000) then { _gap = [0, 0]; };
+	};
+	private _aim = [(_pos select 0) - (_gap select 0), (_pos select 1) - (_gap select 1), _scale];
+	_map setVariable ["bpdAim", _aim];
+	_map ctrlMapAnimAdd [0, _scale, [_aim select 0, _aim select 1, 0]];
+	ctrlMapAnimCommit _map;
+	if (isNil "BPD_CloneHUD_tacmapGapLogged" && {_gap isNotEqualTo [0, 0]}) then {
+		BPD_CloneHUD_tacmapGapLogged = true;
+		diag_log format ["885th_CloneHUD: Tac Map - centre gap %1 m at scale %2 (panel %3). Correcting.", _gap apply { round _x }, _scale, _cp];
+	};
+	_veh
+};
+
+// Attach the Draw handler once per map control (hudInit makes a new one
+// each time the HUD is built).
+BPD_CloneHUD_fnc_tacmapHook = {
+	params ["_map"];
+	if (isNull _map || {(_map getVariable ["bpdDrawEH", -1]) >= 0}) exitWith {};
+	_map setVariable ["bpdDrawEH", _map ctrlAddEventHandler ["Draw", { with missionNamespace do { _this call BPD_CloneHUD_fnc_tacmapDraw; }; }]];
+};
+
+if (hasInterface && {isNil "BPD_CloneHUD_tacmapPFH"}) then {
+	BPD_CloneHUD_tacmapPFH = [{
+		if (!BPD_CloneHUD_tacmapActive || {isNil "HUD_feedMap"}) exitWith { BPD_CloneHUD_tacmapShownAt = -1; };
+		private _map = HUD_feedMap param [0, controlNull];
+		if (isNull _map || {!ctrlShown _map}) exitWith { BPD_CloneHUD_tacmapShownAt = -1; };
+		if ((missionNamespace getVariable ["BPD_CloneHUD_tacmapShownAt", -1]) < 0) then { BPD_CloneHUD_tacmapShownAt = diag_tickTime; };
+		[_map] call BPD_CloneHUD_fnc_tacmapHook;
+		// Draw fired this frame or last: it does the work
+		if (diag_frameNo - (missionNamespace getVariable ["BPD_CloneHUD_tacmapDrawFrame", -100]) <= 2) exitWith {};
+		[_map] call BPD_CloneHUD_fnc_tacmapFollow;
+		if (isNil "BPD_CloneHUD_tacmapNoDrawLogged" && {diag_tickTime - BPD_CloneHUD_tacmapShownAt > 2}) then {
+			BPD_CloneHUD_tacmapNoDrawLogged = true;
+			diag_log format ["885th_CloneHUD: Tac Map - Draw event not firing (EH %1, map %2 pos %3, display %4). Following from the PFH instead; markers need the Draw event.",
+				_map getVariable ["bpdDrawEH", -1], _map, ctrlPosition _map, ctrlParent _map];
+		};
+	}, 0] call CBA_fnc_addPerFrameHandler;
+};
+
 BPD_CloneHUD_fnc_tacmapDraw = {
 	params ["_map"];
+	if (isNil "BPD_CloneHUD_tacmapDrawLogged") then {
+		BPD_CloneHUD_tacmapDrawLogged = true;
+		diag_log format ["885th_CloneHUD: Tac Map - Draw event firing (active %1, scale %2, cTabMapScaleFactor %3).",
+			BPD_CloneHUD_tacmapActive, ctrlMapScale _map, missionNamespace getVariable ["cTabMapScaleFactor", "nil"]];
+	};
 	if (!BPD_CloneHUD_tacmapActive) exitWith {};
-	// follow exactly like cTab's DAGR / Android screens: centred on your
-	// vehicle (or you) every frame
-	private _me = missionNamespace getVariable ["cTab_player", player];
-	if (isNull _me) then { _me = player; };
-	private _veh = vehicle _me;
-	_map ctrlMapAnimAdd [0, [(ctrlPosition _map) select 3] call BPD_CloneHUD_fnc_tacmapScale, getPosASL _veh];
-	ctrlMapAnimCommit _map;
+	BPD_CloneHUD_tacmapDrawFrame = diag_frameNo;
+	private _veh = [_map] call BPD_CloneHUD_fnc_tacmapFollow;
 	private _jammed = (missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2;
 	if (!_jammed && {!isNil "cTabIconSize"} && {!isNil "cTabBFTmembers"}) then {
 		// same marker set as the device: the DAGR uses its own BFT mode
@@ -774,7 +828,7 @@ BPD_CloneHUD_fnc_updateFeedPanel = {
 			_mapCtrl ctrlSetPosition [_ix + _sx0 * _iw, _iy + _sy0 * _ih, (_sx1 - _sx0) * _iw, (_sy1 - _sy0) * _ih];
 			BPD_CloneHUD_feedMapH = (_dy1 - _dy0) * _ih;
 		} else {
-			private _mh = _w * _sq * (missionNamespace getVariable ["BPD_CloneHUD_TACMAP_ASPECT", 1]);
+			private _mh = _w * _sq;	// square
 			_mapCtrl ctrlSetPosition [_hp select 0, _top, _w, _mh];
 			BPD_CloneHUD_feedMapH = _mh;
 		};

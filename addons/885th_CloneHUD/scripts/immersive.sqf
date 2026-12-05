@@ -234,7 +234,7 @@ BPD_CloneHUD_fnc_immTick = {
 	// would hide it. While the menu is in use (scroll / action key in the
 	// last few seconds - vanillaHud.sqf - or the ACE menu open) the frame
 	// steps back to a faint outline, then returns.
-	private _menu = diag_tickTime < (missionNamespace getVariable ["BPD_CloneHUD_actionMenuUntil", -1])
+	private _menu = diag_tickTime < (missionNamespace getVariable ["BPD_CloneHUD_immMenuUntil", -1])
 		|| {missionNamespace getVariable ["BPD_CloneHUD_aceMenuOpen", false]}
 		|| {!isNull (findDisplay 602)};	// inventory open
 	private _fade = call {
@@ -306,6 +306,19 @@ BPD_CloneHUD_fnc_immTick = {
 			_x ctrlCommit 0;
 		} forEach [_gBig, _gSmall, _gLab];
 	};
+};
+
+// Scroll menu in use, for the frame fade above. Only scrolling opens /
+// keeps the menu up, so only that starts the (short) window; using an
+// action closes the menu, so it ends the window right away. (The HUD's own
+// 5 s window in vanillaHud.sqf also starts on the Action keys - far too
+// often for the frame, which kept going see-through.)
+if (hasInterface && {isNil "BPD_CloneHUD_immMenuEHs"}) then {
+	BPD_CloneHUD_immMenuEHs = (["nextAction", "prevAction"] apply {
+		addUserActionEventHandler [_x, "Activate", { BPD_CloneHUD_immMenuUntil = diag_tickTime + 3; }]
+	}) + (["Action", "ActionContext"] apply {
+		addUserActionEventHandler [_x, "Activate", { BPD_CloneHUD_immMenuUntil = -1; }]
+	});
 };
 
 if (hasInterface && {isNil "BPD_CloneHUD_immPFH"}) then {
