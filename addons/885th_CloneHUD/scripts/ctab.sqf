@@ -488,6 +488,9 @@ BPD_CloneHUD_fnc_addAceMenu = {
 		["BPD_CloneHUD_next", "Next Helm Cam",    { call BPD_CloneHUD_fnc_nextHcam; },         { (call BPD_CloneHUD_fnc_linkMode) == "HCAM" }],
 		["BPD_CloneHUD_off",  "Close Link",       { ["OFF"] call BPD_CloneHUD_fnc_setLink; },  { (call BPD_CloneHUD_fnc_linkMode) != "OFF" }],
 		["BPD_CloneHUD_sendIntel", "Send Intel...", { call BPD_CloneHUD_fnc_intelDialogPlayer; }, { !isNil "BPD_CloneHUD_fnc_canSendIntel" && {call BPD_CloneHUD_fnc_canSendIntel} }],
+		// squad lead: complete / clear intel that reached them, like the Zeus module
+		["BPD_CloneHUD_resolveIntel", "Complete / Clear Intel...", { [getPosASL player, true] call BPD_CloneHUD_fnc_intelResolveDialog; },
+			{ !isNil "BPD_CloneHUD_fnc_canResolveIntel" && {call BPD_CloneHUD_fnc_canResolveIntel} && {(call BPD_CloneHUD_fnc_intelResolvable) isNotEqualTo []} }],
 		["BPD_CloneHUD_intelLog",  "Intel Log",     { call BPD_CloneHUD_fnc_intelShowLog; },     { !isNil "BPD_CloneHUD_fnc_intelShowLog" }],
 		["BPD_CloneHUD_kills",     "Kill Counter",  { call BPD_CloneHUD_fnc_killToggle; },       { !isNil "BPD_CloneHUD_fnc_killToggle" && {missionNamespace getVariable ["BPD_CloneHUD_KILLS_ENABLED", true]} }]
 	];

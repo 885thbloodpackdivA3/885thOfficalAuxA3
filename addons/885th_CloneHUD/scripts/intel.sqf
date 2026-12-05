@@ -24,6 +24,9 @@
 	  (BPD_CloneHUD_INTEL_YELLOW). Zeus can pick any single player squad,
 	  and any sender can narrow it to one fireteam colour (each receiver
 	  checks its own assignedTeam).
+	- Complete / clear: Zeus with the "Complete HUD Objective" module (any
+	  active intel), squad leads with "Clone HUD > Complete / Clear
+	  Intel..." (intel that reached them). Same window, same result.
 
 	  "Clone HUD > Intel Log" lists the last 10 pings / intel received.
 
@@ -398,11 +401,23 @@ BPD_CloneHUD_fnc_intelResolve = {
 	};
 };
 
-// Zeus: complete or remove an active objective / intel (ZEN module).
-// Lists everything still active, nearest to where the module was placed first.
+// Squad leads can complete / clear intel too, from the Clone HUD ACE menu -
+// the same window, but only intel that reached them (not other squads').
+BPD_CloneHUD_fnc_canResolveIntel = {
+	(leader group player == player) || {!isNull (getAssignedCuratorLogic player)}
+};
+BPD_CloneHUD_fnc_intelResolvable = {
+	private _all = call BPD_CloneHUD_fnc_intelActive;
+	if (!isNull (getAssignedCuratorLogic player)) exitWith {_all};
+	_all select { (_x select 0) in BPD_CloneHUD_intelReceived }
+};
+
+// Zeus (ZEN module) or a squad lead (_lead): complete or remove an active
+// objective / intel. Lists it nearest to _pos first (module position, or
+// the lead's own position).
 BPD_CloneHUD_fnc_intelResolveDialog = {
-	params [["_pos", []]];
-	private _list = call BPD_CloneHUD_fnc_intelActive;
+	params [["_pos", []], ["_lead", false]];
+	private _list = if (_lead) then { call BPD_CloneHUD_fnc_intelResolvable } else { call BPD_CloneHUD_fnc_intelActive };
 	if (_list isEqualTo []) exitWith { ["No active objectives or intel markers.", "bpdResolveNone", 4] call HUD_fnc_addSystemMessage; systemChat "[Clone HUD] No active objectives or intel markers."; };
 	if (_pos isNotEqualTo []) then {
 		_list = _list apply { [(_x select 3) distance2D _pos, _x] };
@@ -422,7 +437,7 @@ BPD_CloneHUD_fnc_intelResolveDialog = {
 	};
 	private _x0 = 0.18; private _w = 0.64;
 	(["RscText", [_x0, 0.3, _w, 0.34]] call _mk) ctrlSetBackgroundColor [0.04, 0.07, 0.09, 0.94];
-	(["RscText", [_x0, 0.3, _w, 0.06], "COMPLETE OBJECTIVE / CLEAR INTEL (ZEUS)"] call _mk) ctrlSetBackgroundColor [0.1, 0.4, 0.22, 1];
+	(["RscText", [_x0, 0.3, _w, 0.06], format ["COMPLETE OBJECTIVE / CLEAR INTEL (%1)", ["ZEUS", "SQUAD LEAD"] select _lead]] call _mk) ctrlSetBackgroundColor [0.1, 0.4, 0.22, 1];
 	["RscText", [_x0 + 0.02, 0.38, 0.4, 0.04], "Objective / intel (nearest first)"] call _mk;
 	private _combo = ["RscCombo", [_x0 + 0.02, 0.42, _w - 0.04, 0.045]] call _mk;
 	private _now = call BPD_CloneHUD_fnc_intelNow;
@@ -436,15 +451,16 @@ BPD_CloneHUD_fnc_intelResolveDialog = {
 	private _done = ["RscButton", [_x0 + 0.02, 0.57, 0.18, 0.05], "COMPLETE"] call _mk;
 	private _clear = ["RscButton", [_x0 + 0.22, 0.57, 0.18, 0.05], "CLEAR"] call _mk;
 	private _cancel = ["RscButton", [_x0 + _w - 0.16, 0.57, 0.14, 0.05], "CANCEL"] call _mk;
-	_d setVariable ["bpd", [_combo, _list]];
+	// credited as COMMAND for Zeus, by name + squad for a lead
+	_d setVariable ["bpd", [_combo, _list, ["COMMAND", format ["%1 (%2)", name player, groupId group player]] select _lead]];
 	private _act = {
 		params ["_btn", "_complete"];
 		private _d = ctrlParent _btn;
-		(_d getVariable "bpd") params ["_combo", "_list"];
+		(_d getVariable "bpd") params ["_combo", "_list", "_by"];
 		private _e = _list param [0 max lbCurSel _combo, []];
 		if (_e isEqualTo []) exitWith {};
 		[[], _e select 0] call BPD_CloneHUD_fnc_intelActiveSet;
-		[_e select 0, _complete, "COMMAND"] remoteExec ["BPD_CloneHUD_fnc_intelResolve", 0];
+		[_e select 0, _complete, _by] remoteExec ["BPD_CloneHUD_fnc_intelResolve", 0];
 		_d closeDisplay 1;
 	};
 	_d setVariable ["bpdAct", _act];

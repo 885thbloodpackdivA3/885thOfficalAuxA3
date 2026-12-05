@@ -204,7 +204,6 @@ class XtdGearModels
 					"Smith",
 					"Sytha",
 					"Sunshine",
-					"Stormer",
 					"Titan",
 					"Thunder",
 					"Wrath",
@@ -440,7 +439,6 @@ class XtdGearModels
 					"Screwball",
 					"Scorch",
 					"Smith",
-					"Stormer",
 					"Sytha",
 					"Thunder"
 				};
@@ -559,7 +557,6 @@ class XtdGearModels
 					"ONI",
 					"Rios",
 					"Screwball",
-					"Stormer",
 					"Sytha",
 					"Thunder"
 				};
@@ -1078,13 +1075,6 @@ class XtdGearInfos
 			variant="P2";
 			camo="P2";
 		};
-		class 885th_Stormer_P2_Helmet
-		{
-			model="Trooper_Custom_Helmets";
-			rank="Stormer";
-			variant="P2";
-			camo="P2";
-		};
 		class 885th_Titan_phase2SpecOp_helmet
 		{
 			model="Trooper_Custom_Helmets";
@@ -1351,11 +1341,6 @@ class XtdGearInfos
 			model="Custom_Uniforms";
 			rank="Smith";
 		};
-		class 885th_Stormer_Uniform
-		{
-			model="Custom_Uniforms";
-			rank="Stormer";
-		};
 		class 885th_Sytha_Uniform
 		{
 			model="Custom_Uniforms";
@@ -1581,11 +1566,6 @@ class XtdGearInfos
 		{
 			model="Custom_Vest";
 			vest="Screwball";
-		};
-		class 885th_Cust_VestV4_Rig_Stormer
-		{
-			model="Custom_Vest";
-			vest="Stormer";
 		};
 		class 885th_Cust_VestV4_Rig_Sytha
 		{

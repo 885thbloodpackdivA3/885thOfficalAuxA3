@@ -78,13 +78,10 @@ HUD_fnc_addHudEventhandler = {
 
 		// Cosmetic "cracked visor" swap - now driven by real head-hitpoint
 		// damage instead of a custom armor pool.
-		if ((player getHitPointDamage "HitHead") > 0.5) then {
-			_overlay ctrlSetText HUD_hudOverlayBrokenTexture;
-			_overlayColor ctrlSetText HUD_hudOverlayBrokenTexture;
-		} else {
-			_overlay ctrlSetText HUD_hudOverlayTexture;
-			_overlayColor ctrlSetText HUD_hudOverlayTexture;
-		};
+		// only when it actually changes (was re-set every frame)
+		private _tex = [HUD_hudOverlayTexture, HUD_hudOverlayBrokenTexture] select ((player getHitPointDamage "HitHead") > 0.5);
+		if (ctrlText _overlay != _tex) then { _overlay ctrlSetText _tex; };
+		if (ctrlText _overlayColor != _tex) then { _overlayColor ctrlSetText _tex; };
 
 		if (HUD_hasHelmet && HUD_firstPersonCheck) then {
 			private _color = [1, 1, 1, 1];
@@ -152,7 +149,10 @@ HUD_throttleTime = 0.3;
 // BPD_CloneHUD_SCAN_LKP_TIME seconds after losing sight, a faded marker
 // stays where it was last seen (it does NOT follow the unit).
 HUD_lastKnown = [];
+HUD_nearGrenades = [];
 HUD_nearUnitsHandler = {
+	// grenades for the warning icon, refreshed with the scan (was a search every frame)
+	HUD_nearGrenades = nearestObjects [player, ["Grenade"], 30];
 	private _nearUnits = nearestObjects [player, ["MAN","CAR","TANK","AIR","StaticWeapon"], HUD_threatRange, true];
 	private _veh = vehicle player;
 	private _eye = eyePos player;
@@ -226,16 +226,21 @@ HUD_fnc_addTargetingEventhandler = {
 			private _iMax = missionNamespace getVariable ["BPD_CloneHUD_ICON_MAX", 2];
 			private _tagSize = 0.032 * (missionNamespace getVariable ["BPD_CloneHUD_NAMETAG_SCALE", 0.75]);
 			if (_drawLabels && {diag_tickTime > BPD_CloneHUD_teamLabelsNext}) then { call BPD_CloneHUD_fnc_buildTeamLabels; };
+			// once per frame, not once per unit
+			private _camPos = positionCameraToWorld [0,0,0];
+			private _sidePlayer = side player;
+			private _fov = getObjectFOV vehicle player;
+			// 0 while the mission is unloading / no camera: 66 x "Zero divisor" in one frame
+			if (_fov <= 0.01) then { _fov = 0.75; };
+			private _fovK = 1 / tan (_fov / 2);
 			{
 				private _unit = _x;
-				private _distance = positionCameraToWorld [0,0,0] distance _unit;
+				private _distance = (_camPos distance _unit) max 0.1;	// never 0 (divides below)
 				private _icon = "";
 				private _size = 0;
 				private _color = [0,0,0,0];
 				private _sideUnit = side _unit;
-				private _sidePlayer = side player;
 				private _hostileCheck = _sidePlayer getFriend _sideUnit;
-				private _fov = getObjectFOV vehicle player;
 				private _pos = [0,0,0];
 
 				if (_unit isKindof "MAN") then {
@@ -246,7 +251,7 @@ HUD_fnc_addTargetingEventhandler = {
 						if (_hostileCheck < 0.6) then {
 							_color = HUD_ENEMY_COLOR;
 						} else {
-							if (group player isEqualTo group _unit) then {
+							if (_myGroup isEqualTo group _unit) then {
 								_color = HUD_GROUP_COLOR;
 							} else {
 								_color = HUD_FRIENDLY_COLOR;
@@ -254,7 +259,7 @@ HUD_fnc_addTargetingEventhandler = {
 						};
 					};
 					_icon = HUD_HUMAN_ICON;
-					_size = (HUD_HUMAN_SIZE / tan(_fov /2) / _distance) max 0.5;
+					_size = (HUD_HUMAN_SIZE * _fovK / _distance) max 0.5;
 				} else {
 					if (_sideUnit == civilian OR lifeState _unit == "INCAPACITATED") then {
 						_color = HUD_NEUTRAL_COLOR;
@@ -262,7 +267,7 @@ HUD_fnc_addTargetingEventhandler = {
 						if (_hostileCheck < 0.6) then {
 							_color = HUD_ENEMY_COLOR;
 						} else {
-							if (group player isEqualTo group _unit) then {
+							if (_myGroup isEqualTo group _unit) then {
 								_color = HUD_GROUP_COLOR;
 							} else {
 								_color = HUD_FRIENDLY_COLOR;
@@ -272,11 +277,11 @@ HUD_fnc_addTargetingEventhandler = {
 					if (_unit isKindof "StaticWeapon") then {
 						_pos = _unit modelToWorldVisual (_unit selectionPosition ["osahlavne", "Memory"]);
 						_icon = HUD_STATIC_ICON;
-						_size = (HUD_STATIC_SIZE / tan(_fov /2) / _distance) max 0.5;
+						_size = (HUD_STATIC_SIZE * _fovK / _distance) max 0.5;
 					} else {
 						_pos = _unit modelToWorldVisual (_unit selectionPosition ["zamerny", "Memory"]);
 						_icon = HUD_VEHICLE_ICON;
-						_size = (HUD_VEHICLE_SIZE / tan(_fov /2) / _distance) max 0.5;
+						_size = (HUD_VEHICLE_SIZE * _fovK / _distance) max 0.5;
 					};
 				};
 				_size = (_size * _iScale) min _iMax;
@@ -306,16 +311,14 @@ HUD_fnc_addTargetingEventhandler = {
 			// Last known positions: faded icon frozen where the unit was last
 			// seen, fading out over the Last Known time, with a "?" tag.
 			private _lkpTime = (missionNamespace getVariable ["BPD_CloneHUD_SCAN_LKP_TIME", 10]) max 1;
-			private _fovLk = getObjectFOV vehicle player;
-			private _camPos = positionCameraToWorld [0,0,0];
 			{
 				_x params ["_unit", "_lkPos", "_lkTick"];
 				if (alive _unit) then {
 					private _side = side _unit;
 					private _col = +(call {
 						if (_side == civilian || {lifeState _unit == "INCAPACITATED"}) exitWith {HUD_NEUTRAL_COLOR};
-						if ((side player getFriend _side) < 0.6) exitWith {HUD_ENEMY_COLOR};
-						if (group player isEqualTo group _unit) exitWith {HUD_GROUP_COLOR};
+						if ((_sidePlayer getFriend _side) < 0.6) exitWith {HUD_ENEMY_COLOR};
+						if (_myGroup isEqualTo group _unit) exitWith {HUD_GROUP_COLOR};
 						HUD_FRIENDLY_COLOR
 					});
 					private _fade = 1 - ((diag_tickTime - _lkTick) / _lkpTime);
@@ -326,15 +329,17 @@ HUD_fnc_addTargetingEventhandler = {
 						if (_unit isKindOf "StaticWeapon") exitWith {[HUD_STATIC_ICON, HUD_STATIC_SIZE]};
 						[HUD_VEHICLE_ICON, HUD_VEHICLE_SIZE]
 					};
-					private _sz = ((((_iconSize select 1) / tan (_fovLk / 2) / _d) max 0.5) * _iScale) min _iMax;
+					private _sz = ((((_iconSize select 1) * _fovK / _d) max 0.5) * _iScale) min _iMax;
 					[_iconSize select 0, _col, _lkPos, _sz, _sz, 0, "?", 2, 0.03, "RobotoCondensedBold", "center", false] call BPD_CloneHUD_fnc_drawIcon;
 				};
 			} forEach HUD_lastKnown;
 
-			private _grenades = nearestObjects [player,["Grenade"], 30];
 			{
-				[HUD_WARNING_ICON,HUD_WARNING_COLOR,getPosATLVisual _x,HUD_WARNING_SIZE,HUD_WARNING_SIZE,0,"",0,0.04,"RobotoCondensed","center",true] call BPD_CloneHUD_fnc_drawIcon;
-			} forEach _grenades;
+				// exploded since the last scan: skip
+				if (!isNull _x) then {
+					[HUD_WARNING_ICON,HUD_WARNING_COLOR,getPosATLVisual _x,HUD_WARNING_SIZE,HUD_WARNING_SIZE,0,"",0,0.04,"RobotoCondensed","center",true] call BPD_CloneHUD_fnc_drawIcon;
+				};
+			} forEach HUD_nearGrenades;
 		};
 	}] call BIS_fnc_addStackedEventHandler;
 };
