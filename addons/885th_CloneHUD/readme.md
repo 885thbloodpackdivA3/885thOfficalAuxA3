@@ -33,7 +33,8 @@ mission setup required.
 - Full visor/helmet HUD overlay with lighting-aware tinting (day,
   NVG, thermal) and head-tracking sway.
 - The boot-up terminal sequence and typing/glitch effects.
-- The ammo/mag/heading/range info readout for all three suit tiers.
+- The ammo/mag info readout for all three suit tiers (heading and range
+  moved to the callout bar).
 - The six-light damage indicator — now driven by the unit's **real**
   `getHitPointDamage` per vanilla hitpoint (`HitHead`/`HitBody`/
   `HitHands`/`HitLegs`), not a custom armor value. Arms share a
@@ -335,7 +336,14 @@ selected throwable you carry) or Style B
 (Classic Inspired - compact: grenade badge, weapon plate). Placed with
 *2. Layout - Ammo Counter* (default Bottom Right). With A or B the helmet
 info box swaps to a version without its ammo column
-(`textures\ammo\*_ammoDisplay_noAmmo.paa`) and keeps heading/range.
+(`textures\ammo\*_ammoDisplay_noAmmo.paa`).
+
+**Bearing & Range** (*15. Bearing & Range*): bearing and range show on
+one callout bar near the top of the visor - `BRG 274° W · RNG 342 m`.
+Bearing follows where you look (degrees or mils); range is the helmet
+rangefinder. Show Grid (off by default) adds the map grid of the ranged
+point. Placed with *2. Layout - Bearing & Range Bar*. The old heading /
+range slots in the helmet info box are gone from the art.
 
 **Ammo Counter Vitals** (A/B only, default on): no generic health or
 stamina bars - the bar and status line use the same ACE / KAT reading

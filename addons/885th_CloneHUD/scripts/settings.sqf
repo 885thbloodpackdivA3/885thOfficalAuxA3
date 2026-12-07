@@ -598,6 +598,9 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 	{}
 ] call CBA_fnc_addSetting;
 
+["BPD_CloneHUD_SMOKE_WARN","CHECKBOX",["Show Smoke Grenades","Smoke grenades near you get their own icon (lethal grenades keep the grenade warning icon). Off = only lethal grenades are marked."],["885th Clone HUD (Server & Advanced)","4. Scanner Icons"],true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_SMOKE_ICON","EDITBOX",["Smoke Grenade Icon","Texture for the smoke grenade marker."],["885th Clone HUD (Server & Advanced)","4. Scanner Icons"],"\A3\Weapons_F\Data\UI\gear_smokegrenade_white_ca.paa",nil,{}] call CBA_fnc_addSetting;
+
 [
 	"HUD_WARNING_SIZE",
 	"SLIDER",
@@ -611,12 +614,13 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 [
 	"HUD_WARNING_COLOR",
 	"COLOR",
-	"Scanner - Grenade Warning",
+	["Scanner - Grenade Warning","Grenades (lethal or smoke) thrown by enemies - or by someone the scanner can't identify."],
 	["885th Clone HUD (Server & Advanced)","3. Trooper & Scanner Colors"],
 	[1.000, 0.000, 0.000, 1.000],
 	nil,
 	{}
 ] call CBA_fnc_addSetting;
+["BPD_CloneHUD_GRENADE_FRIENDLY_COLOR","COLOR",["Scanner - Friendly Grenade","Grenades (lethal or smoke) thrown by your side or an allied side."],["885th Clone HUD (Server & Advanced)","3. Trooper & Scanner Colors"],[0.2, 0.55, 1, 1],nil,{}] call CBA_fnc_addSetting;
 
 [
 	"BOOTUP_OVERWRITE_TEXT",
@@ -1485,7 +1489,8 @@ BPD_CloneHUD_fnc_relayout = {
 	["TICKER",  "Radio Ticker",          "one-line radio ticker",                 1,   0.5,  0,   1],
 	["INTEL",   "Intel Log",             "intel log panel",                       1,   0.5,  0.2, 1],
 	["KILLS",   "Kill Counter",          "kill counter panel",                    8,   1,    0.25, 0.85],
-	["FLIGHT",  "Flight Readout",        "pilot flight readout (pilot helmets, in aircraft)", 3, 0, 0.5, 0.9]
+	["FLIGHT",  "Flight Readout",        "pilot flight readout (pilot helmets, in aircraft)", 3, 0, 0.5, 0.9],
+	["CALLOUT", "Bearing & Range Bar",   "bearing / range callout bar",    8,   0.5,  0.165, 1]
 ];
 
 // Pilot mode (pilotMode.sqf) - pilot helmets only, in an aircraft only.
@@ -1498,7 +1503,8 @@ private _pl = ["885th Clone HUD","13. Pilot"];
 ["BPD_CloneHUD_PILOT_WARN_BANNER","CHECKBOX",["Warning Banner","Pilot helmets in an aircraft: PULL UP, MISSILE, STALL and the other cockpit warnings show as a big flashing banner in the middle of the visor, with the most urgent one first."],_pl,true,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_WARN_SIZE","SLIDER",["Warning Banner Size","Size of the cockpit warning banner (width and text). 1 = default; lower = smaller."],_pl,[0.5,2,1,2],nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_WARN_SOUND","CHECKBOX",["Warning Tones","Pilot helmets in an aircraft: a warning tone repeats while PULL UP or MISSILE is up (a softer one for the other warnings)."],_pl,true,nil,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_PILOT_READOUT_3RD","CHECKBOX",["Flight Readout in 3rd Person","Also show the flight readout in third person."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_READOUT_MODE","LIST",["Flight Readout Detail","Full: every row - speed / ground speed, altitude AGL + ASL, V/S, heading, pitch and bank, G, AoA / Mach, hover drift, waypoint, fuel, hull, engine, throttle, ARC-170 deflectors, weapon and status.\nMinimal: speed, altitude (AGL), V/S, heading, fuel, hull and status (auto-hover, jump light, AT-RT rack).\nSame rows in 1st and 3rd person."],_pl,[[0,1],["Full","Minimal"],0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PILOT_READOUT_3RD","CHECKBOX",["Flight Readout in 3rd Person","Also show the flight readout in third person, with every row it shows in first person: speed / ground speed, altitude, V/S, heading, pitch and bank, G, AoA / Mach, hover drift, waypoint range / bearing / ETA and the aircraft's systems."],_pl,true,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_HUD","CHECKBOX",["Pilot HUD","Pilot helmets in an aircraft: a full flight HUD on the visor. Locked to the world: horizon and pitch ladder, flight path marker, nose (waterline) mark, your Shift+click waypoint with range and ETA, incoming missiles. Fixed to the helmet: heading / speed / altitude tapes, bank scale, G, angle of attack, Mach and throttle, radar altitude and V/S, a hover drift cue for LAATs and helicopters, and PULL UP / STALL / MISSILE / LOW FUEL / ENGINE / HULL warnings. While it's up the Flight Readout only shows the aircraft's systems."],_pl,true,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_HUD_COLOR","LIST",["Pilot HUD Colour","Colour of the Pilot HUD symbology. 'HUD colour' follows 4. Look & Colors - Interior Overlay."],_pl,[[0,1,2,3,4],["HUD colour","Green","Amber","White","Cyan"],0],nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_HUD_ALPHA","SLIDER",["Pilot HUD Brightness","How solid the Pilot HUD symbology is (warnings never go below 70%)."],_pl,[0.3,1,0.85,2],nil,{}] call CBA_fnc_addSetting;
@@ -1510,6 +1516,10 @@ private _pl = ["885th Clone HUD","13. Pilot"];
 ["BPD_CloneHUD_PILOT_VANILLA","LIST",["Vanilla / ACE Vehicle HUD","Pilot helmets in an aircraft. Keep: Arma's / ACE's vehicle panels stay. Hide Vehicle Info: the weapon panel and the aircraft status panel / icons go - the Pilot HUD, Cockpit Ammo Counter and Flight Readout show all of that. Hide All: also the radar / sensor panels and compass. Uses ACE UI when ACE is loaded; works without 'Replace Vanilla HUD'."],_pl,[[0,1,2],["Keep","Hide vehicle info","Hide all"],1],nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_SEATS","LIST",["Pilot Mode Seats","Which seats get pilot mode (declutter + flight readout) when wearing a pilot helmet."],_pl,[[0,1],["Any aircraft seat","Pilot and co-pilot only"],0],nil,{}] call CBA_fnc_addSetting;
 
+// Bearing & Range callout bar (callout.sqf) - per player, all live
+private _br = ["885th Clone HUD","15. Bearing & Range"];
+["BPD_CloneHUD_CALLOUT_UNITS","LIST",["Bearing Units","Bearing on the callout bar at the top of the visor (BRG | RNG): degrees (0-359) or mils (0-6399). Place the bar with 2. Layout - Bearing & Range Bar."],_br,[[0,1],["Degrees","Mils"],0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_CALLOUT_GRID","CHECKBOX",["Show Grid","Add the map grid of the point you're ranging to the callout bar: BRG | RNG | GRID."],_br,false,nil,{ if (!isNil "BPD_CloneHUD_fnc_calloutLayout") then { call BPD_CloneHUD_fnc_calloutLayout; }; }] call CBA_fnc_addSetting;
 // Clone Immersive Mode (immersive.sqf) - per player, all live
 private _im = ["885th Clone HUD","14. Clone Immersive Mode"];
 ["BPD_CloneHUD_IMMERSIVE","CHECKBOX",["Clone Immersive Mode","See the battlefield from inside the helmet: the dark brow and cheek plates, blue visor glass with soft edges, a ray-shield shimmer along the top of the glass, and a GPS readout to your nearest objective. Aiming down sights clears it out of the way. First person only; off in pilot mode.\n\nInspired by the clone helmet POV in the work of PanMann Pictures (YouTube)."],_im,false,nil,{}] call CBA_fnc_addSetting;

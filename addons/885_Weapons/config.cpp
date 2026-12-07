@@ -4722,6 +4722,21 @@ class CfgAmmo
 			distance=1;
 		};
 	};
+	// DC-15A MkII-only bolts: less drag so they hold speed/damage past 300 m (base classes are shared with the DC-15L MkII)
+	class 885th_blasterbolt_DC15AMKII_HP: 885th_blasterbolt_Rifle_HP
+	{
+		hit=24;				// was 20
+		typicalSpeed=560;	// was 530; keep equal to the cell's initSpeed
+		caliber=2.6;		// was 2.4
+		airFriction=-0.0001;	// was -0.00015
+	};
+	class 885th_blasterbolt_DC15AMKII_AP: 885th_blasterbolt_Rifle_AP
+	{
+		hit=19;				// was 13
+		typicalSpeed=580;	// was 545; keep equal to the cell's initSpeed
+		caliber=4.2;		// was 2.9
+		airFriction=-0.00011;	// was -0.000165
+	};
 	//Republic Scattershot Ammo
 	class 885th_scattershot_blasterbolt_blue: 885th_blasterbolt
 	{	
@@ -6500,8 +6515,8 @@ class CfgMagazines
 		displayName = "[885th] DC15A Blaster-Rifle High-Power Cell";
 		displayNameShort = "High Power Cell For The DC-15A Blaster Rifle";
 		descriptionShort = "50 round capacity, high power blaster bolts.";
-		ammo = "885th_blasterbolt_Rifle_HP";
-		initSpeed=530;
+		ammo = "885th_blasterbolt_DC15AMKII_HP";
+		initSpeed=560;	// was 530
 		tracersEvery = 1;
 		mass = 15;
 	};
@@ -6511,8 +6526,8 @@ class CfgMagazines
 		displayName = "[885th] DC15A Blaster-Rifle Armor-Piercing Cell";
 		displayNameShort = "Armor-Piercing Cell For The DC-15A Blaster-Rifle";
 		descriptionShort = "35 round capacity, armor piercing blaster bolts.";
-		ammo = "885th_blasterbolt_Rifle_AP";
-		initSpeed=545;
+		ammo = "885th_blasterbolt_DC15AMKII_AP";
+		initSpeed=580;	// was 545
 		tracersEvery = 1;
 		mass = 15;
 	};
@@ -10373,9 +10388,9 @@ class CfgWeapons
 		author="885th Bloodpack Division";
 		magazines[]={"885th_dc15a_hp_cell","885th_dc15a_ap_cell"};
 		magazineWell[]={};
-		magazineReloadSwitchPhase=0.5;
-		reloadAction="GestureReloadMX";
-		recoil="3AS_recoil_dc15a";
+		magazineReloadSwitchPhase=0.40000001;	// reload matches the DC-15LE (was 0.5)
+		reloadAction="GestureReload_JLTS_DC15A";	// was GestureReloadMX
+		recoil="885_recoil_DC15A";	// was 3AS_recoil_dc15a; lighter climb for follow-up shots at range
 		maxZeroing=1000;
 		discreteDistanceInitIndex=0;
 		maxRecoilSway=0.0125;
@@ -10416,7 +10431,7 @@ class CfgWeapons
 		{
 			burst=3;
 			reloadTime=0.050000001;
-			dispersion=0.00066000002;
+			dispersion=0.00035;	// was 0.00066
 			minRange=0;
 			minRangeProbab=0.89999998;
 			midRange=50;
@@ -10450,7 +10465,7 @@ class CfgWeapons
 		class Single: Mode_SemiAuto
 		{
 			reloadTime=0.13330001;
-			dispersion=0.00066000002;
+			dispersion=0.00035;	// was 0.00066 (~1.2 MOA, ~10 cm at 300 m)
 			minRange=2;
 			minRangeProbab=0.5;
 			midRange=250;
@@ -10513,7 +10528,7 @@ class CfgWeapons
 				soundBeginWater[]={"beginwater1",0.5};
 			};
 			reloadTime=0.0923;
-			dispersion=0.00135;
+			dispersion=0.0011;	// was 0.00135
 			minRange=2;
 			minRangeProbab=0.5;
 			midRange=100;
@@ -10674,13 +10689,7 @@ class CfgWeapons
 			1,
 			20
 		};
-		reloadMagazineSound[]=
-		{
-			"\3AS\3AS_Main\Sounds\DC15A\DC15aReload",
-			1,
-			1,
-			30
-		};
+		reloadMagazineSound[] = {"\ShadowLegion_Weapons\data\reloads\sounds\Reload_1.ogg", 5, 1, 30};	// DC-15LE reload sound (was 3AS DC15aReload)
 		hiddenSelections[]=
 		{
 			"holo_reticle"

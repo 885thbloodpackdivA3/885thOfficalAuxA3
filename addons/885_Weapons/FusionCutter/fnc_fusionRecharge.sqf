@@ -14,6 +14,8 @@
 
 params ["_unit"];
 
+[_unit] call BPD_fnc_fusionHud;
+
 if (isNull _unit || {!alive _unit}) exitWith {};
 
 private _weapon = BPD_fusion_weapon;

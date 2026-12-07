@@ -16,12 +16,17 @@ class 885th_FusionCutter_F: 3AS_FusionCutter_F
 	reloadAction = "";
 	modes[] = {"BPD_Repair", "BPD_Door", "BPD_Splice", "BPD_Dewreck"};
 
+	// Clone HUD hooks (885th_CloneHUD ammoStyle.sqf / system.sqf): show the ammo as a
+	// cell % with no magazine count, and each mode's BPD_hudModeLabel as the fire mode.
+	BPD_hudCell = 1;
+
 	// 3AS hooks its own script here; replace the whole class so it never runs.
 	class EventHandlers {};
 
 	class BPD_Repair: Mode_FullAuto
 	{
 		displayName = "Repair";
+		BPD_hudModeLabel = "REPAIR";
 		textureType = "fullAuto";
 		autoFire = 1;
 		reloadTime = 0.25;		// 4 pulses a second, 1% cell each
@@ -52,6 +57,7 @@ class 885th_FusionCutter_F: 3AS_FusionCutter_F
 	class BPD_Door: BPD_Repair
 	{
 		displayName = "Weld / Cut Door";
+		BPD_hudModeLabel = "DOOR";
 		textureType = "semi";
 		autoFire = 0;
 		reloadTime = 1;
@@ -59,10 +65,12 @@ class 885th_FusionCutter_F: 3AS_FusionCutter_F
 	class BPD_Splice: BPD_Door
 	{
 		displayName = "Splice";
+		BPD_hudModeLabel = "SPLICE";
 	};
 	class BPD_Dewreck: BPD_Door
 	{
 		displayName = "Salvage Wreck";
+		BPD_hudModeLabel = "SALVAGE";
 	};
 
 	ace_overheating_mrbs = 10000000;

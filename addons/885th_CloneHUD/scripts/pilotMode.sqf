@@ -19,7 +19,9 @@
 	    speed, heading, throttle, fuel, hull / engine state, the current
 	    weapon, auto-hover, the LAAT jump light and AT-RT rack, plus
 	    PULL UP / LOW FUEL / ENGINE warnings. Placed with 2. Layout -
-	    Flight Readout.
+	    Flight Readout. It also carries ground speed, pitch / bank, G,
+	    AoA / Mach, hover drift and waypoint, and shows every row in
+	    both 1st and 3rd person.
 
 	Hiding is done with ctrlSetFade, which the rest of the HUD doesn't use
 	for these controls, so nothing fights over them. While the down /
@@ -181,15 +183,86 @@ BPD_CloneHUD_fnc_flightText = {
 	private _vsCol = if (_vs < -10 && {_agl < 150}) then {_caution} else {_val};
 	private _isPlane = _veh isKindOf "Plane";
 
-	// the Pilot HUD (pilotHUD.sqf) already shows speed / altitude / heading -
-	// while it's up the readout keeps to the aircraft's systems
-	private _phudUp = diag_tickTime - (missionNamespace getVariable ["BPD_CloneHUD_phudShownAt", -1]) < 0.5;
-	if (!_phudUp) then {
+	// Readout Detail: Full = every row; Minimal = speed, altitude, V/S,
+	// heading, fuel, hull and the status chips. Same rows in 1st and 3rd person.
+	private _min = (missionNamespace getVariable ["BPD_CloneHUD_PILOT_READOUT_MODE", 0]) == 1;
+	if (true) then {
+		private _dim = { format ["<t color='#8aa0a8' size='0.8'>%1</t>", _this] };
+		private _v = velocity _veh;
+		private _vd = vectorDir _veh;
+		private _vu = vectorUp _veh;
+		private _rt = _vd vectorCrossProduct _vu;
+		private _vb = _veh vectorWorldToModel _v;	// [right, forward, up] m/s
+		private _gsMs = sqrt (((_v select 0) ^ 2) + ((_v select 1) ^ 2));
+		private _pitch = asin (((_vd select 2) max -1) min 1);
+		private _bank = (-(_rt select 2)) atan2 (_vu select 2);
+		private _isRotor = _veh isKindOf "Helicopter" || {getNumber (configOf _veh >> "vtol") > 0};
+
+		// G (load factor), smoothed - same maths as the Pilot HUD, at the readout's rate
+		private _now = diag_tickTime;
+		if !(_veh isEqualTo (missionNamespace getVariable ["BPD_CloneHUD_flightGVeh", objNull])) then {
+			BPD_CloneHUD_flightGVeh = _veh;
+			BPD_CloneHUD_flightG = 1;
+			BPD_CloneHUD_flightPrevV = _v;
+			BPD_CloneHUD_flightPrevT = _now;
+		};
+		private _dt = _now - BPD_CloneHUD_flightPrevT;
+		if (_dt > 0.001 && {_dt < 1}) then {
+			private _acc = (_v vectorDiff BPD_CloneHUD_flightPrevV) vectorMultiply (1 / _dt);
+			private _nz = ((_acc vectorAdd [0, 0, 9.81]) vectorDotProduct _vu) / 9.81;
+			BPD_CloneHUD_flightG = BPD_CloneHUD_flightG + (((_nz max -5) min 12) - BPD_CloneHUD_flightG) * ((_dt * 4) min 1);
+		};
+		BPD_CloneHUD_flightPrevV = _v;
+		BPD_CloneHUD_flightPrevT = _now;
+		private _g = BPD_CloneHUD_flightG;
+
 		private _hdg = (round (getDir _veh)) mod 360;
-		_lines pushBack (["SPD", format ["%1 km/h", _spd]] call _row);
-		_lines pushBack (["ALT", format ["%1 m <t color='#8aa0a8' size='0.8'>AGL</t>   %2 m <t color='#8aa0a8' size='0.8'>ASL</t>", _agl, _asl]] call _row);
+		if (_min) then {
+			_lines pushBack (["SPD", format ["%1 km/h", _spd]] call _row);
+			_lines pushBack (["ALT", format ["%1 m %2", _agl, "AGL" call _dim]] call _row);
+		} else {
+			_lines pushBack (["SPD", format ["%1 km/h   %2 %3", _spd, "GS" call _dim, round (_gsMs * 3.6)]] call _row);
+			_lines pushBack (["ALT", format ["%1 m %2   %3 m %4", _agl, "AGL" call _dim, _asl, "ASL" call _dim]] call _row);
+		};
 		_lines pushBack (["V/S", _vsTxt, _vsCol] call _row);
 		_lines pushBack (["HDG", format ["%1%2°", ["", "0", "00"] select ((3 - count str _hdg) max 0), _hdg]] call _row);
+		if (_min) exitWith {};
+		private _bCol = if (abs _bank > 60) then {_caution} else {_val};
+		_lines pushBack (["ATT", format ["%1 %2%3°   <t color='%4'>%5 %6° %7</t>", "PITCH" call _dim, ["", "+"] select (_pitch >= 0), round _pitch, _bCol, "BANK" call _dim, round (abs _bank), ["", ["L", "R"] select (_bank > 0)] select (abs _bank > 1)]] call _row);
+		private _gCol = if (_g > 6 || {_g < -1.5}) then {_caution} else {_val};
+		private _perf = format ["<t color='%1'>%2 %3</t>", _gCol, "G" call _dim, (round (_g * 10)) / 10];
+		if (_isPlane) then {
+			if (_spd > 30) then {
+				_perf = _perf + format ["   %1 %2°", "AOA" call _dim, round ((-(_vb select 2)) atan2 ((_vb select 1) max 0.1))];
+			};
+			_perf = _perf + format ["   %1 %2", "M" call _dim, (round ((vectorMagnitude _v) / 3.43)) / 100];
+		};
+		_lines pushBack (["PERF", _perf] call _row);
+		// hover / drift (helicopters, VTOL, LAATs at low speed)
+		if (_isRotor && {abs _spd < 60}) then {
+			private _fw = (round ((_vb select 1) * 10)) / 10;
+			private _sd = (round ((_vb select 0) * 10)) / 10;
+			_lines pushBack (["DRIFT", format ["%1 m/s   %2 %3%4   %5 %6%7",
+				(round ((sqrt (((_vb select 0) ^ 2) + ((_vb select 1) ^ 2))) * 10)) / 10,
+				"FWD" call _dim, ["", "+"] select (_fw >= 0), _fw,
+				"RGT" call _dim, ["", "+"] select (_sd >= 0), _sd]] call _row);
+		};
+		// custom waypoint (Shift+click on the map): range, bearing, ETA
+		if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_WPT", true]) then {
+			private _wpos = customWaypointPosition;
+			if (count _wpos >= 2 && {!(_wpos isEqualTo [0, 0, 0])}) then {
+				private _dist = _veh distance2D _wpos;
+				private _dTxt = if (_dist >= 1000) then { format ["%1 km", (round (_dist / 100)) / 10] } else { format ["%1 m", round _dist] };
+				private _brg = (round (_veh getDir _wpos)) mod 360;
+				private _eta = "";
+				if (_gsMs > 3) then {
+					private _sec = round (_dist / _gsMs);
+					private _ss = _sec mod 60;
+					_eta = format ["   %1 %2:%3%4", "ETA" call _dim, floor (_sec / 60), ["", "0"] select (_ss < 10), _ss];
+				};
+				_lines pushBack (["WPT", format ["%1   %2 %3%4°%5", _dTxt, "BRG" call _dim, ["", "0", "00"] select ((3 - count str _brg) max 0), _brg, _eta]] call _row);
+			};
+		};
 	};
 
 	// ---- systems as bars ----
@@ -197,12 +270,14 @@ BPD_CloneHUD_fnc_flightText = {
 	private _engD = _veh getHitPointDamage "HitEngine";
 	if (isNil "_engD") then { _engD = 0; };
 	_lines pushBack (["HULL", 1 - damage _veh] call _bar);
-	_lines pushBack (["ENG", 1 - _engD] call _bar);
-	if (_isPlane) then {
-		_lines pushBack (["THR", airplaneThrottle _veh, "", [0.27, 0.78, 0.84]] call _bar);
+	if (!_min) then {
+		_lines pushBack (["ENG", 1 - _engD] call _bar);
+		if (_isPlane) then {
+			_lines pushBack (["THR", airplaneThrottle _veh, "", [0.27, 0.78, 0.84]] call _bar);
+		};
 	};
 	// 885th ARC-170 deflectors + emergency repair
-	if (_veh getVariable ["BPD_arc_registered", false]) then {
+	if (!_min && {_veh getVariable ["BPD_arc_registered", false]}) then {
 		private _max = (missionNamespace getVariable ["AUX_885th_ARC_ShieldMax", 1]) max 0.001;
 		private _sh = (_veh getVariable ["BPD_arc_shield", 0]) / _max;
 		private _pw = ["BAL", "SHLD", "ENG"] select ((_veh getVariable ["BPD_arc_power", 0]) min 2);
@@ -228,7 +303,7 @@ BPD_CloneHUD_fnc_flightText = {
 	};
 
 	// current weapon - only when the cockpit ammo counter isn't showing it
-	if ((isNil "BPD_CloneHUD_fnc_ammoStyleNow") || {(call BPD_CloneHUD_fnc_ammoStyleNow) == 0}) then {
+	if (!_min && {(isNil "BPD_CloneHUD_fnc_ammoStyleNow") || {(call BPD_CloneHUD_fnc_ammoStyleNow) == 0}}) then {
 		private _turret = if (player == driver _veh) then { [-1] } else { _veh unitTurret player };
 		if !(_turret isEqualTo []) then {
 			private _ws = weaponState [_veh, _turret];

@@ -2009,6 +2009,8 @@ class CfgVehicles
 		fuelCapacity = 1200;
 		// No laser-guided weapons / ground designation on an interceptor
 		laserScanner = 0;
+		// Slightly more yaw (side-to-side, Y axis) damping than 3AS (0.2)
+		draconicTorqueYCoef = 0.3;
 		// Air-superiority sensors: longer air radar, radar blind to ground targets,
 		// no laser sensor, datalink to the fleet. Other values as 3AS.
 		class Components: Components

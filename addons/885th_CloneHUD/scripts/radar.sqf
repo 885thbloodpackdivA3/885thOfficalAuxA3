@@ -13,10 +13,8 @@
 	whatever the scanner can currently see is what shows up here, and
 	nothing more (no wallhack-style omniscience).
 
-	No text or numbers are drawn on the radar anywhere - the only
-	ctrlSetText call below sets a texture path for a blip, not
-	readable text - matching DUI's own compass style choice of a
-	clean dial with no on-face labels.
+	The only text on the dial is the N / E / S / W ticks on the ring
+	(heading-up, so they turn as you turn) and the scan range under it.
 
 	Blips are a fixed pool of pre-created controls (HUD_radarBlips,
 	created in hudInit.sqf) repositioned/recolored/shown or hidden
@@ -34,6 +32,7 @@ HUD_fnc_radarHide = {
 	{ (_x#0) ctrlSetTextColor [0,0,0,0]; (_x#0) ctrlCommit 0; } forEach [HUD_radarDisc, HUD_radarBackground, HUD_radarSelf];
 	(HUD_radarNorth#0) ctrlSetStructuredText parseText "";
 	(HUD_radarRange#0) ctrlSetStructuredText parseText "";
+	{ _x ctrlSetStructuredText parseText ""; } forEach (missionNamespace getVariable ["HUD_radarCards", []]);
 	{ _x ctrlSetTextColor [0,0,0,0]; } forEach HUD_radarBlips;
 };
 
@@ -71,8 +70,21 @@ HUD_fnc_radarUpdate = {
 		_centerY - (cos _northRel * _radiusY * 1.02) - (_nH / 2),
 		_nW, _nH
 	];
-	(HUD_radarNorth#0) ctrlSetStructuredText parseText format ["<t align='center' size='%1' font='RobotoCondensedBold' color='#ffffff'>N</t>", 0.9 * (_rW / (0.12 * safezoneW))];
+	private _cardSize = 0.9 * (_rW / (0.12 * safezoneW));
+	(HUD_radarNorth#0) ctrlSetStructuredText parseText format ["<t align='center' size='%1' font='RobotoCondensedBold' color='#ffffff'>N</t>", _cardSize];
 	(HUD_radarNorth#0) ctrlCommit 0;
+	// E / S / W ride the ring the same way, a touch smaller and dimmer so N
+	// still stands out at a glance
+	{
+		private _a = _northRel + 90 * (_forEachIndex + 1);
+		_x ctrlSetPosition [
+			_centerX + (sin _a * _radiusX * 1.02) - (_nW / 2),
+			_centerY - (cos _a * _radiusY * 1.02) - (_nH / 2),
+			_nW, _nH
+		];
+		_x ctrlSetStructuredText parseText format ["<t align='center' size='%1' font='RobotoCondensedBold' color='#b8d8e8'>%2</t>", _cardSize * 0.8, ["E", "S", "W"] select _forEachIndex];
+		_x ctrlCommit 0;
+	} forEach (missionNamespace getVariable ["HUD_radarCards", []]);
 	(HUD_radarRange#0) ctrlSetStructuredText parseText format ["<t align='center' size='%1' font='RobotoCondensed' color='#d8f1ff'>%2m</t>", 0.8 * (_rW / (0.12 * safezoneW)), HUD_threatRange];
 	(HUD_radarRange#0) ctrlCommit 0;
 	{ (_x#0) ctrlCommit 0; } forEach [HUD_radarDisc, HUD_radarBackground, HUD_radarSelf];

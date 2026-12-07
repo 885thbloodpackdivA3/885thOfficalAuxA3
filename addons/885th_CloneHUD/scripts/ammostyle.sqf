@@ -2,8 +2,7 @@
 	885th Bloodpack Division - Clone HUD - Ammo counter styles
 	---------------------------------------------------------------
 	BPD_CloneHUD_AMMO_STYLE (per player, "1. What's On Screen"):
-	  0 Default  - the helmet's own info box (ammo / mags beside heading
-	               and range), unchanged.
+	  0 Default  - the helmet's own info box (ammo / mags).
 	  1 Style A  - "BF2 Classic": wide panel with health + stamina bars
 	               over a tray holding the weapon icon, rounds in the mag,
 	               spare mags, and the grenade icon + count.
@@ -11,7 +10,8 @@
 	               weapon plate with rounds / mags, health + stamina bars.
 
 	With Style A or B the helmet's info box loses its ammo column
-	(textures\ammo\*_ammoDisplay_noAmmo.paa) and keeps heading / range.
+	(textures\ammo\*_ammoDisplay_noAmmo.paa). Heading and range live on
+	the callout bar (callout.sqf), not in the helmet box.
 	The panel is placed like every other element, through the "Ammo
 	Counter" Layout settings (default Bottom Right).
 
@@ -101,6 +101,9 @@ BPD_CloneHUD_fnc_fireMode = {
 	if (getNumber (_cfg >> "type") == 4096) exitWith {""}; // binoculars / designators
 	if (_muzzle != "" && {_muzzle != _weap} && {_muzzle != "this"}) then { _cfg = _cfg >> _muzzle; };
 	if (_mode != "" && {_mode != "this"} && {_mode != _muzzle} && {isClass (_cfg >> _mode)}) then { _cfg = _cfg >> _mode; };
+	// tools can name their own modes (e.g. 885th Fusion Cutter: REPAIR / DOOR / SPLICE / SALVAGE)
+	private _custom = getText (_cfg >> "BPD_hudModeLabel");
+	if (_custom != "") exitWith { _custom };
 	if (getNumber (_cfg >> "autoFire") == 1) exitWith {"AUTO"};
 	if (getNumber (_cfg >> "burst") > 1) exitWith {"BURST"};
 	"SEMI"
@@ -333,6 +336,8 @@ BPD_CloneHUD_fnc_ammoUpdate = {
 	[(missionNamespace getVariable ["BPD_CloneHUD_AMMO_STYLE", 0]) > 0] call BPD_CloneHUD_fnc_ammoInfoArt;
 	private _modeOn = missionNamespace getVariable ["BPD_CloneHUD_AMMO_FIREMODE", true];
 	private _modeLabel = if (_show && {_modeOn}) then { call BPD_CloneHUD_fnc_fireMode } else { "" };
+	// lets other addons (885th Fusion Cutter's own readout) stand down while the HUD shows the mode
+	if (_modeLabel != "") then { BPD_CloneHUD_modeShownAt = time; };
 	[_ctrls, _show && {_modeOn} && {_style == 0}, _modeLabel] call BPD_CloneHUD_fnc_modeDefault;
 	if (!_show || {_style < 1}) exitWith {
 		if (BPD_CloneHUD_ammoShownStyle != 0) then {
@@ -373,9 +378,15 @@ BPD_CloneHUD_fnc_ammoUpdate = {
 		(_ctrls get "weap") setVariable ["bpdPic", _pic];
 	};
 	(_ctrls get "weap") ctrlSetTextColor [1, 1, 1, _alpha];
-	private _lowAmmo = (_rounds isEqualType 0) && {_weap != ""} && {_rounds <= 0};
-	(_ctrls get "ammo") ctrlSetStructuredText parseText format ["<t align='right' valign='middle' font='PuristaBold' color='%2'>%1</t>", _rounds, ["#ebf0f2", "#ff5a4a"] select _lowAmmo];
-	(_ctrls get "mags") ctrlSetStructuredText parseText format ["<t align='right' valign='middle' font='PuristaMedium' color='#b4c8cd'>x %1</t>", _mags];
+	// rechargeable tools (BPD_hudCell = 1, e.g. 885th Fusion Cutter): rounds are a cell %, no spare mags
+	private _cell = _weap != "" && {!_cockpit} && {getNumber (configFile >> "CfgWeapons" >> _weap >> "BPD_hudCell") == 1};
+	private _lowAmmo = (_rounds isEqualType 0) && {_weap != ""} && {_rounds <= ([0, 33] select _cell)};
+	(_ctrls get "ammo") ctrlSetStructuredText parseText format ["<t align='right' valign='middle' font='PuristaBold' color='%2'>%1%3</t>", _rounds, ["#ebf0f2", "#ff5a4a"] select _lowAmmo, ["", "%"] select _cell];
+	(_ctrls get "mags") ctrlSetStructuredText parseText (if (_cell) then {
+		"<t align='right' valign='middle' font='PuristaMedium' color='#b4c8cd'>CELL</t>"
+	} else {
+		format ["<t align='right' valign='middle' font='PuristaMedium' color='#b4c8cd'>x %1</t>", _mags]
+	});
 	(_ctrls get "mode") ctrlSetStructuredText parseText format ["<t align='center' valign='middle' font='PuristaBold' color='#7fb8e6'>%1</t>", _modeLabel];
 	private _zero = if (_weap != "" && {missionNamespace getVariable ["BPD_CloneHUD_AMMO_ZEROING", true]}) then { call BPD_CloneHUD_fnc_zeroing } else { 0 };
 	(_ctrls get "zero") ctrlSetStructuredText parseText (if (_zero > 0) then {

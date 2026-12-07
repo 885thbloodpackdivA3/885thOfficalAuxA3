@@ -144,11 +144,9 @@ HUD_fnc_system =
 						
 						_availableMagCount = {_x in _compatibleMagazines} count magazines (vehicle player);
 						_currentAmmo = (weaponState (vehicle player)) select 4;
+						// rechargeable tools (885th Fusion Cutter): the rounds are the cell %, no spare mags
+						if (getNumber (configFile >> "CfgWeapons" >> currentWeapon player >> "BPD_hudCell") == 1) then { _availableMagCount = "--"; };
 					};
-
-					_ins = lineIntersectsSurfaces [AGLToASL positionCameraToWorld [0,0,0],AGLToASL positionCameraToWorld [0,0,5000],vehicle player,objNull,true,1,"FIRE","NONE"];
-					_cursor_distance = if (count _ins > 0) then [{(_ins select 0 select 0) vectorDistance (eyepos player)},{5000}];
-					_aim_dist_txt = if (count _ins > 0) then [{str(round _cursor_distance)},{"---"}];
 
 					_hudAmmo ctrlSetText ([format ["%1", _currentAmmo], ""] select _ammoStyled);
 					_hudAmmo ctrlSetTextColor _infoColor;
@@ -158,11 +156,11 @@ HUD_fnc_system =
 					_hudMags ctrlSetTextColor _infoColor;
 					_hudMags ctrlCommit 0;
 
-					_hudDir ctrlSetText format["%1°", round(getDir player)];
+					_hudDir ctrlSetText "";
 					_hudDir ctrlSetTextColor _infoColor;
 					_hudDir ctrlCommit 0;
 					
-					_hudRange ctrlSetText format["%1m", _aim_dist_txt];
+					_hudRange ctrlSetText "";
 					_hudRange ctrlSetTextColor _infoColor;
 					_hudRange ctrlCommit 0;
 				} else {
@@ -210,11 +208,9 @@ HUD_fnc_system =
 						
 						_availableMagCount = {_x in _compatibleMagazines} count magazines (vehicle player);
 						_currentAmmo = (weaponState (vehicle player)) select 4;
+						// rechargeable tools (885th Fusion Cutter): the rounds are the cell %, no spare mags
+						if (getNumber (configFile >> "CfgWeapons" >> currentWeapon player >> "BPD_hudCell") == 1) then { _availableMagCount = "--"; };
 					};
-
-					_ins = lineIntersectsSurfaces [AGLToASL positionCameraToWorld [0,0,0],AGLToASL positionCameraToWorld [0,0,5000],vehicle player,objNull,true,1,"FIRE","NONE"];
-					_cursor_distance = if (count _ins > 0) then [{(_ins select 0 select 0) vectorDistance (eyepos player)},{5000}];
-					_aim_dist_txt = if (count _ins > 0) then [{str(round _cursor_distance)},{"---"}];
 
 					_P2hudAmmo ctrlSetText ([format ["%1", _currentAmmo], ""] select _ammoStyled);
 					_P2hudAmmo ctrlSetTextColor _infoColor;
@@ -224,11 +220,11 @@ HUD_fnc_system =
 					_P2hudMags ctrlSetTextColor _infoColor;
 					_P2hudMags ctrlCommit 0;
 
-					_P2hudDir ctrlSetText format["%1°", round(getDir player)];
+					_P2hudDir ctrlSetText "";
 					_P2hudDir ctrlSetTextColor _infoColor;
 					_P2hudDir ctrlCommit 0;
 					
-					_P2hudRange ctrlSetText format["%1m", _aim_dist_txt];
+					_P2hudRange ctrlSetText "";
 					_P2hudRange ctrlSetTextColor _infoColor;
 					_P2hudRange ctrlCommit 0;
 				} else {
@@ -276,11 +272,9 @@ HUD_fnc_system =
 						
 						_availableMagCount = {_x in _compatibleMagazines} count magazines (vehicle player);
 						_currentAmmo = (weaponState (vehicle player)) select 4;
+						// rechargeable tools (885th Fusion Cutter): the rounds are the cell %, no spare mags
+						if (getNumber (configFile >> "CfgWeapons" >> currentWeapon player >> "BPD_hudCell") == 1) then { _availableMagCount = "--"; };
 					};
-
-					_ins = lineIntersectsSurfaces [AGLToASL positionCameraToWorld [0,0,0],AGLToASL positionCameraToWorld [0,0,5000],vehicle player,objNull,true,1,"FIRE","NONE"];
-					_cursor_distance = if (count _ins > 0) then [{(_ins select 0 select 0) vectorDistance (eyepos player)},{5000}];
-					_aim_dist_txt = if (count _ins > 0) then [{str(round _cursor_distance)},{"---"}];
 
 					_RChudAmmo ctrlSetText ([format ["%1", _currentAmmo], ""] select _ammoStyled);
 					_RChudAmmo ctrlSetTextColor _infoColor;
@@ -290,11 +284,11 @@ HUD_fnc_system =
 					_RChudMags ctrlSetTextColor _infoColor;
 					_RChudMags ctrlCommit 0;
 
-					_RChudDir ctrlSetText format["%1°", round(getDir player)];
+					_RChudDir ctrlSetText "";
 					_RChudDir ctrlSetTextColor _infoColor;
 					_RChudDir ctrlCommit 0;
 					
-					_RChudRange ctrlSetText format["%1m", _aim_dist_txt];
+					_RChudRange ctrlSetText "";
 					_RChudRange ctrlSetTextColor _infoColor;
 					_RChudRange ctrlCommit 0;
 				} else {

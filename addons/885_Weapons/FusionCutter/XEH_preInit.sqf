@@ -17,6 +17,7 @@ BPD_fnc_fusionDoor     = compile preprocessFileLineNumbers (_path + "fnc_fusionD
 BPD_fnc_fusionSplice   = compile preprocessFileLineNumbers (_path + "fnc_fusionSplice.sqf");
 BPD_fnc_fusionDewreck  = compile preprocessFileLineNumbers (_path + "fnc_fusionDewreck.sqf");
 BPD_fnc_fusionRecharge = compile preprocessFileLineNumbers (_path + "fnc_fusionRecharge.sqf");
+BPD_fnc_fusionHud      = compile preprocessFileLineNumbers (_path + "fnc_fusionHud.sqf");
 
 BPD_fusion_weapon = "885th_FusionCutter_F";
 BPD_fusion_cell   = "885th_FusionCutter_Cell";

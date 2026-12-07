@@ -149,10 +149,50 @@ HUD_throttleTime = 0.3;
 // BPD_CloneHUD_SCAN_LKP_TIME seconds after losing sight, a faded marker
 // stays where it was last seen (it does NOT follow the unit).
 HUD_lastKnown = [];
-HUD_nearGrenades = [];
+HUD_nearGrenades = [];	// [object, icon, color]
+
+// Grenade warning: kind decides the icon, the thrower's side the colour.
+//   lethal -> the grenade warning icon     smoke -> the smoke icon
+//   thrown by a friendly side -> friendly grenade colour (blue)
+//   anyone else / thrower unknown -> grenade warning colour (red)
+// Chemlights and IR strobes are skipped. Worked out once per grenade.
+HUD_fnc_grenadeInfo = {
+	params ["_g"];
+	private _info = _g getVariable "bpdGrenade";
+	if (!isNil "_info") exitWith { _info };
+	private _type = toLower typeOf _g;
+	private _kind = call {
+		if (_g isKindOf "Chemlight_base" || {(_type find "chemlight") >= 0} || {(_type find "irstrobe") >= 0} || {(_type find "_ir_") >= 0}) exitWith { 0 };
+		private _sim = toLower getText (configOf _g >> "simulation");
+		if (_g isKindOf "SmokeShell" || {_sim in ["shotsmoke", "shotsmokex"]}) exitWith { 2 };
+		1
+	};
+	private _thrower = (getShotParents _g) param [1, objNull];
+	if (isNull _thrower) then { _thrower = (getShotParents _g) param [0, objNull]; };
+	private _friendly = !isNull _thrower && {(side group player) getFriend (side group _thrower) >= 0.6};
+	_info = [_kind, _friendly];
+	// the thrower can come through a frame late on remote grenades - only cache once known
+	if (!isNull _thrower || {_kind == 0}) then { _g setVariable ["bpdGrenade", _info]; };
+	_info
+};
+
 HUD_nearUnitsHandler = {
 	// grenades for the warning icon, refreshed with the scan (was a search every frame)
-	HUD_nearGrenades = nearestObjects [player, ["Grenade"], 30];
+	private _showSmoke = missionNamespace getVariable ["BPD_CloneHUD_SMOKE_WARN", true];
+	private _smokeIcon = missionNamespace getVariable ["BPD_CloneHUD_SMOKE_ICON", "\A3\Weapons_F\Data\UI\gear_smokegrenade_white_ca.paa"];
+	private _friendCol = missionNamespace getVariable ["BPD_CloneHUD_GRENADE_FRIENDLY_COLOR", [0.2, 0.55, 1, 1]];
+	private _list = [];
+	{
+		([_x] call HUD_fnc_grenadeInfo) params ["_kind", "_friendly"];
+		if (_kind == 1 || {_kind == 2 && _showSmoke}) then {
+			_list pushBack [
+				_x,
+				[HUD_WARNING_ICON, _smokeIcon] select (_kind == 2),
+				[HUD_WARNING_COLOR, _friendCol] select _friendly
+			];
+		};
+	} forEach (nearestObjects [player, ["Grenade"], 30]);
+	HUD_nearGrenades = _list;
 	private _nearUnits = nearestObjects [player, ["MAN","CAR","TANK","AIR","StaticWeapon"], HUD_threatRange, true];
 	private _veh = vehicle player;
 	private _eye = eyePos player;
@@ -335,9 +375,10 @@ HUD_fnc_addTargetingEventhandler = {
 			} forEach HUD_lastKnown;
 
 			{
+				_x params ["_g", "_gIcon", "_gCol"];
 				// exploded since the last scan: skip
-				if (!isNull _x) then {
-					[HUD_WARNING_ICON,HUD_WARNING_COLOR,getPosATLVisual _x,HUD_WARNING_SIZE,HUD_WARNING_SIZE,0,"",0,0.04,"RobotoCondensed","center",true] call BPD_CloneHUD_fnc_drawIcon;
+				if (!isNull _g) then {
+					[_gIcon,_gCol,getPosATLVisual _g,HUD_WARNING_SIZE,HUD_WARNING_SIZE,0,"",0,0.04,"RobotoCondensed","center",true] call BPD_CloneHUD_fnc_drawIcon;
 				};
 			} forEach HUD_nearGrenades;
 		};

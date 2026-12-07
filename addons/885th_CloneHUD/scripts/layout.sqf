@@ -193,4 +193,5 @@ BPD_CloneHUD_fnc_applyLayout = {
 	if (!isNil "BPD_CloneHUD_fnc_intelLogLayout") then { call BPD_CloneHUD_fnc_intelLogLayout; };
 	if (!isNil "BPD_CloneHUD_fnc_killLayout") then { call BPD_CloneHUD_fnc_killLayout; };
 	if (!isNil "BPD_CloneHUD_fnc_flightLayout") then { call BPD_CloneHUD_fnc_flightLayout; };
+	if (!isNil "BPD_CloneHUD_fnc_calloutLayout") then { call BPD_CloneHUD_fnc_calloutLayout; };
 };
