@@ -6,7 +6,7 @@ class Cfgpatches
 	class 885th_Vehicles
 	{
 		author = "885th Bloodpack Div";
-		requiredAddons[] = {"A3_Data_F", "A3_Weapons_F", "A3_Characters_F", "3AS_LAAT", "3AS_ARC_170", "3AS_Vwing","3AS_Republic_Heli_LAS", "3AS_ITT", "TKE_Ext_Core_V", "ls_core", "FIR_AirWeaponSystem_US", "cba_main", "885th_Armor"};
+		requiredAddons[] = {"A3_Data_F", "A3_Weapons_F", "A3_Characters_F", "3AS_VehicleWeapons", "3AS_LAAT", "3AS_ARC_170", "3AS_Vwing","3AS_Republic_Heli_LAS", "3AS_ITT", "TKE_Ext_Core_V", "ls_core", "cba_main", "885th_Armor"};
 		requiredVersion = 0.1;
 		units[] = {
 			"885th_LSV_base_F",
@@ -34,7 +34,9 @@ class Cfgpatches
 			"885th_LAAT_C"};
 		weapons[] = {
 			"885th_Main_Turret",
-			"885th_Commander_Turret"};
+			"885th_Commander_Turret",
+			"885th_RocketPod",
+			"885th_AA_Launcher"};
 	};
 };
 class ls_impulsor_base;
@@ -117,6 +119,103 @@ class CfgAmmo
 		typicalSpeed = 960;
 		aiAmmoUsageFlags = "64 + 128 + 256";
 	};
+
+	// ---- LAAT munitions (replace the FIR Hydra 70 / AIM-9X ammo; FIR AWS is optional now, used only for the AMS menu when loaded) ----
+	// 3AS Vulture rocket already flies exactly like the Hydra (thrust 1060 / 0.69 s / 590), so only the warheads change.
+	class 3AS_Vulture_Rocket_HEAP;
+	class 885th_Rocket_HE : 3AS_Vulture_Rocket_HEAP
+	{
+		// = FIR Hydra M229 HE: 800 / 120 / 30 m, no penetrator
+		warheadName = "HE";
+		hit = 800;
+		indirectHit = 120;
+		indirectHitRange = 30;
+		submunitionAmmo = "";
+		triggerOnImpact = 0;
+		aiAmmoUsageFlags = "64 + 128 + 256";
+	};
+	class 885th_Rocket_AP : 3AS_Vulture_Rocket_HEAP
+	{
+		// = FIR Hydra M282 MPP: 800 / 120 / 1 m + 105mm penetrator
+		warheadName = "AP";
+		hit = 800;
+		indirectHit = 120;
+		indirectHitRange = 1;
+		submunitionAmmo = "ammo_Penetrator_105mm";
+		aiAmmoUsageFlags = "128 + 512";
+	};
+
+	// 3AS Discord missile (3AS model + blue trail) with the FIR AIM-9X flight, warhead and seeker
+	class 3AS_Discord_Missile;
+	class 885th_AA_Missile : 3AS_Discord_Missile
+	{
+		warheadName = "HE";
+		hit = 250;
+		indirectHit = 120;
+		indirectHitRange = 8;
+		proximityExplosionDistance = 25;
+		cmImmunity = 0.94;
+		lockSeekRadius = 0;
+		timeToLive = 20;
+		maneuvrability = 50;
+		lockType = 0;
+		airLock = 2;
+		irLock = 1;
+		laserLock = 0;
+		weaponLockSystem = "2 + 16";
+		initTime = 0.1;
+		maxSpeed = 850;
+		thrust = 240;
+		thrustTime = 10;
+		trackOversteer = 1;
+		trackLead = 1;
+		missileLockCone = 180;
+		missileKeepLockedCone = 180;
+		missileLockMinDistance = 10;
+		missileLockMaxSpeed = 600;
+		class Components
+		{
+			class SensorsManagerComponent
+			{
+				class Components
+				{
+					class IRSensorComponent
+					{
+						componentType = "IRSensorComponent";
+						class AirTarget
+						{
+							minRange = 10;
+							maxRange = 5000;
+							objectDistanceLimitCoef = -1;
+							viewDistanceLimitCoef = -1;
+						};
+						class GroundTarget
+						{
+							minRange = 10;
+							maxRange = 4500;
+							objectDistanceLimitCoef = -1;
+							viewDistanceLimitCoef = -1;
+						};
+						angleRangeHorizontal = 180;
+						angleRangeVertical = 180;
+						groundNoiseDistanceCoef = 0.2;
+						maxGroundNoiseDistance = 50;
+						minSpeedThreshold = 30;
+						maxSpeedThreshold = 40;
+						minTrackableSpeed = -1e+010;
+						maxTrackableSpeed = 2500;
+						minTrackableATL = 10;
+						maxTrackableATL = 1e+010;
+						typeRecognitionDistance = 5000;
+						allowsMarking = 1;
+						animDirection = "";
+						aimDown = 0;
+						color[] = {0, 1, 1, 1};
+					};
+				};
+			};
+		};
+	};
 };
 
 class CfgMagazines
@@ -158,6 +257,69 @@ class CfgMagazines
 		maxLeadSpeed = 83.3333;
 		tracersEvery = 1;
 	};
+
+	// ---- LAAT rockets / AA missiles ----
+	// Built-in mags (vehicle magazines[]) match the old FIR counts: 38 rockets per pod, 4 AA per rack.
+	// Pylon versions carry the 885th_LAAT_* hardpoints so the FIR AMS (generic mode) lists them.
+	class 3AS_12Rnd_Vulture_Rocket_HEAP;
+	class 885th_38Rnd_Rocket_HE : 3AS_12Rnd_Vulture_Rocket_HEAP
+	{
+		scope = 2;
+		displayName = "[885th] HE Rockets x38";
+		displayNameShort = "HE RKT";
+		descriptionShort = "38 unguided high-explosive rockets";
+		displayNameMFDFormat = "HE RKT";
+		ammo = "885th_Rocket_HE";
+		count = 38;
+	};
+	class 885th_38Rnd_Rocket_AP : 885th_38Rnd_Rocket_HE
+	{
+		displayName = "[885th] AP Rockets x38";
+		displayNameShort = "AP RKT";
+		descriptionShort = "38 unguided armor-piercing rockets";
+		displayNameMFDFormat = "AP RKT";
+		ammo = "885th_Rocket_AP";
+	};
+	class 885th_PylonRack_19Rnd_Rocket_HE : 885th_38Rnd_Rocket_HE
+	{
+		displayName = "[885th] HE Rocket Pod x19";
+		count = 19;
+		model = "\3AS\3as_hmp\HMP_Rocket.p3d";
+		hardpoints[] = {"885th_LAAT_RKT_HP"};
+		pylonWeapon = "885th_RocketPod";
+		mass = 150;
+	};
+	class 885th_PylonRack_19Rnd_Rocket_AP : 885th_38Rnd_Rocket_AP
+	{
+		displayName = "[885th] AP Rocket Pod x19";
+		count = 19;
+		model = "\3AS\3as_hmp\HMP_Rocket.p3d";
+		hardpoints[] = {"885th_LAAT_RKT_HP"};
+		pylonWeapon = "885th_RocketPod";
+		mass = 150;
+	};
+
+	class 3AS_1Rnd_Discord_Missile;
+	class 885th_4Rnd_AA_Missile : 3AS_1Rnd_Discord_Missile
+	{
+		scope = 2;
+		displayName = "[885th] AA Missiles x4";
+		displayNameShort = "AA MSL";
+		descriptionShort = "4 IR-guided air-to-air missiles";
+		displayNameMFDFormat = "AA MSL";
+		ammo = "885th_AA_Missile";
+		count = 4;
+		initSpeed = 0;
+	};
+	class 885th_PylonMissile_1Rnd_AA : 885th_4Rnd_AA_Missile
+	{
+		displayName = "[885th] AA Missile x1";
+		count = 1;
+		model = "\A3\Weapons_F\DynamicLoadout\PylonPod_1x_Missile_AA_04_F.p3d";
+		hardpoints[] = {"885th_LAAT_AA_HP"};
+		pylonWeapon = "885th_AA_Launcher";
+		mass = 125;
+	};
 };
 
 class CfgWeapons
@@ -194,6 +356,61 @@ class CfgWeapons
 		class short : short { reloadTime = 0.03; dispersion = 0.0095; };
 		class medium : medium { reloadTime = 0.03; dispersion = 0.0095; };
 		class far : far { reloadTime = 0.03; dispersion = 0.0095; };
+	};
+
+	// ---- LAAT rocket pod: 3AS Vulture pod (sounds/AI modes) with the FIR Hydra launcher's fire modes ----
+	class RocketPods;
+	class 3AS_Vulture_Rocket_HEAP_F : RocketPods
+	{
+		class Far_AI;
+		class Medium_AI;
+		class Close_AI;
+		class Burst;
+	};
+	class 885th_RocketPod : 3AS_Vulture_Rocket_HEAP_F
+	{
+		displayName = "[885th] Rocket Pods";
+		magazines[] = {"885th_38Rnd_Rocket_HE", "885th_38Rnd_Rocket_AP", "885th_PylonRack_19Rnd_Rocket_HE", "885th_PylonRack_19Rnd_Rocket_AP"};
+		modes[] = {"Single", "Burst", "Far_AI", "Medium_AI", "Close_AI"};
+		class Far_AI : Far_AI { salvo = 1; reloadTime = 0.08; };
+		class Medium_AI : Medium_AI { salvo = 1; reloadTime = 0.08; };
+		class Close_AI : Close_AI { salvo = 1; reloadTime = 0.08; };
+		class Burst : Burst
+		{
+			displayName = "FULLAUTO";
+			autoFire = 1;
+			burst = 1;
+			salvo = 1;
+			reloadTime = 0.1;
+			dispersion = 0.006;
+		};
+		class Single : Burst
+		{
+			displayName = "SINGLE";
+			textureType = "semi";
+			autoFire = 0;
+			reloadTime = 0.1;
+		};
+	};
+
+	// ---- LAAT AA launcher: 3AS Discord launcher with the FIR AIM-9X lock time and reload ----
+	class 3AS_Discord_Missile_Weapon;
+	class 885th_AA_Launcher : 3AS_Discord_Missile_Weapon
+	{
+		displayName = "[885th] AA Missile Launcher";
+		magazines[] = {"885th_4Rnd_AA_Missile", "885th_PylonMissile_1Rnd_AA"};
+		weaponLockDelay = 2;
+		weaponLockSystem = 2;
+		cmImmunity = 0.9;
+		lockAcquire = 1;
+		reloadTime = 0.5;
+		magazineReloadTime = 0.5;
+		minRange = 100;
+		minRangeProbab = 0.75;
+		midRange = 1000;
+		midRangeProbab = 0.95;
+		maxRange = 2000;
+		maxRangeProbab = 0.85;
 	};
 
 	class 885th_HRB_127 : HMG_127 {
@@ -563,7 +780,7 @@ class CfgVehicles
 	};
 	class 885th_LAAT_Transport : 3AS_LAAT_Mk2
 	{
-		// No FIR AWS init/AMS on the transport (gunships only); its FIR Hydras and AIM-9X still work as normal weapons
+		// No FIR AWS init/AMS on the transport (gunships only); its 885th rockets and AA missiles work as normal weapons
 		class UserActions : UserActions
 		{
 			class ls_impulsor_impulse
@@ -664,8 +881,8 @@ class CfgVehicles
 		icon = "\3AS\3AS_Laat\LAATI\data\ui\Map_laat_CA.paa";
 		mainBladeCenter = "rotor_center";
 		LockDetectionSystem = "1 + 2 + 4 + 8 + 16 + 32";
-		// Pilot loadout: 2x FIR Hydra M282 MPP 38-rocket pods (76) + 2x 3AS Torrent AGM (16) + 12 air-to-air rockets (FIR AIM-9X, 3x4)
-		magazines[] = {"1000Rnd_20mm_shells", "Laserbatteries", "FIR_Hydra_M282_P_38rnd_M", "FIR_Hydra_M282_P_38rnd_M", "3AS_LAAT_8Rnd_Missile_AGM", "3AS_LAAT_8Rnd_Missile_AGM","FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells"};
+		// Pilot loadout: 2x 885th AP 38-rocket pods (76) + 2x 3AS Torrent AGM (16) + 12 885th AA missiles (3x4)
+		magazines[] = {"1000Rnd_20mm_shells", "Laserbatteries", "885th_38Rnd_Rocket_AP", "885th_38Rnd_Rocket_AP", "3AS_LAAT_8Rnd_Missile_AGM", "3AS_LAAT_8Rnd_Missile_AGM","885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells"};
 		model = "3as\3AS_laat\LAATi\model\tcw_laat.p3d";
 		nameSound = "veh_helicopter_s";
 		picture = "3AS\3AS_Laat\LAATI\data\ui\LAAT_Profile_ca.paa";
@@ -679,7 +896,7 @@ class CfgVehicles
 		slingLoadMemoryPoint = "sling";
 		slingLoadMinCargoMass = 0;
 		typicalcargo[] = {"885th_Pilot"};
-		weapons[] = {"3as_LAAT_Medium_Canon", "FIR_RKT_Launcher", "3AS_LAAT_Missile_AGM", "FIR_AIM9X", "CMFlareLauncher","Laserdesignator_pilotCamera"};
+		weapons[] = {"3as_LAAT_Medium_Canon", "885th_RocketPod", "3AS_LAAT_Missile_AGM", "885th_AA_Launcher", "CMFlareLauncher","Laserdesignator_pilotCamera"};
 		weaponsGroup1 = "1 + 2";
 		weaponsGroup2 = 4;
 		weaponsGroup3 = "8 + 	16 + 	32";
@@ -691,7 +908,7 @@ class CfgVehicles
 	{
 		class EventHandlers
 		{
-			postInit = "[(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf';";
+			postInit = "if (isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')) then { [(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf'; };";	// FIR is optional: only runs when FIR AWS is loaded
 		};
 		class UserActions : UserActions
 		{
@@ -702,7 +919,7 @@ class CfgVehicles
 				position = "pos cano";
 				radius = 15;
 				shortcut = "User3";
-				condition = "player in this and (speed this < 1)";
+				condition = "player in this && {speed this < 1} && {isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')}";	// hidden when FIR AWS is not loaded
 				statement = "this execVM '\FIR_AirWeaponSystem_US_Cfg\sqs\AMS\AMS_GUI_Open.sqf';";
 				onlyforplayer = "false";
 				priority = 6;
@@ -749,7 +966,7 @@ class CfgVehicles
 		airBrakeFrictionCoef = 3;
 		airCapacity = 10;
 		// Pylons for FIR AMS: same 4 slots/positions as 3AS, but empty by default (no 3AS High Energy / Concussion missiles)
-		// and with FIR + vanilla BLUFOR hardpoints added so FIR weapons can be loaded. Displays inherited; sensors from laat_sensors.hpp.
+		// and with FIR + vanilla BLUFOR + 885th_LAAT_* hardpoints added so FIR and 885th weapons can be loaded. Displays inherited; sensors from laat_sensors.hpp.
 		class Components: Components
 		{
 			class TransportPylonsComponent
@@ -759,7 +976,7 @@ class CfgVehicles
 				{
 					class pylons1
 					{
-						hardpoints[] = {"B_BIM9X_DUAL_RAIL", "B_BIM9X_RAIL", "B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "FIR_BLUFOR_AA_HP", "FIR_BLUFOR_Combined_HP"};
+						hardpoints[] = {"B_BIM9X_DUAL_RAIL", "B_BIM9X_RAIL", "B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "FIR_BLUFOR_AA_HP", "FIR_BLUFOR_Combined_HP", "885th_LAAT_AA_HP", "885th_LAAT_RKT_HP"};
 						attachment = "";
 						priority = 10;
 						maxweight = 300;
@@ -772,7 +989,7 @@ class CfgVehicles
 					};
 					class pylons3
 					{
-						hardpoints[] = {"B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "B_BOMB_PYLON", "FIR_BLUFOR_AG_HP", "FIR_BLUFOR_Combined_HP"};
+						hardpoints[] = {"B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "B_BOMB_PYLON", "FIR_BLUFOR_AG_HP", "FIR_BLUFOR_Combined_HP", "885th_LAAT_RKT_HP"};
 						attachment = "";
 						priority = 9;
 						maxweight = 2500;
@@ -847,8 +1064,8 @@ class CfgVehicles
 		icon = "\3AS\3AS_Laat\LAATI\data\ui\Map_laat_CA.paa";
 		mainBladeCenter = "rotor_center";
 		LockDetectionSystem = "1 + 2 + 4 + 8 + 16 + 32";
-		// Pilot loadout: 2x FIR Hydra M229 HE 38-rocket pods (76) + 8 air-to-air rockets (FIR AIM-9X, 2x4)
-		magazines[] = {"1000Rnd_20mm_shells", "1000Rnd_20mm_shells", "Laserbatteries", "FIR_Hydra_M229_P_38rnd_M", "FIR_Hydra_M229_P_38rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells"};
+		// Pilot loadout: 2x 885th HE 38-rocket pods (76) + 8 885th AA missiles (2x4)
+		magazines[] = {"1000Rnd_20mm_shells", "1000Rnd_20mm_shells", "Laserbatteries", "885th_38Rnd_Rocket_HE", "885th_38Rnd_Rocket_HE", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells"};
 		model = "3as\3AS_laat\LAATi\model\tcw_laat.p3d";
 		nameSound = "veh_helicopter_s";
 		picture = "3AS\3AS_Laat\LAATI\data\ui\LAAT_Profile_ca.paa";
@@ -862,7 +1079,7 @@ class CfgVehicles
 		slingLoadMemoryPoint = "sling";
 		slingLoadMinCargoMass = 0;
 		typicalcargo[] = {"885th_Pilot"};
-		weapons[] = {"3as_LAAT_Medium_Canon", "FIR_RKT_Launcher", "FIR_AIM9X", "CMFlareLauncher","Laserdesignator_pilotCamera"};
+		weapons[] = {"3as_LAAT_Medium_Canon", "885th_RocketPod", "885th_AA_Launcher", "CMFlareLauncher","Laserdesignator_pilotCamera"};
 		weaponsGroup1 = "1 + 2";
 		weaponsGroup2 = 4;
 		weaponsGroup3 = "8 + 	16 + 	32";
@@ -874,7 +1091,7 @@ class CfgVehicles
 	{
 		class EventHandlers
 		{
-			postInit = "[(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf';";
+			postInit = "if (isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')) then { [(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf'; };";	// FIR is optional: only runs when FIR AWS is loaded
 		};
 		class UserActions : UserActions
 		{
@@ -885,7 +1102,7 @@ class CfgVehicles
 				position = "pos cano";
 				radius = 15;
 				shortcut = "User3";
-				condition = "player in this and (speed this < 1)";
+				condition = "player in this && {speed this < 1} && {isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')}";	// hidden when FIR AWS is not loaded
 				statement = "this execVM '\FIR_AirWeaponSystem_US_Cfg\sqs\AMS\AMS_GUI_Open.sqf';";
 				onlyforplayer = "false";
 				priority = 6;
@@ -932,7 +1149,7 @@ class CfgVehicles
 		airBrakeFrictionCoef = 3;
 		airCapacity = 10;
 		// Pylons for FIR AMS: same 4 slots/positions as 3AS, but empty by default (no 3AS High Energy / Concussion missiles)
-		// and with FIR + vanilla BLUFOR hardpoints added so FIR weapons can be loaded. Displays inherited; sensors from laat_sensors.hpp.
+		// and with FIR + vanilla BLUFOR + 885th_LAAT_* hardpoints added so FIR and 885th weapons can be loaded. Displays inherited; sensors from laat_sensors.hpp.
 		class Components: Components
 		{
 			class TransportPylonsComponent
@@ -942,7 +1159,7 @@ class CfgVehicles
 				{
 					class pylons1
 					{
-						hardpoints[] = {"B_BIM9X_DUAL_RAIL", "B_BIM9X_RAIL", "B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "FIR_BLUFOR_AA_HP", "FIR_BLUFOR_Combined_HP"};
+						hardpoints[] = {"B_BIM9X_DUAL_RAIL", "B_BIM9X_RAIL", "B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "FIR_BLUFOR_AA_HP", "FIR_BLUFOR_Combined_HP", "885th_LAAT_AA_HP", "885th_LAAT_RKT_HP"};
 						attachment = "";
 						priority = 10;
 						maxweight = 300;
@@ -955,7 +1172,7 @@ class CfgVehicles
 					};
 					class pylons3
 					{
-						hardpoints[] = {"B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "B_BOMB_PYLON", "FIR_BLUFOR_AG_HP", "FIR_BLUFOR_Combined_HP"};
+						hardpoints[] = {"B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL", "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL", "B_MISSILE_PYLON", "B_BOMB_PYLON", "FIR_BLUFOR_AG_HP", "FIR_BLUFOR_Combined_HP", "885th_LAAT_RKT_HP"};
 						attachment = "";
 						priority = 9;
 						maxweight = 2500;
@@ -1005,8 +1222,8 @@ class CfgVehicles
 			AircraftBase = "885th_Cerberus_LAAT_Gunship";
 			CustomPreset_Hashmap = "885th_Cerberus_LAAT_CustomPreset_Hashmap";
 		};
-		// FIR AIM-9X Sidewinder x4 (EWP), fired by FIR_AIM9X in weapons[] below; 6 mags = 24 missiles
-		magazines[] = {"1000Rnd_20mm_shells", "1000Rnd_20mm_shells", "Laserbatteries", "FIR_Hydra_M229_P_38rnd_M", "FIR_Hydra_M229_P_38rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "FIR_AIM9X_EWP_4rnd_M", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells"};
+		// 885th AA missiles x4, fired by 885th_AA_Launcher in weapons[] below; 6 mags = 24 missiles
+		magazines[] = {"1000Rnd_20mm_shells", "1000Rnd_20mm_shells", "Laserbatteries", "885th_38Rnd_Rocket_HE", "885th_38Rnd_Rocket_HE", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "885th_4Rnd_AA_Missile", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells", "3as_LAAT_1000Rnd_Medium_shells"};
 		driverAction = "LAAT_Pilot";
 		driverCompartments = "Compartment1";
 		editorpreview = "\3AS\3AS_Laat\LAATI\data\editorpreview\3AS_laat.jpg";
@@ -1095,7 +1312,7 @@ class CfgVehicles
 		slingLoadMemoryPoint = "sling";
 		slingLoadMinCargoMass = 0;
 		typicalcargo[] = {"885th_Pilot"};
-		weapons[] = {"3as_LAAT_Medium_Canon", "FIR_RKT_Launcher", "FIR_AIM9X", "CMFlareLauncher","Laserdesignator_pilotCamera"};
+		weapons[] = {"3as_LAAT_Medium_Canon", "885th_RocketPod", "885th_AA_Launcher", "CMFlareLauncher","Laserdesignator_pilotCamera"};
 		weaponsGroup1 = "1 + 2";
 		weaponsGroup2 = 4;
 		weaponsGroup3 = "8 + 	16 + 	32";
@@ -1239,7 +1456,7 @@ class CfgVehicles
 	{
 		class EventHandlers
 		{
-			postInit = "[(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf';";
+			postInit = "if (isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')) then { [(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf'; };";	// FIR is optional: only runs when FIR AWS is loaded
 		};
 		class UserActions : UserActions
 		{
@@ -1350,7 +1567,7 @@ class CfgVehicles
 	{
 		class EventHandlers
 		{
-			postInit = "[(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf';";
+			postInit = "if (isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')) then { [(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf'; };";	// FIR is optional: only runs when FIR AWS is loaded
 		};
 		class UserActions : UserActions
 		{
@@ -1460,7 +1677,7 @@ class CfgVehicles
 	{
 		class EventHandlers
 		{
-			postInit = "[(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf';";
+			postInit = "if (isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')) then { [(_this select 0),""yes""] execVM '\FIR_AirWeaponSystem_US\Script\init\init.sqf'; };";	// FIR is optional: only runs when FIR AWS is loaded
 		};
 		class UserActions : UserActions
 		{
@@ -1471,7 +1688,7 @@ class CfgVehicles
 				position = "pos cano";
 				radius = 15;
 				shortcut = "User3";
-				condition = "player in this and (speed this < 1)";
+				condition = "player in this && {speed this < 1} && {isClass (configFile >> 'CfgPatches' >> 'FIR_AirWeaponSystem_US')}";	// hidden when FIR AWS is not loaded
 				statement = "this execVM '\FIR_AirWeaponSystem_US_Cfg\sqs\AMS\AMS_GUI_Open.sqf';";
 				onlyforplayer = "false";
 				priority = 6;
