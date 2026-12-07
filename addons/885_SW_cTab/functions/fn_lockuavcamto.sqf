@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_lockUavCamTo
+	Name: cTab885_fnc_lockUavCamTo
 	
 	Author(s):
 		Gundy
@@ -14,19 +14,19 @@
 		BOOLEAN - If UAV was found
 	
 	Example:
-		[getPos player] call cTab_fnc_lockUavCamTo;
+		[getPos player] call cTab885_fnc_lockUavCamTo;
 */
 
 private ["_displayName","_uav","_data","_camPos"];
 
-_displayName = cTabIfOpen select 1;
+_displayName = cTab885IfOpen select 1;
 _uav = objNull;
-_data = [_displayName,"uavCam"] call cTab_fnc_getSettings;
+_data = [_displayName,"uavCam"] call cTab885_fnc_getSettings;
 
 // see if given UAV name is still in the list of valid UAVs
 {
 	if (_data == str _x) exitWith {_uav = _x;};
-} count cTabUAVlist;
+} count cTab885UAVlist;
 
 if !(isNull _uav) exitWith {
 	_camPos = _this select 0;

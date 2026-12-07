@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_updateInterface
+ 	Name: cTab885_fnc_updateInterface
  	
  	Author(s):
 		Gundy
@@ -16,35 +16,35 @@
 		BOOLEAN - Always true
  	
  	Example:
-		[[["mapType","SAT"],["mapScaleDsp","4"]]] call cTab_fnc_updateInterface;
+		[[["mapType","SAT"],["mapScaleDsp","4"]]] call cTab885_fnc_updateInterface;
 */
 
-#include "\cTab\shared\cTab_gui_macros.hpp"
+#include "\cTab885\shared\cTab885_gui_macros.hpp"
 
 private ["_interfaceInit","_settings","_display","_displayName","_null","_osdCtrl","_text","_mode","_mapTypes","_mapType","_mapIDC","_targetMapName","_targetMapIDC","_targetMapCtrl","_previousMapCtrl","_previousMapIDC","_renderTarget","_loadingCtrl","_targetMapScale","_mapScaleKm","_mapScaleMin","_mapScaleMax","_mapScaleTxt","_mapWorldPos","_targetMapWorldPos","_displayItems","_btnActCtrl","_displayItemsToShow","_mapTools","_showMenu","_data","_uavListCtrl","_hcamListCtrl","_index","_isDialog","_background","_brightness","_nightMode","_backgroundPosition","_backgroundPositionX","_backgroundPositionW","_backgroundConfigPositionX","_xOffset","_dspIfPosition","_backgroundOffset","_ctrlPos","_mousePos"];
 disableSerialization;
 
-if (isNil "cTabIfOpen") exitWith {false};
-_displayName = cTabIfOpen select 1;
+if (isNil "cTab885IfOpen") exitWith {false};
+_displayName = cTab885IfOpen select 1;
 _display = uiNamespace getVariable _displayName;
 _interfaceInit = false;
-_loadingCtrl = _display displayCtrl IDC_CTAB_LOADINGTXT;
+_loadingCtrl = _display displayCtrl IDC_cTab885_LOADINGTXT;
 _targetMapCtrl = controlNull;
 _targetMapScale = nil;
 _targetMapWorldPos = nil;
-_isDialog = [_displayName] call cTab_fnc_isDialog;
+_isDialog = [_displayName] call cTab885_fnc_isDialog;
 
 if (count _this == 1) then {
 	_settings = _this select 0;
 } else {
 	// Retrieve all settings for the currently open interface
-	_settings = [_displayName] call cTab_fnc_getSettings;
+	_settings = [_displayName] call cTab885_fnc_getSettings;
 	_interfaceInit = true;
 };
 
-_mode = [_settings,"mode"] call cTab_fnc_getFromPairs;
+_mode = [_settings,"mode"] call cTab885_fnc_getFromPairs;
 if (isNil "_mode") then {
-	_mode = [_displayName,"mode"] call cTab_fnc_getSettings;
+	_mode = [_displayName,"mode"] call cTab885_fnc_getSettings;
 	_loadingCtrl = displayNull;
 } else {
 	// show "Loading" control to hide all the action while its going on
@@ -62,7 +62,7 @@ if (isNil "_mode") then {
 			
 			if !(_isDialog) then {
 				// get the current position of the background control
-				_backgroundPosition = [_displayName] call cTab_fnc_getBackgroundPosition;
+				_backgroundPosition = [_displayName] call cTab885_fnc_getBackgroundPosition;
 				_backgroundPositionX = _backgroundPosition select 0 select 0;
 				_backgroundPositionW = _backgroundPosition select 0 select 2;
 				
@@ -77,7 +77,7 @@ if (isNil "_mode") then {
 						} else {
 							_backgroundConfigPositionX - _backgroundPositionX
 						};
-					[_displayName,[_xOffset,0]] call cTab_fnc_setInterfacePosition;
+					[_displayName,[_xOffset,0]] call cTab885_fnc_setInterfacePosition;
 				};
 			};
 		};
@@ -91,23 +91,23 @@ if (isNil "_mode") then {
 							[0,0]
 						} else {
 							// reset to defaults
-							_backgroundPosition = [_displayName] call cTab_fnc_getBackgroundPosition;
+							_backgroundPosition = [_displayName] call cTab885_fnc_getBackgroundPosition;
 							[(_backgroundPosition select 1 select 0) - (_backgroundPosition select 0 select 0),(_backgroundPosition select 1 select 1) - (_backgroundPosition select 0 select 1)]
 						};
 				};
 				if !(_backgroundOffset isEqualTo [0,0]) then {
 					// move by offset
-					[_displayName,_backgroundOffset] call cTab_fnc_setInterfacePosition;
+					[_displayName,_backgroundOffset] call cTab885_fnc_setInterfacePosition;
 				};
 			};
 		};
 		// ------------ BRIGHTNESS ------------
 		// Value ranges from 0 to 1, 0 being off and 1 being full brightness
 		if (_x select 0 == "brightness") exitWith {
-			_osdCtrl = _display displayCtrl IDC_CTAB_BRIGHTNESS;
+			_osdCtrl = _display displayCtrl IDC_cTab885_BRIGHTNESS;
 			if (!isNull _osdCtrl) then {
 				_brightness = _x select 1;
-				_nightMode = [_displayName,"nightMode"] call cTab_fnc_getSettings;
+				_nightMode = [_displayName,"nightMode"] call cTab885_fnc_getSettings;
 				// if we are running night mode, lower the brightness proportionally
 				if (!isNil "_nightMode") then {
 					if (_nightMode == 1 || {_nightMode == 2 && (sunOrMoon < 0.2)}) then {_brightness = _brightness * 0.7};
@@ -123,103 +123,103 @@ if (isNil "_mode") then {
 			// transform nightMode into boolean
 			_nightMode = if (_nightMode == 1 || {_nightMode == 2 && (sunOrMoon < 0.2)}) then {true} else {false};
 			_background = call {
-				if (_displayName in ["cTab_TAD_dsp","cTab_TAD_dlg"]) exitWith {
-					if (_nightMode) then {"\cTab\img\TAD_background_night_ca.paa"} else {"\cTab\img\TAD_background_ca.paa"};
+				if (_displayName in ["cTab885_TAD_dsp","cTab885_TAD_dlg"]) exitWith {
+					if (_nightMode) then {"\cTab885\img\TAD_background_night_ca.paa"} else {"\cTab885\img\TAD_background_ca.paa"};
 				};
-				if (_displayName in ["cTab_Android_dsp","cTab_Android_dlg"]) exitWith {
-					if (_nightMode) then {"\cTab\img\android_background_night_ca.paa"} else {"\cTab\img\android_background_ca.paa"};
+				if (_displayName in ["cTab885_Android_dsp","cTab885_Android_dlg"]) exitWith {
+					if (_nightMode) then {"\cTab885\img\android_background_night_ca.paa"} else {"\cTab885\img\android_background_ca.paa"};
 				};
-				if (_displayName in ["cTab_microDAGR_dsp","cTab_microDAGR_dlg"]) exitWith {
-					if (_nightMode) then {"\cTab\img\microDAGR_background_night_ca.paa"} else {"\cTab\img\microDAGR_background_ca.paa"};
+				if (_displayName in ["cTab885_microDAGR_dsp","cTab885_microDAGR_dlg"]) exitWith {
+					if (_nightMode) then {"\cTab885\img\microDAGR_background_night_ca.paa"} else {"\cTab885\img\microDAGR_background_ca.paa"};
 				};
-				if (_displayName in ["cTab_Tablet_dlg"]) exitWith {
-					if (_nightMode) then {"\cTab\img\tablet_background_night_ca.paa"} else {"\cTab\img\tablet_background_ca.paa"};
+				if (_displayName in ["cTab885_Tablet_dlg"]) exitWith {
+					if (_nightMode) then {"\cTab885\img\tablet_background_night_ca.paa"} else {"\cTab885\img\tablet_background_ca.paa"};
 				};
 				""
 			};
 			if (_background != "") then {
-				(_display displayCtrl IDC_CTAB_BACKGROUND) ctrlSetText _background;
+				(_display displayCtrl IDC_cTab885_BACKGROUND) ctrlSetText _background;
 				// call brightness adjustment if this is outside of interface init
 				if (!_interfaceInit) then {
-					_settings pushBack ["brightness",[_displayName,"brightness"] call cTab_fnc_getSettings];
+					_settings pushBack ["brightness",[_displayName,"brightness"] call cTab885_fnc_getSettings];
 				};
 			};
 		};
 		
 		// ------------ MODE ------------
 		if (_x select 0 == "mode") exitWith {
-			cTabUserPos = [];
+			cTab885UserPos = [];
 			
 			_displayItems = call {				
-				if (_displayName == "cTab_Tablet_dlg") exitWith {
+				if (_displayName == "cTab885_Tablet_dlg") exitWith {
 					[3300,3301,3302,3303,3304,3305,3306,3307,
-					IDC_CTAB_GROUP_DESKTOP,
-					IDC_CTAB_GROUP_UAV,
-					IDC_CTAB_GROUP_HCAM,
-					IDC_CTAB_GROUP_MESSAGE,
-					IDC_CTAB_MINIMAPBG,
-					IDC_CTAB_CTABHCAMMAP,
-					IDC_CTAB_CTABUAVMAP,
-					IDC_CTAB_SCREEN,
-					IDC_CTAB_SCREEN_TOPO,
-					IDC_CTAB_HCAM_FULL,
-					IDC_CTAB_OSD_HOOK_GRID,
-					IDC_CTAB_OSD_HOOK_ELEVATION,
-					IDC_CTAB_OSD_HOOK_DST,
-					IDC_CTAB_OSD_HOOK_DIR,
-					IDC_CTAB_NOTIFICATION]
+					IDC_cTab885_GROUP_DESKTOP,
+					IDC_cTab885_GROUP_UAV,
+					IDC_cTab885_GROUP_HCAM,
+					IDC_cTab885_GROUP_MESSAGE,
+					IDC_cTab885_MINIMAPBG,
+					IDC_cTab885_cTab885HCAMMAP,
+					IDC_cTab885_cTab885UAVMAP,
+					IDC_cTab885_SCREEN,
+					IDC_cTab885_SCREEN_TOPO,
+					IDC_cTab885_HCAM_FULL,
+					IDC_cTab885_OSD_HOOK_GRID,
+					IDC_cTab885_OSD_HOOK_ELEVATION,
+					IDC_cTab885_OSD_HOOK_DST,
+					IDC_cTab885_OSD_HOOK_DIR,
+					IDC_cTab885_NOTIFICATION]
 				};
-				if (_displayName == "cTab_Android_dlg") exitWith {
+				if (_displayName == "cTab885_Android_dlg") exitWith {
 					[3300,3301,3302,3303,3304,3305,3306,3307,
-					IDC_CTAB_GROUP_MENU,
-					IDC_CTAB_GROUP_MESSAGE,
-					IDC_CTAB_GROUP_COMPOSE,
-					IDC_CTAB_SCREEN,
-					IDC_CTAB_SCREEN_TOPO,
-					IDC_CTAB_OSD_HOOK_GRID,
-					IDC_CTAB_OSD_HOOK_ELEVATION,
-					IDC_CTAB_OSD_HOOK_DST,
-					IDC_CTAB_OSD_HOOK_DIR,
-					IDC_CTAB_NOTIFICATION]
+					IDC_cTab885_GROUP_MENU,
+					IDC_cTab885_GROUP_MESSAGE,
+					IDC_cTab885_GROUP_COMPOSE,
+					IDC_cTab885_SCREEN,
+					IDC_cTab885_SCREEN_TOPO,
+					IDC_cTab885_OSD_HOOK_GRID,
+					IDC_cTab885_OSD_HOOK_ELEVATION,
+					IDC_cTab885_OSD_HOOK_DST,
+					IDC_cTab885_OSD_HOOK_DIR,
+					IDC_cTab885_NOTIFICATION]
 				};
-				if (_displayName in ["cTab_FBCB2_dlg","cTab_TAD_dlg"]) exitWith {
+				if (_displayName in ["cTab885_FBCB2_dlg","cTab885_TAD_dlg"]) exitWith {
 					[3300,3301,3302,3303,3304,3305,3306,3307,
-					IDC_CTAB_NOTIFICATION]
+					IDC_cTab885_NOTIFICATION]
 				};
-				[IDC_CTAB_NOTIFICATION] // default
+				[IDC_cTab885_NOTIFICATION] // default
 			};
 			if !(_displayItems isEqualTo []) then {
-				_btnActCtrl = _display displayCtrl IDC_CTAB_BTNACT;
+				_btnActCtrl = _display displayCtrl IDC_cTab885_BTNACT;
 				_displayItemsToShow = [];
 				
 				call {
 					// ---------- DESKTOP -----------
 					if (_mode == "DESKTOP") exitWith {
-						_displayItemsToShow pushback IDC_CTAB_GROUP_DESKTOP;
+						_displayItemsToShow pushback IDC_cTab885_GROUP_DESKTOP;
 						_btnActCtrl ctrlSetText "";
 						_btnActCtrl ctrlSetTooltip "";
 					};
 					// ---------- BFT -----------
 					if (_mode == "BFT") exitWith {
-						_mapTypes = [_displayName,"mapTypes"] call cTab_fnc_getSettings;
-						_mapType = [_displayName,"mapType"] call cTab_fnc_getSettings;
-						_mapIDC = [_mapTypes,_mapType] call cTab_fnc_getFromPairs;
+						_mapTypes = [_displayName,"mapTypes"] call cTab885_fnc_getSettings;
+						_mapType = [_displayName,"mapType"] call cTab885_fnc_getSettings;
+						_mapIDC = [_mapTypes,_mapType] call cTab885_fnc_getFromPairs;
 						
 						_displayItemsToShow pushBack _mapIDC;
 						
-						_mapTools = [_displayName,"mapTools"] call cTab_fnc_getSettings;
+						_mapTools = [_displayName,"mapTools"] call cTab885_fnc_getSettings;
 						if (!isNil "_mapTools" && {_mapTools}) then {
 							_displayItemsToShow append [
-								IDC_CTAB_OSD_HOOK_GRID,
-								IDC_CTAB_OSD_HOOK_ELEVATION,
-								IDC_CTAB_OSD_HOOK_DST,
-								IDC_CTAB_OSD_HOOK_DIR
+								IDC_cTab885_OSD_HOOK_GRID,
+								IDC_cTab885_OSD_HOOK_ELEVATION,
+								IDC_cTab885_OSD_HOOK_DST,
+								IDC_cTab885_OSD_HOOK_DIR
 							];
 						};
 						
-						_showMenu = [_displayName,"showMenu"] call cTab_fnc_getSettings;
+						_showMenu = [_displayName,"showMenu"] call cTab885_fnc_getSettings;
 						if (!isNil "_showMenu" && {_showMenu}) then	{
-							_displayItemsToShow pushBack IDC_CTAB_GROUP_MENU;
+							_displayItemsToShow pushBack IDC_cTab885_GROUP_MENU;
 						};
 						
 						_btnActCtrl ctrlSetTooltip "";
@@ -227,70 +227,70 @@ if (isNil "_mode") then {
 						// update scale and world position when not on interface init
 						if (!_interfaceInit) then {
 							if (_isDialog) then {
-								_settings pushBack ["mapScaleDlg",[_displayName,"mapScaleDlg"] call cTab_fnc_getSettings];
-								_settings pushBack ["mapWorldPos",[_displayName,"mapWorldPos"] call cTab_fnc_getSettings];
+								_settings pushBack ["mapScaleDlg",[_displayName,"mapScaleDlg"] call cTab885_fnc_getSettings];
+								_settings pushBack ["mapWorldPos",[_displayName,"mapWorldPos"] call cTab885_fnc_getSettings];
 							};
 						};
 					};
 					// ---------- _NOT_ BFT -----------
 					if (_isDialog) then {
-						_mapTypes = [_displayName,"mapTypes"] call cTab_fnc_getSettings;
+						_mapTypes = [_displayName,"mapTypes"] call cTab885_fnc_getSettings;
 						if (count _mapTypes > 1) then {
-							_targetMapName = [_displayName,"mapType"] call cTab_fnc_getSettings;
-							_targetMapIDC = [_mapTypes,_targetMapName] call cTab_fnc_getFromPairs;
+							_targetMapName = [_displayName,"mapType"] call cTab885_fnc_getSettings;
+							_targetMapIDC = [_mapTypes,_targetMapName] call cTab885_fnc_getFromPairs;
 							_targetMapCtrl = _display displayCtrl _targetMapIDC;
 							
 							// If we find the map to be shown, we are switching away from BFT. Lets save map scale and position
 							if (ctrlShown _targetMapCtrl) then {
-								_mapScale = cTabMapScale * cTabMapScaleFactor / 0.86 * (safezoneH * 0.8);
-								[_displayName,[["mapWorldPos",cTabMapWorldPos],["mapScaleDlg",_mapScale]],false] call cTab_fnc_setSettings;
+								_mapScale = cTab885MapScale * cTab885MapScaleFactor / 0.86 * (safezoneH * 0.8);
+								[_displayName,[["mapWorldPos",cTab885MapWorldPos],["mapScaleDlg",_mapScale]],false] call cTab885_fnc_setSettings;
 							};
 						};
 					};
 					// ---------- UAV -----------
 					if (_mode == "UAV") exitWith {
 						_displayItemsToShow = [
-							IDC_CTAB_GROUP_UAV,
-							IDC_CTAB_MINIMAPBG,
-							IDC_CTAB_CTABUAVMAP
+							IDC_cTab885_GROUP_UAV,
+							IDC_cTab885_MINIMAPBG,
+							IDC_cTab885_cTab885UAVMAP
 						];
 						_btnActCtrl ctrlSetTooltip "View Gunner Optics";
 						_settings pushBack ["uavListUpdate",true];
 						if (!_interfaceInit) then {
-							_settings pushBack ["uavCam",[_displayName,"uavCam"] call cTab_fnc_getSettings];
+							_settings pushBack ["uavCam",[_displayName,"uavCam"] call cTab885_fnc_getSettings];
 						};
 					};
 					// ---------- HELMET CAM -----------
 					if (_mode == "HCAM") exitWith {
 						_displayItemsToShow = [
-							IDC_CTAB_GROUP_HCAM,
-							IDC_CTAB_MINIMAPBG,
-							IDC_CTAB_CTABHCAMMAP
+							IDC_cTab885_GROUP_HCAM,
+							IDC_cTab885_MINIMAPBG,
+							IDC_cTab885_cTab885HCAMMAP
 						];
 						_btnActCtrl ctrlSetTooltip "Toggle Fullscreen";
 						_settings pushBack ["hCamListUpdate",true];
 						if (!_interfaceInit) then {
-							_settings pushBack ["hCam",[_displayName,"hCam"] call cTab_fnc_getSettings];
+							_settings pushBack ["hCam",[_displayName,"hCam"] call cTab885_fnc_getSettings];
 						};
 					};
 					// ---------- MESSAGING -----------
 					if (_mode == "MESSAGE") exitWith {
-						_displayItemsToShow = [IDC_CTAB_GROUP_MESSAGE];
-						call cTab_msg_gui_load;
-						cTabRscLayerMailNotification cutText ["", "PLAIN"];
+						_displayItemsToShow = [IDC_cTab885_GROUP_MESSAGE];
+						call cTab885_msg_gui_load;
+						cTab885RscLayerMailNotification cutText ["", "PLAIN"];
 						_btnActCtrl ctrlSetTooltip "";
 					};
 					// ---------- MESSAGING COMPOSE -----------
 					if (_mode == "COMPOSE") exitWith {
-						_displayItemsToShow pushBack IDC_CTAB_GROUP_COMPOSE;
-						call cTab_msg_gui_load;
+						_displayItemsToShow pushBack IDC_cTab885_GROUP_COMPOSE;
+						call cTab885_msg_gui_load;
 					};
 					// ---------- FULLSCREEN HELMET CAM -----------
 					if (_mode == "HCAM_FULL") exitWith {
-						_displayItemsToShow = [IDC_CTAB_HCAM_FULL];
-						_data = [_displayName,"hCam"] call cTab_fnc_getSettings;
+						_displayItemsToShow = [IDC_cTab885_HCAM_FULL];
+						_data = [_displayName,"hCam"] call cTab885_fnc_getSettings;
 						_btnActCtrl ctrlSetTooltip "Toggle Fullscreen";
-						['rendertarget13',_data] spawn cTab_fnc_createHelmetCam;
+						['rendertarget13',_data] spawn cTab885_fnc_createHelmetCam;
 					};
 				};
 				
@@ -300,7 +300,7 @@ if (isNil "_mode") then {
 		};
 		// ------------ SHOW ICON TEXT ------------
 		if (_x select 0 == "showIconText") exitWith {
-			_osdCtrl = _display displayCtrl IDC_CTAB_OSD_TXT_TGGL;
+			_osdCtrl = _display displayCtrl IDC_cTab885_OSD_TXT_TGGL;
 			if (!isNull _osdCtrl) then {
 				_text = if (_x select 1) then {"ON"} else {"OFF"};
 				_osdCtrl ctrlSetText _text;
@@ -311,8 +311,8 @@ if (isNil "_mode") then {
 			if (_mode == "BFT" && !_isDialog) then {
 				_mapScaleKm = _x select 1;
 				// pre-Calculate map scales
-				_mapScaleMin = [_displayName,"mapScaleMin"] call cTab_fnc_getSettings;
-				_mapScaleMax = [_displayName,"mapScaleMax"] call cTab_fnc_getSettings;
+				_mapScaleMin = [_displayName,"mapScaleMin"] call cTab885_fnc_getSettings;
+				_mapScaleMax = [_displayName,"mapScaleMax"] call cTab885_fnc_getSettings;
 				_mapScaleKm = call {
 					if (_mapScaleKm >= _mapScaleMax) exitWith {_mapScaleMax};
 					if (_mapScaleKm <= _mapScaleMin) exitWith {_mapScaleMin};
@@ -320,11 +320,11 @@ if (isNil "_mode") then {
 					_mapScaleMin * 2 ^ round (log (_mapScaleKm / _mapScaleMin) / log (2))
 				};
 				if (_mapScaleKm != (_x select 1)) then {
-					[_displayName,[["mapScaleDsp",_mapScaleKm]],false] call cTab_fnc_setSettings;
+					[_displayName,[["mapScaleDsp",_mapScaleKm]],false] call cTab885_fnc_setSettings;
 				};
-				cTabMapScale = _mapScaleKm / cTabMapScaleFactor;
+				cTab885MapScale = _mapScaleKm / cTab885MapScaleFactor;
 				
-				_osdCtrl = _display displayCtrl IDC_CTAB_OSD_MAP_SCALE;
+				_osdCtrl = _display displayCtrl IDC_cTab885_OSD_MAP_SCALE;
 				if (!isNull _osdCtrl) then {
 					// divide by 2 because we want to display the radius, not the diameter
 					_mapScaleTxt = if (_mapScaleKm > 1) then {
@@ -340,7 +340,7 @@ if (isNil "_mode") then {
 		if (_x select 0 == "mapScaleDlg") exitWith {
 			if (_mode == "BFT" && _isDialog) then {
 				_mapScaleKm = _x select 1;
-				_targetMapScale = _mapScaleKm / cTabMapScaleFactor * 0.86 / (safezoneH * 0.8);
+				_targetMapScale = _mapScaleKm / cTab885MapScaleFactor * 0.86 / (safezoneH * 0.8);
 			};
 		};
 		// ------------ MAP WORLD POSITION ------------
@@ -356,10 +356,10 @@ if (isNil "_mode") then {
 		};
 		// ------------ MAP TYPE ------------
 		if (_x select 0 == "mapType") exitWith {
-			_mapTypes = [_displayName,"mapTypes"] call cTab_fnc_getSettings;
+			_mapTypes = [_displayName,"mapTypes"] call cTab885_fnc_getSettings;
 			if ((count _mapTypes > 1) && (_mode == "BFT")) then {
 				_targetMapName = _x select 1;
-				_targetMapIDC = [_mapTypes,_targetMapName] call cTab_fnc_getFromPairs;
+				_targetMapIDC = [_mapTypes,_targetMapName] call cTab885_fnc_getFromPairs;
 				_targetMapCtrl = _display displayCtrl _targetMapIDC;
 				
 				if (!_interfaceInit && _isDialog) then {
@@ -374,7 +374,7 @@ if (isNil "_mode") then {
 					if ((!ctrlShown _targetMapCtrl) && (_targetMapCtrl != _previousMapCtrl)) then {
 						// Update _targetMapCtrl to scale and position of _previousMapCtrl
 						if (isNil "_targetMapScale") then {_targetMapScale = ctrlMapScale _previousMapCtrl;};
-						if (isNil "_targetMapWorldPos") then {_targetMapWorldPos = [_previousMapCtrl] call cTab_fnc_ctrlMapCenter};
+						if (isNil "_targetMapWorldPos") then {_targetMapWorldPos = [_previousMapCtrl] call cTab885_fnc_ctrlMapCenter};
 					};
 				};
 				
@@ -386,7 +386,7 @@ if (isNil "_mode") then {
 				} count _mapTypes;
 				
 				// Update OSD element if it exists
-				_osdCtrl = _display displayCtrl IDC_CTAB_OSD_MAP_TGGL;
+				_osdCtrl = _display displayCtrl IDC_cTab885_OSD_MAP_TGGL;
 				if (!isNull _osdCtrl) then {_osdCtrl ctrlSetText _targetMapName;};
 				
 				// show correct map contorl
@@ -402,9 +402,9 @@ if (isNil "_mode") then {
 			if (_mode == "UAV") then {
 				_data = _x select 1;
 				if (_data != "") then {
-					[_data,[[0,"rendertarget8"],[1,"rendertarget9"]]] spawn cTab_fnc_createUavCam;
+					[_data,[[0,"rendertarget8"],[1,"rendertarget9"]]] spawn cTab885_fnc_createUavCam;
 				} else {
-					[] call cTab_fnc_deleteUAVcam;
+					[] call cTab885_fnc_deleteUAVcam;
 				};
 			};
 		};
@@ -417,30 +417,30 @@ if (isNil "_mode") then {
 			if (!isNil "_renderTarget") then {
 				_data = _x select 1;
 				if (_data != "") then {
-					[_renderTarget,_data] spawn cTab_fnc_createHelmetCam;
+					[_renderTarget,_data] spawn cTab885_fnc_createHelmetCam;
 				} else {
-					[] call cTab_fnc_deleteHelmetCam;
+					[] call cTab885_fnc_deleteHelmetCam;
 				}
 			};
 		};
 		// ------------ MAP TOOLS ------------
 		if (_x select 0 == "mapTools") exitWith {
-			cTabDrawMapTools = _x select 1;
+			cTab885DrawMapTools = _x select 1;
 			if (_mode == "BFT") then {
-				if !(_displayName in ["cTab_TAD_dlg","cTab_TAD_dsp"]) then {
+				if !(_displayName in ["cTab885_TAD_dlg","cTab885_TAD_dsp"]) then {
 					{
 						_osdCtrl = _display displayCtrl _x;
 						if (!isNull _osdCtrl) then {
-							_osdCtrl ctrlShow cTabDrawMapTools;
+							_osdCtrl ctrlShow cTab885DrawMapTools;
 						};
-					} count [IDC_CTAB_OSD_HOOK_GRID,IDC_CTAB_OSD_HOOK_DIR,IDC_CTAB_OSD_HOOK_DST,IDC_CTAB_OSD_HOOK_ELEVATION];
+					} count [IDC_cTab885_OSD_HOOK_GRID,IDC_cTab885_OSD_HOOK_DIR,IDC_cTab885_OSD_HOOK_DST,IDC_cTab885_OSD_HOOK_ELEVATION];
 				};
-				_osdCtrl = _display displayCtrl IDC_CTAB_OSD_HOOK_TGGL1;
+				_osdCtrl = _display displayCtrl IDC_cTab885_OSD_HOOK_TGGL1;
 				if (!isNull _osdCtrl) then {
 					_text = if (_x select 1) then {"OWN"} else {"CURS"};
 					_osdCtrl ctrlSetText _text;
 				};
-				_osdCtrl = _display displayCtrl IDC_CTAB_OSD_HOOK_TGGL2;
+				_osdCtrl = _display displayCtrl IDC_cTab885_OSD_HOOK_TGGL2;
 				if (!isNull _osdCtrl) then {
 					_text = if (_x select 1) then {"CURS"} else {"OWN"};
 					_osdCtrl ctrlSetText _text;
@@ -449,7 +449,7 @@ if (isNil "_mode") then {
 		};
 		// ------------ MENU ------------
 		if (_x select 0 == "showMenu") exitWith {
-			_osdCtrl = _display displayCtrl IDC_CTAB_GROUP_MENU;
+			_osdCtrl = _display displayCtrl IDC_cTab885_GROUP_MENU;
 			if (!isNull _osdCtrl) then {
 				if (_mode == "BFT") then {
 					_osdCtrl ctrlShow (_x select 1);
@@ -459,8 +459,8 @@ if (isNil "_mode") then {
 		// ------------ UAV List Update ------------
 		if (_x select 0 == "uavListUpdate") exitWith {
 			if (_mode == "UAV") then {
-				_data = [_displayName,"uavCam"] call cTab_fnc_getSettings;
-				_uavListCtrl = _display displayCtrl IDC_CTAB_CTABUAVLIST;
+				_data = [_displayName,"uavCam"] call cTab885_fnc_getSettings;
+				_uavListCtrl = _display displayCtrl IDC_cTab885_cTab885UAVLIST;
 				lbClear _uavListCtrl;
 				_uavListCtrl lbSetCurSel -1;
 				// Populate list of UAVs
@@ -469,7 +469,7 @@ if (isNil "_mode") then {
 						_index = _uavListCtrl lbAdd format ["%1:%2 (%3)",groupId group _x,[_x] call CBA_fnc_getGroupIndex,getText (configfile >> "cfgVehicles" >> typeOf _x >> "displayname")];
 						_uavListCtrl lbSetData [_index,str _x];
 					};
-				} count cTabUAVlist;
+				} count cTab885UAVlist;
 				lbSort [_uavListCtrl, "ASC"];
 				if (_data != "") then {
 					// Find last selected UAV and select if found
@@ -482,7 +482,7 @@ if (isNil "_mode") then {
 					};
 					// If no UAV could be selected, clear last selected UAV
 					if (lbCurSel _uavListCtrl == -1) then {
-						[_displayName,[["uavCam",""]]] call cTab_fnc_setSettings;
+						[_displayName,[["uavCam",""]]] call cTab885_fnc_setSettings;
 					};
 				};
 			};
@@ -490,15 +490,15 @@ if (isNil "_mode") then {
 		// ------------ HCAM List Update ------------
 		if (_x select 0 == "hCamListUpdate") exitWith {
 			if (_mode == "HCAM") then {
-				_data = [_displayName,"hCam"] call cTab_fnc_getSettings;
-				_hcamListCtrl = _display displayCtrl IDC_CTAB_CTABHCAMLIST;
+				_data = [_displayName,"hCam"] call cTab885_fnc_getSettings;
+				_hcamListCtrl = _display displayCtrl IDC_cTab885_cTab885HCAMLIST;
 				// Populate list of HCAMs
 				lbClear _hcamListCtrl;
 				_hcamListCtrl lbSetCurSel -1;
 				{
 					_index = _hcamListCtrl lbAdd format ["%1:%2 (%3)",groupId group _x,[_x] call CBA_fnc_getGroupIndex,name _x];
 					_hcamListCtrl lbSetData [_index,str _x];
-				} count cTabHcamlist;
+				} count cTab885Hcamlist;
 				lbSort [_hcamListCtrl, "ASC"];
 				if (_data != "") then {
 					// Find last selected hCam and select if found
@@ -511,7 +511,7 @@ if (isNil "_mode") then {
 					};
 					// If no hCam could be selected, clear last selected hCam
 					if (lbCurSel _hcamListCtrl == -1) then {
-						[_displayName,[["hCam",""]]] call cTab_fnc_setSettings;
+						[_displayName,[["hCam",""]]] call cTab885_fnc_setSettings;
 					};
 				};
 			};
@@ -523,16 +523,16 @@ if (isNil "_mode") then {
 // update scale and world position if we have to. If so, fill in the blanks and make the changes
 if ((!isNil "_targetMapScale") || (!isNil "_targetMapWorldPos")) then {
 	if (isNull _targetMapCtrl) then {
-		_targetMapName = [_displayName,"mapType"] call cTab_fnc_getSettings;
-		_mapTypes = [_displayName,"mapTypes"] call cTab_fnc_getSettings;
-		_targetMapIDC = [_mapTypes,_targetMapName] call cTab_fnc_getFromPairs;
+		_targetMapName = [_displayName,"mapType"] call cTab885_fnc_getSettings;
+		_mapTypes = [_displayName,"mapTypes"] call cTab885_fnc_getSettings;
+		_targetMapIDC = [_mapTypes,_targetMapName] call cTab885_fnc_getFromPairs;
 		_targetMapCtrl = _display displayCtrl _targetMapIDC;
 	};
 	if (isNil "_targetMapScale") then {
 		_targetMapScale = ctrlMapScale _targetMapCtrl;
 	};
 	if (isNil "_targetMapWorldPos") then {
-		_targetMapWorldPos = [_targetMapCtrl] call cTab_fnc_ctrlMapCenter;
+		_targetMapWorldPos = [_targetMapCtrl] call cTab885_fnc_ctrlMapCenter;
 	};
 	_targetMapCtrl ctrlMapAnimAdd [0,_targetMapScale,_targetMapWorldPos];
 	ctrlMapAnimCommit _targetMapCtrl;
@@ -558,6 +558,6 @@ if (!isNull _loadingCtrl) then {
 };
 
 // call notification system
-if (_interfaceInit) then {[] call cTab_fnc_processNotifications};
+if (_interfaceInit) then {[] call cTab885_fnc_processNotifications};
 
 true

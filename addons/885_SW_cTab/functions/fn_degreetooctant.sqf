@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_degreeToOctant
+ 	Name: cTab885_fnc_degreeToOctant
  	
  	Author(s):
 		Gundy
@@ -14,7 +14,7 @@
 		STRING - Matching octant as either N, NE, E, SE, S, SW, W, NW
  	
  	Example:
-		_octant = [direction player] call cTab_fnc_degreeToOctant;
+		_octant = [direction player] call cTab885_fnc_degreeToOctant;
 */
 
 private ["_dir","_octant"];

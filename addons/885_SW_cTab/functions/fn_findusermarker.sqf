@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_findUserMarker
+ 	Name: cTab885_fnc_findUserMarker
  	
  	Author(s):
 		Gundy, Riouken
@@ -15,7 +15,7 @@
 		INTEGER - Index of user marker, if not found -1
  	
  	Example:
-		_markerIndex = [_ctrlScreen,[0,0]] call cTab_fnc_findUserMarker;
+		_markerIndex = [_ctrlScreen,[0,0]] call cTab885_fnc_findUserMarker;
 */
 
 private["_return","_searchPos","_targetRadius","_maxDistance","_distance"];
@@ -24,7 +24,7 @@ _return = -1;
 _searchPos = _this select 1;
 
 // figure out radius around cursor box based on map zoom and scale
-_targetRadius = cTabIconSize * 2 * (ctrlMapScale (_this select 0)) * cTabMapScaleFactor;
+_targetRadius = cTab885IconSize * 2 * (ctrlMapScale (_this select 0)) * cTab885MapScaleFactor;
 _maxDistance = _searchPos distanceSqr [(_searchPos select 0) + _targetRadius,(_searchPos select 1) + _targetRadius];
 
 // find closest user marker within _maxDistance
@@ -34,6 +34,6 @@ _maxDistance = _searchPos distanceSqr [(_searchPos select 0) + _targetRadius,(_s
 		_maxDistance = _distance;
 		_return = _x select 0;
 	};
-} count cTabUserMarkerList;
+} count cTab885UserMarkerList;
 
 _return

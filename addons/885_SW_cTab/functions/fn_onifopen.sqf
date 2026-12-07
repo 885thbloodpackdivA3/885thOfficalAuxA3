@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_onIfOpen
+	Name: cTab885_fnc_onIfOpen
 	
 	Author(s):
 		Gundy
@@ -15,15 +15,15 @@
 	
 	Example:
 		// open TAD display as main interface type
-		[_dispaly] call cTab_fnc_onIfOpen;
+		[_dispaly] call cTab885_fnc_onIfOpen;
 */
 
 private [];
 
-uiNamespace setVariable [cTabIfOpen select 1,_this select 0];
+uiNamespace setVariable [cTab885IfOpen select 1,_this select 0];
 
-[] call cTab_fnc_updateInterface;
+[] call cTab885_fnc_updateInterface;
 
-cTabIfOpenStart = false;
+cTab885IfOpenStart = false;
 
 true

@@ -11,34 +11,34 @@
  *   TRUE <BOOL>
  *
  * Example:
- *   [] call cTab_devices_processNotifications;
+ *   [] call cTab885_devices_processNotifications;
  *
  * Public: No
  */
 
-#include "\cTab\shared\cTab_gui_macros.hpp"
+#include "\cTab885\shared\cTab885_gui_macros.hpp"
 
 private ["_displayName","_display","_ctrl","_currentTime","_text","_notification","_decayTime"];
 disableSerialization;
 
 // make sure there is no PFH already, the interface is open and notifications are available
-if (isNil "cTabProcessNotificationsPFH" && !(isNil "cTabIfOpen") && count cTabNotificationCache != 0) then {
-	_displayName = cTabIfOpen select 1;
+if (isNil "cTab885ProcessNotificationsPFH" && !(isNil "cTab885IfOpen") && count cTab885NotificationCache != 0) then {
+	_displayName = cTab885IfOpen select 1;
 	_display = uiNamespace getVariable _displayName;
-	_ctrl = _display displayCtrl IDC_CTAB_NOTIFICATION;
+	_ctrl = _display displayCtrl IDC_cTab885_NOTIFICATION;
 	
 	// only proceed if there is a notification control
 	if (!isNull _ctrl) then {
 		// run every 4 seconds
-		cTabProcessNotificationsPFH = [{
+		cTab885ProcessNotificationsPFH = [{
 			private ["_ctrl","_notification","_currentTime","_text"];
 			
-			if !(isNil "cTabIfOpen") then {
-				if (count cTabNotificationCache != 0) then {
+			if !(isNil "cTab885IfOpen") then {
+				if (count cTab885NotificationCache != 0) then {
 					// grab and delete the oldest notification
-					_notification = cTabNotificationCache deleteAt 0;
+					_notification = cTab885NotificationCache deleteAt 0;
 					_decayTime = _notification select 3;
-					_currentTime = [] call cTab_fnc_currentTime;
+					_currentTime = [] call cTab885_fnc_currentTime;
 					// see if notification was issued in the same minute, if so, omit showing the time
 					_text = if (_currentTime isEqualTo (_notification select 1)) then {
 						format ["%1",_notification select 2];
@@ -69,11 +69,11 @@ if (isNil "cTabProcessNotificationsPFH" && !(isNil "cTabIfOpen") && count cTabNo
 				} else {
 					[_this select 1] call CBA_fnc_removePerFrameHandler;
 					_ctrl ctrlShow false;
-					cTabProcessNotificationsPFH = nil;
+					cTab885ProcessNotificationsPFH = nil;
 				};
 			} else {
 				[_this select 1] call CBA_fnc_removePerFrameHandler;
-				cTabProcessNotificationsPFH = nil;
+				cTab885ProcessNotificationsPFH = nil;
 			};
 		},4,[_ctrl]] call CBA_fnc_addPerFrameHandler;
 	};

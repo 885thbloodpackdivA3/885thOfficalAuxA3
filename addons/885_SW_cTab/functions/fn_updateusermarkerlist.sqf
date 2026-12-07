@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_updateUserMarkerList
+	Name: cTab885_fnc_updateUserMarkerList
 	
 	Author(s):
 		Gundy
@@ -14,18 +14,18 @@
 		BOOLEAN - Always TRUE
 	
 	Example:
-		call cTab_fnc_updateUserMarkerList;
+		call cTab885_fnc_updateUserMarkerList;
 */
 
 private ["_playerEncryptionKey","_tempList"];
 
-_playerEncryptionKey = call cTab_fnc_getPlayerEncryptionKey;
+_playerEncryptionKey = call cTab885_fnc_getPlayerEncryptionKey;
 
 _tempList = [];
 {
-	0 = _tempList pushBack [_x select 0,_x select 1 call cTab_fnc_translateUserMarker];
-} count ([cTab_userMarkerLists,_playerEncryptionKey,[]] call cTab_fnc_getFromPairs);
+	0 = _tempList pushBack [_x select 0,_x select 1 call cTab885_fnc_translateUserMarker];
+} count ([cTab885_userMarkerLists,_playerEncryptionKey,[]] call cTab885_fnc_getFromPairs);
 
-cTabUserMarkerList = _tempList;
+cTab885UserMarkerList = _tempList;
 
 true

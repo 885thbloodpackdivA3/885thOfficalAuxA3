@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_getInfMarkerIcon
+ 	Name: cTab885_fnc_getInfMarkerIcon
  	
  	Author(s):
 		Gundy
@@ -15,7 +15,7 @@
 		STRING - Path to infantry marker
  	
  	Example:
-		player call cTab_fnc_getInfMarkerIcon;
+		player call cTab885_fnc_getInfMarkerIcon;
 */
 
 private "_unit";

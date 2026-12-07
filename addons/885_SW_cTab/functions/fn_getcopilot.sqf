@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_getCopilot
+	Name: cTab885_fnc_getCopilot
 	
 	Author(s):
 		Gundy
@@ -14,7 +14,7 @@
 		OBJECT - Unit occupying the vehicle's co-pilot seat, objNull if there is no co-pilot
 	
 	Example:
-		_copilot = (vehicle player) call cTab_fnc_getCopilot;
+		_copilot = (vehicle player) call cTab885_fnc_getCopilot;
 */
 
 private ["_copilotTurret","_turretNumber","_turrets","_i","_turretConfigPath"];

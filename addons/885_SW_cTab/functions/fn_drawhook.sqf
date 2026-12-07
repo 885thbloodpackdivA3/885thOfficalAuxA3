@@ -1,5 +1,5 @@
 /*
- 	Name: bamse_cTab_fnc_drawHook
+ 	Name: bamse_cTab885_fnc_drawHook
 
  	Author(s):
 		Gundy, modified by Bamse
@@ -19,10 +19,10 @@
 		BOOLEAN - Always TRUE
 
  	Example:
-		[_display,_ctrlScreen,_playerPos,cTabMapCursorPos,0,false] call cTab_fnc_drawHook;
+		[_display,_ctrlScreen,_playerPos,cTab885MapCursorPos,0,false] call cTab885_fnc_drawHook;
 */
 
-#include "\cTab\shared\cTab_gui_macros.hpp"
+#include "\cTab885\shared\cTab885_gui_macros.hpp"
 
 private ["_display","_ctrlScreen","_pos","_secondPos","_dirToSecondPos","_dstToSecondPos"];
 
@@ -33,24 +33,24 @@ _secondPos = _this select 3;
 // draw arrow from current position to map centre
 _dirToSecondPos = call {
 	if (_this select 4 == 0) exitWith {
-		_ctrlScreen drawArrow [_pos,_secondPos,cTabMicroDAGRhighlightColour];
-		[_pos,_secondPos] call cTab_fnc_dirTo
+		_ctrlScreen drawArrow [_pos,_secondPos,cTab885MicroDAGRhighlightColour];
+		[_pos,_secondPos] call cTab885_fnc_dirTo
 	};
-	_ctrlScreen drawArrow [_secondPos,_pos,cTabMicroDAGRhighlightColour];
-	[_secondPos,_pos] call cTab_fnc_dirTo
+	_ctrlScreen drawArrow [_secondPos,_pos,cTab885MicroDAGRhighlightColour];
+	[_secondPos,_pos] call cTab885_fnc_dirTo
 };
-_dstToSecondPos = [_pos,_secondPos] call cTab_fnc_distance2D;
+_dstToSecondPos = [_pos,_secondPos] call cTab885_fnc_distance2D;
 call {
 	// Call this if we are drawing for a TAD
 	if (_this select 5) exitWith {
-		(_display displayCtrl IDC_CTAB_OSD_HOOK_GRID) ctrlSetText format ["%1",mapGridPosition _secondPos];
-		(_display displayCtrl IDC_CTAB_OSD_HOOK_ELEVATION) ctrlSetText format ["%1m",[round getTerrainHeightASL _secondPos,3] call CBA_fnc_formatNumber];
-		(_display displayCtrl IDC_CTAB_OSD_HOOK_DIR) ctrlSetText format ["%1°/%2m",[_dirToSecondPos,3] call CBA_fnc_formatNumber,[_dstToSecondPos,1] call CBA_fnc_formatNumber];
+		(_display displayCtrl IDC_cTab885_OSD_HOOK_GRID) ctrlSetText format ["%1",mapGridPosition _secondPos];
+		(_display displayCtrl IDC_cTab885_OSD_HOOK_ELEVATION) ctrlSetText format ["%1m",[round getTerrainHeightASL _secondPos,3] call CBA_fnc_formatNumber];
+		(_display displayCtrl IDC_cTab885_OSD_HOOK_DIR) ctrlSetText format ["%1°/%2m",[_dirToSecondPos,3] call CBA_fnc_formatNumber,[_dstToSecondPos,1] call CBA_fnc_formatNumber];
 	};
-	(_display displayCtrl IDC_CTAB_OSD_HOOK_GRID) ctrlSetText format ["%1",mapGridPosition _secondPos];
-	(_display displayCtrl IDC_CTAB_OSD_HOOK_ELEVATION) ctrlSetText format ["%1m",round getTerrainHeightASL _secondPos];
-	(_display displayCtrl IDC_CTAB_OSD_HOOK_DIR) ctrlSetText format ["%1° %2",[_dirToSecondPos,3] call CBA_fnc_formatNumber,[_dirToSecondPos] call cTab_fnc_degreeToOctant];
-	(_display displayCtrl IDC_CTAB_OSD_HOOK_DST) ctrlSetText format ["%1m",[_dstToSecondPos,1] call CBA_fnc_formatNumber];
+	(_display displayCtrl IDC_cTab885_OSD_HOOK_GRID) ctrlSetText format ["%1",mapGridPosition _secondPos];
+	(_display displayCtrl IDC_cTab885_OSD_HOOK_ELEVATION) ctrlSetText format ["%1m",round getTerrainHeightASL _secondPos];
+	(_display displayCtrl IDC_cTab885_OSD_HOOK_DIR) ctrlSetText format ["%1° %2",[_dirToSecondPos,3] call CBA_fnc_formatNumber,[_dirToSecondPos] call cTab885_fnc_degreeToOctant];
+	(_display displayCtrl IDC_cTab885_OSD_HOOK_DST) ctrlSetText format ["%1m",[_dstToSecondPos,1] call CBA_fnc_formatNumber];
 };
 
 true

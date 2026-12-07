@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_checkGear
+ 	Name: cTab885_fnc_checkGear
  	
  	Author(s):
 		Gundy
@@ -15,7 +15,7 @@
 		BOOLEAN - If at least one of the items passed in parameter 1 was found or not
  	
  	Example:
-		_playerHasCtabItem = [player,["ItemcTab","ItemAndroid","ItemMicroDAGR"]] call cTab_fnc_checkGear;
+		_playerHascTab885Item = [player,["ItemcTab885","ItemAndroid885","ItemMicroDAGR885"]] call cTab885_fnc_checkGear;
 */
 
 private ["_unit","_items","_chk_all_items"];

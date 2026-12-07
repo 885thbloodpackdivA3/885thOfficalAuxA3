@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_distance2D
+	Name: cTab885_fnc_distance2D
 	
 	Author(s):
 		Gundy
@@ -15,7 +15,7 @@
 		FLOAT - Distance
 	
 	Example:
-		[getPosATL player, [0,0,0]] call cTab_fnc_distance2D;
+		[getPosATL player, [0,0,0]] call cTab885_fnc_distance2D;
 */
 
 private ["_pos1","_pos2"];

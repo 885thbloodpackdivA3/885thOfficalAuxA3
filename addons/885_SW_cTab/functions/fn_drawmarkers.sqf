@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_drawMarkers
+ 	Name: cTab885_fnc_drawMarkers
  	
  	Author(s):
 		Gundy
@@ -14,7 +14,7 @@
 		BOOLEAN - Always TRUE
  	
  	Example:
-		[_ctrlScreen] call cTab_fnc_drawMarkers;
+		[_ctrlScreen] call cTab885_fnc_drawMarkers;
 */
 
 private ["_ctrlScreen","_marker","_pos","_type","_size","_icon","_colorType","_color","_brush","_brushType","_shape","_alpha","_dir","_text"];
@@ -51,7 +51,7 @@ _ctrlScreen = _this select 0;
 	
 	switch (_shape) do {
 	    case "ICON": {
-	    	_ctrlScreen drawIcon [_icon,_color,_pos,(_size select 0) * cTabIconSize,(_size select 1) * cTabIconSize,_dir,_text,0,cTabTxtSize,"TahomaB","right"];
+	    	_ctrlScreen drawIcon [_icon,_color,_pos,(_size select 0) * cTab885IconSize,(_size select 1) * cTab885IconSize,_dir,_text,0,cTab885TxtSize,"TahomaB","right"];
 	    };
 	    case "RECTANGLE": {
 	    	_ctrlScreen drawRectangle [_pos,_size select 0,_size select 1,_dir,_color,_brush];

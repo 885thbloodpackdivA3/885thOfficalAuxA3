@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_createHelmetCam
+ 	Name: cTab885_fnc_createHelmetCam
  	
  	Author(s):
 		Gundy, Riouken
@@ -15,7 +15,7 @@
 		BOOLEAN - If helmet cam could be set up or not
  	
  	Example:
-		["rendertarget12",str player] spawn cTab_fnc_createHelmetCam;
+		["rendertarget12",str player] spawn cTab885_fnc_createHelmetCam;
 */
 
 private ["_renderTarget","_data","_newHost","_camOffSet","_targetOffSet","_oldCam","_oldHost","_nop","_target","_cam"];
@@ -30,7 +30,7 @@ _targetOffSet = [];
 // see if given unit name is still in the list of units with valid helmet cams
 {
 	if (_data == str _x) exitWith {_newHost = _x;};
-} count cTabHcamlist;
+} count cTab885Hcamlist;
 
 call {
 	// should unit not be in a vehicle
@@ -51,25 +51,25 @@ call {
 
 // if there is no valid unit or we are not allowed to set up a helmet cam in these conditions, drop out of full screen view
 if (IsNull _newHost) exitWith {
-	["cTab_Tablet_dlg",[["mode","HCAM"]]] call cTab_fnc_setSettings;
+	["cTab885_Tablet_dlg",[["mode","HCAM"]]] call cTab885_fnc_setSettings;
 	false
 };
 
 // if there is already a camera, see if its the same one we are about to set up
 // if true, render to given target (in case the target has changed), else delete the camera so we can create a new one
-if (!isNil "cTabHcams") then {
-	_oldCam = cTabHcams select 0;
-	_oldHost = cTabHcams select 2;
+if (!isNil "cTab885Hcams") then {
+	_oldCam = cTab885Hcams select 0;
+	_oldHost = cTab885Hcams select 2;
 	if (_oldHost isEqualTo _newHost) then {
 		_oldCam cameraEffect ["INTERNAL","BACK",_renderTarget];
 	} else {
-		_nop = [] call cTab_fnc_deleteHelmetCam;
+		_nop = [] call cTab885_fnc_deleteHelmetCam;
 		waitUntil {_nop};
 	};
 };
 
 // only continue if there is no helmet cam currently set up
-if (!isNil "cTabHcams") exitWith {true};
+if (!isNil "cTab885Hcams") exitWith {true};
 
 _target = "Sign_Sphere10cm_F" createVehicleLocal position player;
 hideObject _target;
@@ -86,5 +86,5 @@ if (vehicle _newHost == _newHost) then {
 };
 _cam cameraEffect ["INTERNAL","BACK",_renderTarget];
 
-cTabHcams = [_cam,_target,_newHost];
+cTab885Hcams = [_cam,_target,_newHost];
 true

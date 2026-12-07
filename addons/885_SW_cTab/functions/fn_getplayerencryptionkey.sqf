@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_getPlayerEncryptionKey
+	Name: cTab885_fnc_getPlayerEncryptionKey
 	
 	Author(s):
 		Gundy
@@ -14,7 +14,7 @@
 		STRING - Encryption key
 		
 	Example:
-		_playerEncryptionKey = call cTab_fnc_getPlayerEncryptionKey;
+		_playerEncryptionKey = call cTab885_fnc_getPlayerEncryptionKey;
 */
 
-missionNamespace getVariable [format ["cTab_encryptionKey_%1",side cTab_player],""];
+missionNamespace getVariable [format ["cTab885_encryptionKey_%1",side cTab885_player],""];

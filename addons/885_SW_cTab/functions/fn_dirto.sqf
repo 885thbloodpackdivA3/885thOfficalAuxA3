@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_dirTo
+	Name: cTab885_fnc_dirTo
 	
 	Author(s):
 		Gundy
@@ -15,7 +15,7 @@
 		FLOAT - Distance
 	
 	Example:
-		[getPosATL player, [0,0,0]] call cTab_fnc_dirTo;
+		[getPosATL player, [0,0,0]] call cTab885_fnc_dirTo;
 */
 
 private ["_pos1","_pos2","_vector","_dirTo"];

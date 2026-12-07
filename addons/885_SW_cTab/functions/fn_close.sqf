@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_close
+	Name: cTab885_fnc_close
 	
 	Author(s):
 		Gundy
@@ -14,19 +14,19 @@
 		BOOLEAN - TRUE
 	
 	Example:
-		[] call cTab_fnc_close;
+		[] call cTab885_fnc_close;
 */
 
 private ["_displayName","_display"];
 
-if !(isNil "cTabIfOpen") then {
+if !(isNil "cTab885IfOpen") then {
 	// [_ifType,_displayName,_player,_playerKilledEhId,_vehicle,_vehicleGetOutEhId]
-	_displayName = cTabIfOpen select 1;
+	_displayName = cTab885IfOpen select 1;
 	_display = uiNamespace getVariable _displayName;
 	
 	_display closeDisplay 0;
-	if !([_displayName] call cTab_fnc_isDialog) then {
-		[] call cTab_fnc_onIfclose;
+	if !([_displayName] call cTab885_fnc_isDialog) then {
+		[] call cTab885_fnc_onIfclose;
 	};
 };
 

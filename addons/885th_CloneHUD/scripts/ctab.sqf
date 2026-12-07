@@ -1,15 +1,15 @@
 /*
 	885th Bloodpack Division - Clone HUD - cTab Link
 	---------------------------------------------------------------
-	Ties the Clone HUD to the 885th cTab (885_SW_cTab, CfgPatches "cTab").
+	Ties the Clone HUD to the 885th cTab (885_SW_cTab, CfgPatches "cTab885").
 	Soft dependency - everything here checks for cTab first and quietly
 	falls back when it isn't loaded.
 
 	1. Clone helmets ARE helmet cams. Every helmet in the three Clone HUD
-	   helmet lists is added to cTab_helmetClass_has_HCam on every client
+	   helmet lists is added to cTab885_helmetClass_has_HCam on every client
 	   (BPD_CloneHUD_CTAB_HELMETCAMS, forced/global so everyone agrees),
 	   so clones show up in the cTab Tablet's HCAM list without needing
-	   an ItemcTabHCam in their pack.
+	   an ItemcTab885HCam in their pack.
 
 	2. Tactical link panel (layout key FEED). Header line shows which
 	   cTab devices you're carrying (TAB / ANDR / DAGR / HCAM) and which
@@ -21,15 +21,15 @@
 	              (skips anything you don't carry)
 	     Shift+J  Next Helm Cam feed (starts Helm Cam mode if it's off)
 	   cTab and DAGR open the real 885th cTab interfaces (Tablet dialog
-	   or Android, MicroDAGR overlay) through cTab's own cTab_fnc_open,
+	   or Android, MicroDAGR overlay) through cTab's own cTab885_fnc_open,
 	   so they behave exactly like opening them with H / Ctrl+H.
 
-	Link mode is read back from what's actually open (cTabIfOpen / our
+	Link mode is read back from what's actually open (cTab885IfOpen / our
 	camera), so closing the tablet with Esc or cTab's own keys never
 	leaves the HUD out of sync.
 */
 
-BPD_CloneHUD_ctabLoaded = isClass (configFile >> "CfgPatches" >> "cTab");
+BPD_CloneHUD_ctabLoaded = isClass (configFile >> "CfgPatches" >> "cTab885");
 BPD_CloneHUD_hcamTarget = objNull;
 BPD_CloneHUD_hcam = [];          // [camera, aim helper, host] while a feed is live
 BPD_CloneHUD_hcamActive = false;  // HELM CAM link mode on
@@ -40,17 +40,17 @@ BPD_CloneHUD_hcamRT = "bpd_clonehud_rt";
 // ------------------------------------------------------------
 BPD_CloneHUD_fnc_hasItem = {
 	params ["_items"];
-	if (!isNil "cTab_fnc_checkGear") exitWith { [player, _items] call cTab_fnc_checkGear };
+	if (!isNil "cTab885_fnc_checkGear") exitWith { [player, _items] call cTab885_fnc_checkGear };
 	private _all = (items player) + (assignedItems player) + [goggles player];
 	({_x in _all} count _items) > 0
 };
 
 BPD_CloneHUD_fnc_deviceState = {
 	[
-		["TAB",  [["ItemcTab"]] call BPD_CloneHUD_fnc_hasItem],
-		["ANDR", [["ItemAndroid"]] call BPD_CloneHUD_fnc_hasItem],
-		["DAGR", [["ItemMicroDAGR"]] call BPD_CloneHUD_fnc_hasItem],
-		["HCAM", (headgear player in (missionNamespace getVariable ["HUD_helmets", []])) || {[["ItemcTabHCam"]] call BPD_CloneHUD_fnc_hasItem}]
+		["TAB",  [["ItemcTab885"]] call BPD_CloneHUD_fnc_hasItem],
+		["ANDR", [["ItemAndroid885"]] call BPD_CloneHUD_fnc_hasItem],
+		["DAGR", [["ItemMicroDAGR885"]] call BPD_CloneHUD_fnc_hasItem],
+		["HCAM", (headgear player in (missionNamespace getVariable ["HUD_helmets", []])) || {[["ItemcTab885HCam"]] call BPD_CloneHUD_fnc_hasItem}]
 	]
 };
 
@@ -64,19 +64,19 @@ BPD_CloneHUD_fnc_registerHelmetCams = {
 		// cTab's player_init builds and de-duplicates its list during
 		// postInit; wait for that so ours isn't overwritten.
 		private _timeout = diag_tickTime + 60;
-		waitUntil { sleep 0.5; (!isNil "cTab_helmetClass_has_HCam" && {!isNil "cTab_fnc_updateLists"}) || {diag_tickTime > _timeout} };
-		if (isNil "cTab_helmetClass_has_HCam") exitWith {
+		waitUntil { sleep 0.5; (!isNil "cTab885_helmetClass_has_HCam" && {!isNil "cTab885_fnc_updateLists"}) || {diag_tickTime > _timeout} };
+		if (isNil "cTab885_helmetClass_has_HCam") exitWith {
 			diag_log "885th_CloneHUD: cTab helmet cam list never appeared - clone helmets not registered as helmet cams.";
 		};
 		private _added = 0;
 		{
-			if (!(_x in cTab_helmetClass_has_HCam) && {isClass (configFile >> "CfgWeapons" >> _x)}) then {
-				cTab_helmetClass_has_HCam pushBack _x;
+			if (!(_x in cTab885_helmetClass_has_HCam) && {isClass (configFile >> "CfgWeapons" >> _x)}) then {
+				cTab885_helmetClass_has_HCam pushBack _x;
 				_added = _added + 1;
 			};
 		} forEach (missionNamespace getVariable ["HUD_helmets", []]);
 		diag_log format ["885th_CloneHUD: registered %1 clone helmets as cTab helmet cams.", _added];
-		if (_added > 0) then { call cTab_fnc_updateLists; };
+		if (_added > 0) then { call cTab885_fnc_updateLists; };
 	};
 };
 
@@ -86,8 +86,8 @@ BPD_CloneHUD_fnc_registerHelmetCams = {
 BPD_CloneHUD_tacmapActive = false; // TAC MAP link mode on
 
 BPD_CloneHUD_fnc_linkMode = {
-	if (!isNil "cTabIfOpen") exitWith {
-		if ((cTabIfOpen select 1) in ["cTab_microDAGR_dsp","cTab_microDAGR_dlg"]) then {"DAGR"} else {"CTAB"}
+	if (!isNil "cTab885IfOpen") exitWith {
+		if ((cTab885IfOpen select 1) in ["cTab885_microDAGR_dsp","cTab885_microDAGR_dlg"]) then {"DAGR"} else {"CTAB"}
 	};
 	if (BPD_CloneHUD_tacmapActive) exitWith {"TACMAP"};
 	if (BPD_CloneHUD_hcamActive) exitWith {"HCAM"};
@@ -97,14 +97,14 @@ BPD_CloneHUD_fnc_linkMode = {
 BPD_CloneHUD_fnc_availableModes = {
 	private _modes = [];
 	// Tac Map first - it's the one that lives in the HUD itself
-	if (BPD_CloneHUD_ctabLoaded && {!isNil "cTab_fnc_drawBftMarkers"}
-		&& {!(missionNamespace getVariable ["BPD_CloneHUD_TACMAP_REQUIRE_DEVICE", true]) || {[["ItemcTab","ItemAndroid","ItemMicroDAGR"]] call BPD_CloneHUD_fnc_hasItem}}) then {
+	if (BPD_CloneHUD_ctabLoaded && {!isNil "cTab885_fnc_drawBftMarkers"}
+		&& {!(missionNamespace getVariable ["BPD_CloneHUD_TACMAP_REQUIRE_DEVICE", true]) || {[["ItemcTab885","ItemAndroid885","ItemMicroDAGR885"]] call BPD_CloneHUD_fnc_hasItem}}) then {
 		_modes pushBack "TACMAP";
 	};
-	if (BPD_CloneHUD_ctabLoaded && {[["ItemcTab","ItemAndroid"]] call BPD_CloneHUD_fnc_hasItem}) then { _modes pushBack "CTAB"; };
-	if (BPD_CloneHUD_ctabLoaded && {[["ItemMicroDAGR"]] call BPD_CloneHUD_fnc_hasItem}) then { _modes pushBack "DAGR"; };
+	if (BPD_CloneHUD_ctabLoaded && {[["ItemcTab885","ItemAndroid885"]] call BPD_CloneHUD_fnc_hasItem}) then { _modes pushBack "CTAB"; };
+	if (BPD_CloneHUD_ctabLoaded && {[["ItemMicroDAGR885"]] call BPD_CloneHUD_fnc_hasItem}) then { _modes pushBack "DAGR"; };
 	private _needDevice = missionNamespace getVariable ["BPD_CloneHUD_HCAM_REQUIRE_DEVICE", false];
-	if (!_needDevice || {[["ItemcTab","ItemAndroid","ItemMicroDAGR"]] call BPD_CloneHUD_fnc_hasItem}) then { _modes pushBack "HCAM"; };
+	if (!_needDevice || {[["ItemcTab885","ItemAndroid885","ItemMicroDAGR885"]] call BPD_CloneHUD_fnc_hasItem}) then { _modes pushBack "HCAM"; };
 	_modes
 };
 
@@ -116,13 +116,13 @@ BPD_CloneHUD_fnc_availableModes = {
 // tearing the old one down.
 BPD_CloneHUD_fnc_openCtab = {
 	params ["_ifType", "_displayName"];
-	if (isNil "cTab_fnc_open") exitWith {false};
-	if (!isNil "cTabIfOpen") then { call cTab_fnc_close; };
+	if (isNil "cTab885_fnc_open") exitWith {false};
+	if (!isNil "cTab885IfOpen") then { call cTab885_fnc_close; };
 	if (_displayName find "microDAGR" > -1) then {
-		cTabMicroDAGRmode = if ([["ItemcTab"]] call BPD_CloneHUD_fnc_hasItem) then {0} else {2};
+		cTab885MicroDAGRmode = if ([["ItemcTab885"]] call BPD_CloneHUD_fnc_hasItem) then {0} else {2};
 	};
-	private _unit = if (isNil "cTab_player" || {isNull cTab_player}) then {player} else {cTab_player};
-	diag_log format ["885th_CloneHUD: cTab link - opening %1 (interface %2) for %3. cTabIfOpen nil=%4, cTabIfOpenStart=%5.", _displayName, _ifType, _unit, isNil "cTabIfOpen", missionNamespace getVariable ["cTabIfOpenStart", "nil"]];
+	private _unit = if (isNil "cTab885_player" || {isNull cTab885_player}) then {player} else {cTab885_player};
+	diag_log format ["885th_CloneHUD: cTab link - opening %1 (interface %2) for %3. cTab885IfOpen nil=%4, cTab885IfOpenStart=%5.", _displayName, _ifType, _unit, isNil "cTab885IfOpen", missionNamespace getVariable ["cTab885IfOpenStart", "nil"]];
 	// each request gets a token; a newer request (cycling on, closing)
 	// cancels the pending open and the "didn't open" warning for this one
 	BPD_CloneHUD_ctabReq = (missionNamespace getVariable ["BPD_CloneHUD_ctabReq", 0]) + 1;
@@ -136,12 +136,12 @@ BPD_CloneHUD_fnc_openCtab = {
 		if (diag_tickTime < _notBefore) exitWith {};
 		if (diag_tickTime > _deadline) exitWith {
 			[_pfh] call CBA_fnc_removePerFrameHandler;
-			diag_log format ["885th_CloneHUD: cTab link - gave up opening %1: cTab still busy after 3s (cTabIfOpen nil=%2, cTabIfOpenStart=%3).", _open select 1, isNil "cTabIfOpen", cTabIfOpenStart];
+			diag_log format ["885th_CloneHUD: cTab link - gave up opening %1: cTab still busy after 3s (cTab885IfOpen nil=%2, cTab885IfOpenStart=%3).", _open select 1, isNil "cTab885IfOpen", cTab885IfOpenStart];
 		};
-		if (isNil "cTabIfOpen" && {!cTabIfOpenStart}) then {
+		if (isNil "cTab885IfOpen" && {!cTab885IfOpenStart}) then {
 			[_pfh] call CBA_fnc_removePerFrameHandler;
-			private _ok = _open call cTab_fnc_open;
-			diag_log format ["885th_CloneHUD: cTab link - cTab_fnc_open %1 returned %2.", _open select 1, _ok];
+			private _ok = _open call cTab885_fnc_open;
+			diag_log format ["885th_CloneHUD: cTab link - cTab885_fnc_open %1 returned %2.", _open select 1, _ok];
 		};
 	}, 0, [[_ifType, _displayName, _unit, vehicle _unit], diag_tickTime + 3, _req, diag_tickTime + 0.2]] call CBA_fnc_addPerFrameHandler;
 
@@ -151,11 +151,11 @@ BPD_CloneHUD_fnc_openCtab = {
 		params ["_displayName", "_req"];
 		sleep 2.5;
 		if (_req != BPD_CloneHUD_ctabReq) exitWith {};
-		if (isNil "cTabIfOpen" || {(cTabIfOpen select 1) != _displayName}) then {
+		if (isNil "cTab885IfOpen" || {(cTab885IfOpen select 1) != _displayName}) then {
 			private _msg = format ["cTab did not open (%1) - see RPT", _displayName];
 			[_msg, "bpdLinkErr", 6] call HUD_fnc_addSystemMessage;
 			if (!(missionNamespace getVariable ["HUD_systemMessageAllowed", false])) then { systemChat ("[Clone HUD] " + _msg); };
-			diag_log format ["885th_CloneHUD: cTab link - %1 not open 2s after request. cTabIfOpen=%2.", _displayName, missionNamespace getVariable ["cTabIfOpen", "nil"]];
+			diag_log format ["885th_CloneHUD: cTab link - %1 not open 2s after request. cTab885IfOpen=%2.", _displayName, missionNamespace getVariable ["cTab885IfOpen", "nil"]];
 		};
 	};
 	true
@@ -167,15 +167,15 @@ BPD_CloneHUD_fnc_enterMode = {
 		case "CTAB": {
 			// Tablet if carried (full dialog with BFT / UAV / HCAM / messages),
 			// otherwise the Android as a hands-free overlay.
-			if ([["ItemcTab"]] call BPD_CloneHUD_fnc_hasItem) then {
-				[1, "cTab_Tablet_dlg"] call BPD_CloneHUD_fnc_openCtab;
+			if ([["ItemcTab885"]] call BPD_CloneHUD_fnc_hasItem) then {
+				[1, "cTab885_Tablet_dlg"] call BPD_CloneHUD_fnc_openCtab;
 			} else {
-				[0, "cTab_Android_dsp"] call BPD_CloneHUD_fnc_openCtab;
+				[0, "cTab885_Android_dsp"] call BPD_CloneHUD_fnc_openCtab;
 			};
 			["Tactical link: cTab"] call BPD_CloneHUD_fnc_linkNotice;
 		};
 		case "DAGR": {
-			[0, "cTab_microDAGR_dsp"] call BPD_CloneHUD_fnc_openCtab;
+			[0, "cTab885_microDAGR_dsp"] call BPD_CloneHUD_fnc_openCtab;
 			["Tactical link: MicroDAGR"] call BPD_CloneHUD_fnc_linkNotice;
 		};
 		case "HCAM": {
@@ -198,7 +198,7 @@ BPD_CloneHUD_fnc_exitMode = {
 		case "CTAB";
 		case "DAGR": {
 			BPD_CloneHUD_ctabReq = (missionNamespace getVariable ["BPD_CloneHUD_ctabReq", 0]) + 1; // cancel a pending open
-			if (!isNil "cTab_fnc_close") then { call cTab_fnc_close; };
+			if (!isNil "cTab885_fnc_close") then { call cTab885_fnc_close; };
 		};
 		case "HCAM": { call BPD_CloneHUD_fnc_stopHcam; };
 		case "TACMAP": { BPD_CloneHUD_tacmapActive = false; call BPD_CloneHUD_fnc_updateFeedPanel; };
@@ -234,9 +234,9 @@ BPD_CloneHUD_fnc_tacmapFrameSel = {
 // + the config path of that display's BFT map screen
 BPD_CloneHUD_fnc_tacmapDevice = {
 	switch (abs (call BPD_CloneHUD_fnc_tacmapFrameSel)) do {
-		case 3: { ["cTab_Tablet_dlg", "mapScaleDlg", configFile >> "cTab_Tablet_dlg" >> "controlsBackground" >> "screen"] };
-		case 2: { ["cTab_Android_dsp", "mapScaleDsp", configFile >> "RscTitles" >> "cTab_Android_dsp" >> "controlsBackground" >> "screen"] };
-		default { ["cTab_microDAGR_dsp", "mapScaleDsp", configFile >> "RscTitles" >> "cTab_microDAGR_dsp" >> "controlsBackground" >> "screen"] };
+		case 3: { ["cTab885_Tablet_dlg", "mapScaleDlg", configFile >> "cTab885_Tablet_dlg" >> "controlsBackground" >> "screen"] };
+		case 2: { ["cTab885_Android_dsp", "mapScaleDsp", configFile >> "RscTitles" >> "cTab885_Android_dsp" >> "controlsBackground" >> "screen"] };
+		default { ["cTab885_microDAGR_dsp", "mapScaleDsp", configFile >> "RscTitles" >> "cTab885_microDAGR_dsp" >> "controlsBackground" >> "screen"] };
 	}
 };
 
@@ -268,14 +268,14 @@ BPD_CloneHUD_tacmapScaleCache = [-1, 0.06];
 BPD_CloneHUD_fnc_tacmapScale = {
 	params [["_panelH", 0, [0]]];
 	private _fixed = 0.06;	// only until cTab has its settings up
-	if (isNil "cTab_fnc_getSettings" || {isNil "cTabMapScaleFactor"} || {cTabMapScaleFactor <= 0}) exitWith {_fixed};
+	if (isNil "cTab885_fnc_getSettings" || {isNil "cTab885MapScaleFactor"} || {cTab885MapScaleFactor <= 0}) exitWith {_fixed};
 	if (diag_tickTime < (BPD_CloneHUD_tacmapScaleCache select 0)) exitWith { BPD_CloneHUD_tacmapScaleCache select 1 };
 	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key", "_cfg"];
-	private _km = [_dn, _key] call cTab_fnc_getSettings;
+	private _km = [_dn, _key] call cTab885_fnc_getSettings;
 	private _s = if (isNil "_km" || {!(_km isEqualType 0)} || {_km <= 0}) then {_fixed} else {
 		// snapped like cTab does (min x 2^n, between its min and max)
-		private _min = [_dn, "mapScaleMin"] call cTab_fnc_getSettings;
-		private _max = [_dn, "mapScaleMax"] call cTab_fnc_getSettings;
+		private _min = [_dn, "mapScaleMin"] call cTab885_fnc_getSettings;
+		private _max = [_dn, "mapScaleMax"] call cTab885_fnc_getSettings;
 		if (!isNil "_min" && {!isNil "_max"} && {_min > 0}) then {
 			_km = call {
 				if (_km >= _max) exitWith {_max};
@@ -285,9 +285,9 @@ BPD_CloneHUD_fnc_tacmapScale = {
 		};
 		// the device's own map scale, cTab's formulas
 		private _dev = if (_key == "mapScaleDlg") then {
-			_km / cTabMapScaleFactor * 0.86 / (safezoneH * 0.8)	// dialog (Tablet)
+			_km / cTab885MapScaleFactor * 0.86 / (safezoneH * 0.8)	// dialog (Tablet)
 		} else {
-			_km / cTabMapScaleFactor	// display (DAGR / Android)
+			_km / cTab885MapScaleFactor	// display (DAGR / Android)
 		};
 		// same ground top to bottom as the device's screen
 		private _devH = [_cfg] call BPD_CloneHUD_fnc_tacmapDeviceH;
@@ -302,15 +302,15 @@ BPD_CloneHUD_fnc_tacmapScale = {
 BPD_CloneHUD_fnc_tacmapZoom = {
 	params ["_in"];
 	if !(missionNamespace getVariable ["BPD_CloneHUD_tacmapActive", false]) exitWith {false};
-	if (isNil "cTab_fnc_getSettings") exitWith {true};
+	if (isNil "cTab885_fnc_getSettings") exitWith {true};
 	(call BPD_CloneHUD_fnc_tacmapDevice) params ["_dn", "_key"];
-	private _km = [_dn, _key] call cTab_fnc_getSettings;
-	private _min = [_dn, "mapScaleMin"] call cTab_fnc_getSettings;
-	private _max = [_dn, "mapScaleMax"] call cTab_fnc_getSettings;
+	private _km = [_dn, _key] call cTab885_fnc_getSettings;
+	private _min = [_dn, "mapScaleMin"] call cTab885_fnc_getSettings;
+	private _max = [_dn, "mapScaleMax"] call cTab885_fnc_getSettings;
 	if (isNil "_km" || {isNil "_min"} || {isNil "_max"}) exitWith {true};
 	_km = _min max ((_km * ([2, 0.5] select _in)) min _max);
 	_km = _min * 2 ^ round (log (_km / _min) / log 2);
-	[_dn, [[_key, _km]], false] call cTab_fnc_setSettings;
+	[_dn, [[_key, _km]], false] call cTab885_fnc_setSettings;
 	BPD_CloneHUD_tacmapScaleCache = [-1, 0];
 	// same number the device shows (cTab displays the radius: half the scale)
 	[format ["Tac Map zoom: %1 km", _km / 2], "bpdTacZoom", 2] call HUD_fnc_addSystemMessage;
@@ -322,7 +322,7 @@ BPD_CloneHUD_fnc_tacmapZoom = {
 // follows and zooms right if the Draw event isn't firing.
 BPD_CloneHUD_fnc_tacmapFollow = {
 	params ["_map"];
-	private _me = missionNamespace getVariable ["cTab_player", player];
+	private _me = missionNamespace getVariable ["cTab885_player", player];
 	if (isNil "_me" || {isNull _me}) then { _me = player; };
 	private _veh = vehicle _me;
 	private _pos = getPosASL _veh;
@@ -381,22 +381,22 @@ BPD_CloneHUD_fnc_tacmapDraw = {
 	params ["_map"];
 	if (isNil "BPD_CloneHUD_tacmapDrawLogged") then {
 		BPD_CloneHUD_tacmapDrawLogged = true;
-		diag_log format ["885th_CloneHUD: Tac Map - Draw event firing (active %1, scale %2, cTabMapScaleFactor %3).",
-			BPD_CloneHUD_tacmapActive, ctrlMapScale _map, missionNamespace getVariable ["cTabMapScaleFactor", "nil"]];
+		diag_log format ["885th_CloneHUD: Tac Map - Draw event firing (active %1, scale %2, cTab885MapScaleFactor %3).",
+			BPD_CloneHUD_tacmapActive, ctrlMapScale _map, missionNamespace getVariable ["cTab885MapScaleFactor", "nil"]];
 	};
 	if (!BPD_CloneHUD_tacmapActive) exitWith {};
 	BPD_CloneHUD_tacmapDrawFrame = diag_frameNo;
 	private _veh = [_map] call BPD_CloneHUD_fnc_tacmapFollow;
 	private _jammed = (missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2;
-	if (!_jammed && {!isNil "cTabIconSize"} && {!isNil "cTabBFTmembers"}) then {
+	if (!_jammed && {!isNil "cTab885IconSize"} && {!isNil "cTab885BFTmembers"}) then {
 		// same marker set as the device: the DAGR uses its own BFT mode
 		if (diag_tickTime > (missionNamespace getVariable ["BPD_CloneHUD_tacmapDagrUntil", -1])) then {
 			BPD_CloneHUD_tacmapDagrUntil = diag_tickTime + 1;
 			BPD_CloneHUD_tacmapIsDagr = abs (call BPD_CloneHUD_fnc_tacmapFrameSel) == 1;
 		};
-		private _bftMode = if (missionNamespace getVariable ["BPD_CloneHUD_tacmapIsDagr", false]) then { missionNamespace getVariable ["cTabMicroDAGRmode", 0] } else { 0 };
-		[_map, _bftMode] call cTab_fnc_drawBftMarkers;
-		if (!isNil "cTabUserMarkerList") then { [_map, false] call cTab_fnc_drawUserMarkers; };
+		private _bftMode = if (missionNamespace getVariable ["BPD_CloneHUD_tacmapIsDagr", false]) then { missionNamespace getVariable ["cTab885MicroDAGRmode", 0] } else { 0 };
+		[_map, _bftMode] call cTab885_fnc_drawBftMarkers;
+		if (!isNil "cTab885UserMarkerList") then { [_map, false] call cTab885_fnc_drawUserMarkers; };
 	};
 	if (!_jammed && {!isNil "BPD_CloneHUD_intelMarkers"}) then {
 		{
@@ -407,10 +407,10 @@ BPD_CloneHUD_fnc_tacmapDraw = {
 	// self - cTab's own arrow, colour and size
 	_map drawIcon [
 		"\A3\ui_f\data\map\VehicleIcons\iconmanvirtual_ca.paa",
-		missionNamespace getVariable ["cTabMicroDAGRfontColour", [1, 0.85, 0.2, 1]],
+		missionNamespace getVariable ["cTab885MicroDAGRfontColour", [1, 0.85, 0.2, 1]],
 		getPosASL _veh,
-		missionNamespace getVariable ["cTabTADownIconBaseSize", 22],
-		missionNamespace getVariable ["cTabTADownIconBaseSize", 22],
+		missionNamespace getVariable ["cTab885TADownIconBaseSize", 22],
+		missionNamespace getVariable ["cTab885TADownIconBaseSize", 22],
 		direction _veh, "", 1, 0.03, "TahomaB", "right"
 	];
 };
@@ -447,7 +447,7 @@ BPD_CloneHUD_fnc_cycleLink = {
 		false
 	};
 	if (!alive player || {!isNull (findDisplay 312)}) exitWith {false};
-	if (!isNil "cTabIfOpenStart" && {cTabIfOpenStart}) exitWith {
+	if (!isNil "cTab885IfOpenStart" && {cTab885IfOpenStart}) exitWith {
 		diag_log "885th_CloneHUD: cTab link - cycle ignored, cTab is mid-open.";
 		true
 	};
@@ -504,9 +504,9 @@ call BPD_CloneHUD_fnc_addAceMenu;
 // Who you can view. Built by the HUD itself instead of relying only on
 // cTab's list: friendly units wearing a Clone HUD helmet (when "Clone
 // Helmets Are Helmet Cams" is on), plus anyone cTab knows has a helmet
-// cam (ItemcTabHCam / cTab's own helmet classes). The old version used
+// cam (ItemcTab885HCam / cTab's own helmet classes). The old version used
 // ONLY cTab's list, so whenever cTab's scripts weren't running - e.g. the
-// local 885_SW_cTab.pbo built without its "cTab" prefix - nobody showed up.
+// local 885_SW_cTab.pbo built without its "cTab885" prefix - nobody showed up.
 // Wearer can't send a feed: dead, ACE unconscious or vanilla incapacitated.
 BPD_CloneHUD_fnc_hcamDown = {
 	params ["_u"];
@@ -520,7 +520,7 @@ BPD_CloneHUD_fnc_hcamCandidates = {
 	if (missionNamespace getVariable ["BPD_CloneHUD_CTAB_HELMETCAMS", true]) then {
 		_list = allUnits select { (headgear _x in _helmets) && {(_mySide getFriend (side group _x)) >= 0.6} };
 	};
-	if (!isNil "cTabHcamlist") then { _list = _list arrayIntersect _list; { _list pushBackUnique _x; } forEach cTabHcamlist; };
+	if (!isNil "cTab885Hcamlist") then { _list = _list arrayIntersect _list; { _list pushBackUnique _x; } forEach cTab885Hcamlist; };
 	private _grp = group player;
 	_list = _list select { _x != player && {!([_x] call BPD_CloneHUD_fnc_hcamDown)} };
 	if (missionNamespace getVariable ["BPD_CloneHUD_HCAM_SQUAD_ONLY", false]) then {
@@ -809,9 +809,9 @@ BPD_CloneHUD_fnc_updateFeedPanel = {
 	};
 	private _frame = [
 		[],
-		["\cTab\img\microdagr_background_ca.paa", 0.034, 0.841, 0.0, 1.0, 0.282, 0.738, 0.155, 0.785],
-		["\cTab\img\android_background_ca.paa", 0.14, 0.845, 0.30, 0.93, 0.205, 0.745, 0.36, 0.655],
-		["\cTab\img\tablet_background_ca.paa", 0.023, 0.877, 0.008, 0.792, 0.1475, 0.753, 0.259, 0.704],
+		["\cTab885\img\microdagr_background_ca.paa", 0.034, 0.841, 0.0, 1.0, 0.282, 0.738, 0.155, 0.785],
+		["\cTab885\img\android_background_ca.paa", 0.14, 0.845, 0.30, 0.93, 0.205, 0.745, 0.36, 0.655],
+		["\cTab885\img\tablet_background_ca.paa", 0.023, 0.877, 0.008, 0.792, 0.1475, 0.753, 0.259, 0.704],
 		[]
 	] param [_frameSel, []];
 	private _framed = _mapOn && {count _frame > 0} && {!isNull _frameCtrl};
@@ -878,39 +878,30 @@ BPD_CloneHUD_fnc_updateFeedPanel = {
 };
 
 // Startup sanity check: cTab's CONFIG loaded but its SCRIPTS didn't.
-// That's what happens when 885_SW_cTab.pbo is packed without its "cTab"
-// prefix (Addon Builder ignores pbo.json - the source folder now has a
-// $PBOPREFIX$ file for this): the config points at \cTab\..., so the
-// game either runs ANOTHER mod's cTab scripts or none at all.
+// That's what happens when 885_SW_cTab.pbo is packed without its "cTab885"
+// prefix (Addon Builder ignores pbo.json - the source folder has a
+// $PBOPREFIX$ file for this): the config points at \cTab885\..., so the
+// scripts come up "not found".
+// The 885th cTab is namespaced as cTab885 (CfgPatches, prefix, functions,
+// variables, items), so a Workshop cTab in the same mod list is fine - the
+// two run side by side and never touch each other. Just log it.
 if (isNil "BPD_CloneHUD_ctabCheck" && {BPD_CloneHUD_ctabLoaded}) then {
 	BPD_CloneHUD_ctabCheck = [] spawn {
 		waitUntil { sleep 1; time > 10 };
 		private _missing = [];
-		if (isNil "cTab_fnc_open") then { _missing pushBack "cTab_fnc_open (functions)"; };
-		if (isNil "cTabIfOpenStart") then { _missing pushBack "player_init.sqf"; };
+		if (isNil "cTab885_fnc_open") then { _missing pushBack "cTab885_fnc_open (functions)"; };
+		if (isNil "cTab885IfOpenStart") then { _missing pushBack "player_init.sqf"; };
 		if (count _missing > 0) then {
 			// Seen 2026-11-30: the PBO had its prefix under the header key
 			// "pboprefix" instead of "prefix" - the engine ignores that, so
-			// every \cTab\... script path comes up "not found" in the RPT.
-			private _msg = "885th cTab is loaded but its scripts are not running - 885_SW_cTab.pbo needs the PBO header 'prefix=cTab' (not 'pboprefix', and no blank line). Repack it with FileBank -property prefix=cTab. cTab and the Clone HUD cTab link won't work until then.";
+			// every script path comes up "not found" in the RPT.
+			private _msg = "885th cTab is loaded but its scripts are not running - 885_SW_cTab.pbo needs the PBO header 'prefix=cTab885' (not 'pboprefix', and no blank line). Repack it with FileBank -property prefix=cTab885. The 885th cTab and the Clone HUD cTab link won't work until then.";
 			systemChat ("[Clone HUD] " + _msg);
 			diag_log format ["885th_CloneHUD: %1 Missing: %2.", _msg, _missing];
 		} else {
-			// More than one mod defining cTab means one shadows the other.
-			private _mods = configSourceModList (configFile >> "CfgPatches" >> "cTab");
-			diag_log format ["885th_CloneHUD: cTab scripts running. Mods defining CfgPatches cTab: %1.", _mods];
-			if (count _mods > 1) then {
-				systemChat format ["[Clone HUD] More than one cTab mod is loaded (%1) - only one of them is actually in use. Load just the 885th one.", _mods joinString ", "];
-			};
-			// The 885th cTab and the original Steam @cTab share the "cTab"
-			// prefix and CfgPatches class, so with both in the mod list only
-			// one PBO loads - usually the original, which then shows up here
-			// as the ONLY source. Catch that case too.
-			if ((_mods findIf { "885" in toLower _x }) < 0) then {
-				private _msg = format ["cTab is coming from %1, not the 885th cTab. Remove the original @cTab from your mod list - the 885th Aux mod already includes cTab.", _mods joinString ", "];
-				systemChat ("[Clone HUD] " + _msg);
-				diag_log ("885th_CloneHUD: " + _msg);
-			};
+			diag_log format ["885th_CloneHUD: 885th cTab (cTab885) scripts running, from %1. Workshop cTab also loaded: %2 (runs separately, no conflict).",
+				configSourceModList (configFile >> "CfgPatches" >> "cTab885"),
+				isClass (configFile >> "CfgPatches" >> "cTab")];
 		};
 	};
 };

@@ -130,7 +130,7 @@ The squad list now shows each member's real medical state
   the comms display off; optional visor film-grain static.
 - **Tac Map** link mode (*Shift+H* cycle / ACE *Clone HUD > Tac Map*):
   BFT mini-map in the tactical link panel, centered on you, drawn with
-  cTab's own `cTab_fnc_drawBftMarkers` / `drawUserMarkers` plus HUD
+  cTab's own `cTab885_fnc_drawBftMarkers` / `drawUserMarkers` plus HUD
   pings / intel markers; grid + heading under it. Needs a cTab device
   (server setting). Zoom / height in *5. Helm Cam & cTab*. Jammed:
   own position only, DATALINK LOST.
@@ -171,7 +171,7 @@ The squad list now shows each member's real medical state
   knocks it out; tier 2+ stops squad sharing. *Toggle Mine Detector*
   keybind is unbound by default.
 - **Tac Map Device Frame** (5. Helm Cam & cTab): the Tac Map sits inside
-  the 885th cTab device art (`\cTab\img\*_background_ca.paa`) - Auto
+  the 885th cTab device art (`\cTab885\img\*_background_ca.paa`) - Auto
   picks the device carried (Tablet > Holo-pad > DAGR), or force DAGR /
   Holo-pad / Tablet / None. The device is scaled to the panel width and
   the map fills its screen opening; with None the map is square.
@@ -396,14 +396,17 @@ their head, in the team's color: `Red Team 1`, `Blue Team 2`, `Medic 1`...
 
 ## cTab and helm cam notes
 
-- **`885_SW_cTab` must be packed with prefix `cTab`.** Its config loads
-  everything from `\cTab\...`, but the folder is named `885_SW_cTab`.
-  Arma's Addon Builder ignores the folder's `pbo.json`, so local builds
-  came out with no prefix, and the game then ran another mod's cTab scripts
-  (cTab / cTab Star Wars Edit) or none. The folder now has a `$PBOPREFIX$`
-  (`cTab`) so builds come out right. The HUD checks this at mission start
-  and says so in chat if cTab's config is loaded but its scripts aren't,
-  or if more than one cTab mod is loaded.
+- **The 885th cTab is namespaced as `cTab885`** (CfgPatches, PBO prefix,
+  functions `cTab885_fnc_*`, variables, dialogs, items `ItemcTab885`,
+  `ItemAndroid885`, `ItemMicroDAGR885`, `ItemcTab885HCam`), so it runs
+  alongside a Workshop cTab (Blue Force Tracking, Devastator Edition...)
+  without either one overwriting the other. The Clone HUD only talks to
+  the 885th one.
+- **`885_SW_cTab` must be packed with prefix `cTab885`.** Its config loads
+  everything from `\cTab885\...`, but the folder is named `885_SW_cTab`.
+  Arma's Addon Builder ignores the folder's `pbo.json`, so the folder has a
+  `$PBOPREFIX$` (`cTab885`). The HUD checks this at mission start and says
+  so in chat if the 885th cTab's config is loaded but its scripts aren't.
 - **Helm cam settings** are all under *885th Clone HUD > 5. Helm Cam &
   cTab*. The HUD builds its own list of who you can view (friendly clones
   in Clone HUD helmets + anyone cTab knows has a helmet cam), so it no

@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_isDialog
+ 	Name: cTab885_fnc_isDialog
  	
  	Author(s):
 		Gundy
@@ -15,10 +15,10 @@
  	
  	Example:
  		// returns true
-		["cTab_Tablet_dlg"] call cTab_fnc_isDialog;
+		["cTab885_Tablet_dlg"] call cTab885_fnc_isDialog;
 		
 		// returns false
-		["cTab_TAD_dsp"] call cTab_fnc_isDialog;
+		["cTab885_TAD_dsp"] call cTab885_fnc_isDialog;
 */
 
 private ["_interfaceName","_subArray"];

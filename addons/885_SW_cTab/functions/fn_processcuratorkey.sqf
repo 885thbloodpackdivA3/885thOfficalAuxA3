@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_translateUserMarker
+	Name: cTab885_fnc_translateUserMarker
 	
 	Author(s):
 		michail-nikolaev (nkey, TFAR)
@@ -15,8 +15,8 @@
 		BOOLEAN - If event was found and executed upon
 	
 	Example:
-		(findDisplay 312) displayAddEventHandler ["KeyDown", "[_this, 'keydown'] call cTab_fnc_processCuratorKey"];
-		(findDisplay 312) displayAddEventHandler ["KeyUp", "[_this, 'keyup'] call cTab_fnc_processCuratorKey"];
+		(findDisplay 312) displayAddEventHandler ["KeyDown", "[_this, 'keydown'] call cTab885_fnc_processCuratorKey"];
+		(findDisplay 312) displayAddEventHandler ["KeyUp", "[_this, 'keyup'] call cTab885_fnc_processCuratorKey"];
 */
 
 private ["_keys", "_pressed", "_result"];
@@ -27,7 +27,8 @@ _result = false;
 _processKeys = {
 	private ["_mods","_key_pressed","_handler"];
 	
-	if ([_key, "ctab_"] call CBA_fnc_find == 0) then {
+	// CBA stores keybind ids lowercased ("ctab885_ifmain"); stock cTab looks for "ctab_", which never matches ours
+	if ([toLower _key, "ctab885_"] call CBA_fnc_find == 0) then {
 		_key_pressed = _value select 0;
 		_mods = _value select 1;
 		_handler = _value select 2;

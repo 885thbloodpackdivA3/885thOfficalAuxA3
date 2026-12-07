@@ -125,7 +125,7 @@ BPD_CloneHUD_fnc_empRun = {
 	if (_lowLight) then { HUD_lowLight = false; setAperture -1; };
 	if (!isNil "BPD_CloneHUD_fnc_stopHcam" && {missionNamespace getVariable ["BPD_CloneHUD_hcamActive", false]}) then { call BPD_CloneHUD_fnc_stopHcam; };
 	BPD_CloneHUD_tacmapActive = false;
-	if (!isNil "cTabIfOpen" && {!isNil "cTab_fnc_close"}) then { call cTab_fnc_close; };
+	if (!isNil "cTab885IfOpen" && {!isNil "cTab885_fnc_close"}) then { call cTab885_fnc_close; };
 	player setVariable ["HUD_bootComplete", false];          // radar, squad list, mine detector, pings, intel...
 	HUD_systemMessageAllowed = false;
 

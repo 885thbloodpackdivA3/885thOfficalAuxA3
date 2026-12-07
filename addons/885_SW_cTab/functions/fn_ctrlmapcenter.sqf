@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_ctrlMapCenter
+ 	Name: cTab885_fnc_ctrlMapCenter
  	
  	Author(s):
 		Gundy
@@ -14,7 +14,7 @@
 		ARRAY - 2D world coordinates of map control center 
  	
  	Example:
-		[_ctrlScreen] call cTab_fnc_ctrlMapCenter;
+		[_ctrlScreen] call cTab885_fnc_ctrlMapCenter;
 */
 
 private ["_ctrlScreen","_ctrlPos","_ctrlPosCenter"];

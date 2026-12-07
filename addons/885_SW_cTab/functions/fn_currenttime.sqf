@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_currentTime
+ 	Name: cTab885_fnc_currentTime
  	
  	Author(s):
 		Gundy
@@ -14,7 +14,7 @@
 		STRING - Current in-game time in format "HH:MM"
  	
  	Example:
-		_time = call cTab_fnc_currentTime;
+		_time = call cTab885_fnc_currentTime;
 */
 
 private ["_date","_hour","_min"];

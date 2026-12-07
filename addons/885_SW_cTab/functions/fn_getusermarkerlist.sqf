@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_getUserMarkerList
+	Name: cTab885_fnc_getUserMarkerList
 	
 	Author(s):
 		Gundy
@@ -24,10 +24,10 @@
 	
 	Example:
 		// Client requesting the list from the server
-		[player] call cTab_fnc_getUserMarkerList;
+		[player] call cTab885_fnc_getUserMarkerList;
 		
 		// Client receiving the list from the server
-		[[userMarkerList],157] call cTab_fnc_getUserMarkerList;
+		[[userMarkerList],157] call cTab885_fnc_getUserMarkerList;
 */
 
 private [];
@@ -36,23 +36,23 @@ call {
 	// Send request to Server
 	if (count _this == 0) exitWith {
 		if (hasInterface && !isServer) then {
-			[[player],"cTab_fnc_getUserMarkerList",false,false,true] call bis_fnc_MP;
+			[[player],"cTab885_fnc_getUserMarkerList",false,false,true] call bis_fnc_MP;
 		};
 	};
 	
 	// Request received by the server to send the current list, make sure its not a client at the same time
 	// Only send the list if the transaction ID is not at its initial value, meaning the list is likely to have some meaningful data
 	if (count _this == 1) exitWith {
-		if (isServer && !hasInterface && (cTab_userMarkerTransactionId >= 0)) then {
-			[[cTab_userMarkerLists,cTab_userMarkerTransactionId],"cTab_fnc_getUserMarkerList",_this select 0,false,true] call bis_fnc_MP;
+		if (isServer && !hasInterface && (cTab885_userMarkerTransactionId >= 0)) then {
+			[[cTab885_userMarkerLists,cTab885_userMarkerTransactionId],"cTab885_fnc_getUserMarkerList",_this select 0,false,true] call bis_fnc_MP;
 		};
 	};
 
 	// Otherwise this is the list and transaction ID received by the client
-	cTab_userMarkerLists = _this select 0;
-	cTab_userMarkerTransactionId = _this select 1;
+	cTab885_userMarkerLists = _this select 0;
+	cTab885_userMarkerTransactionId = _this select 1;
 
-	if (hasInterface) then {call cTab_fnc_updateUserMarkerList;};
+	if (hasInterface) then {call cTab885_fnc_updateUserMarkerList;};
 };
 
 true

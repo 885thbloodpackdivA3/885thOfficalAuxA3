@@ -1545,7 +1545,7 @@ private _im = ["885th Clone HUD","14. Clone Immersive Mode"];
 [
 	"BPD_CloneHUD_CTAB_HELMETCAMS",
 	"CHECKBOX",
-	["Clone Helmets Are Helmet Cams","ON (default): every clone wearing a Clone HUD helmet can be viewed - on the HUD with Shift+J, and in the cTab Tablet's helmet cam list - no ItemcTabHCam needed. OFF: only people carrying an ItemcTabHCam (or cTab's own camera helmets) can be viewed. Server setting."],
+	["Clone Helmets Are Helmet Cams","ON (default): every clone wearing a Clone HUD helmet can be viewed - on the HUD with Shift+J, and in the cTab Tablet's helmet cam list - no ItemcTab885HCam needed. OFF: only people carrying an ItemcTab885HCam (or cTab's own camera helmets) can be viewed. Server setting."],
 	["885th Clone HUD","5. Helm Cam & cTab"],
 	true,
 	true,

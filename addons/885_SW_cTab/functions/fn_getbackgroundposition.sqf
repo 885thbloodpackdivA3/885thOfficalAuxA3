@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_getBackgroundPosition
+	Name: cTab885_fnc_getBackgroundPosition
 	
 	Author(s):
 		Gundy
@@ -16,16 +16,16 @@
 			1: ARRAY - interface config position in the form of [x,y,w,h], empty array if background could not be found
 	
 	Example:
-		["cTab_Tablet_dlg"] call cTab_fnc_getBackgroundPosition;
+		["cTab885_Tablet_dlg"] call cTab885_fnc_getBackgroundPosition;
 */
 
-#include "\cTab\shared\cTab_gui_macros.hpp"
+#include "\cTab885\shared\cTab885_gui_macros.hpp"
 
 private ["_displayName","_display","_isDialog","_backgroundCtrl","_backgroundClassName","_backgroundPosition","_backgroundConfigPosition","_displayConfigContainers"];
 
 _displayName = _this select 0;
 _display = uiNamespace getVariable _displayName;
-_isDialog = [_displayName] call cTab_fnc_isDialog;
+_isDialog = [_displayName] call cTab885_fnc_isDialog;
 
 // get both classes "controls" and "controlsBackground" if they exist
 _displayConfigContainers = if (_isDialog) then {
@@ -35,7 +35,7 @@ _displayConfigContainers = if (_isDialog) then {
 	};
 
 // get the class name and current position
-_backgroundCtrl = _display displayCtrl IDC_CTAB_BACKGROUND;
+_backgroundCtrl = _display displayCtrl IDC_cTab885_BACKGROUND;
 _backgroundClassName = ctrlClassName _backgroundCtrl;
 _backgroundPosition = ctrlPosition _backgroundCtrl;
 

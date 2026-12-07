@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_getPlayerSides
+	Name: cTab885_fnc_getPlayerSides
 	
 	Author(s):
 		Gundy
@@ -11,20 +11,20 @@
 		NONE
 	
 	Returns:
-		ARRAY - List of sides that share cTab data with the player unit
+		ARRAY - List of sides that share cTab885 data with the player unit
 		
 	Example:
-		_validSides = call cTab_fnc_getPlayerSides;
+		_validSides = call cTab885_fnc_getPlayerSides;
 */
 
 private ["_return","_playerEncryptionKey"];
 
 _return = [];
-_playerEncryptionKey = call cTab_fnc_getPlayerEncryptionKey;
+_playerEncryptionKey = call cTab885_fnc_getPlayerEncryptionKey;
 
-if (cTab_encryptionKey_west == _playerEncryptionKey) then {_return pushBack west};
-if (cTab_encryptionKey_east == _playerEncryptionKey) then {_return pushBack east};
-if (cTab_encryptionKey_guer == _playerEncryptionKey) then {_return pushBack resistance};
-if (cTab_encryptionKey_civ == _playerEncryptionKey) then {_return pushBack civilian};
+if (cTab885_encryptionKey_west == _playerEncryptionKey) then {_return pushBack west};
+if (cTab885_encryptionKey_east == _playerEncryptionKey) then {_return pushBack east};
+if (cTab885_encryptionKey_guer == _playerEncryptionKey) then {_return pushBack resistance};
+if (cTab885_encryptionKey_civ == _playerEncryptionKey) then {_return pushBack civilian};
 
 _return

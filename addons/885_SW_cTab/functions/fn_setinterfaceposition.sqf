@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_setInterfacePosition
+	Name: cTab885_fnc_setInterfacePosition
 	
 	Author(s):
 		Gundy
@@ -15,7 +15,7 @@
 		BOOLEAN - TRUE
 	
 	Example:
-		["cTab_Tablet_dlg",[0.2,0.1]] call cTab_fnc_setInterfacePosition;
+		["cTab885_Tablet_dlg",[0.2,0.1]] call cTab885_fnc_setInterfacePosition;
 */
 
 private ["_displayName","_xOffset","_yOffset","_display","_isDialog","_backgroundCtrl","_backgroundClassName","_displayConfigContainers","_displayConfigClasses","_idc","_ctrl","_ctrlPosition"];
@@ -25,7 +25,7 @@ _displayName = _this select 0;
 _xOffset = _this select 1 select 0;
 _yOffset = _this select 1 select 1;
 _display = uiNamespace getVariable _displayName;
-_isDialog = [_displayName] call cTab_fnc_isDialog;
+_isDialog = [_displayName] call cTab885_fnc_isDialog;
 
 // get both classes "controls" and "controlsBackground" if they exist
 _displayConfigContainers = if (_isDialog) then {

@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_centerMapOnPlayerPosition
+ 	Name: cTab885_fnc_centerMapOnPlayerPosition
  	
  	Author(s):
 		Gundy
@@ -14,11 +14,11 @@
 		BOOLEAN - TRUE
  	
  	Example:
-		['cTab_TAD_dlg'] call cTab_fnc_centerMapOnPlayerPosition;
+		['cTab885_TAD_dlg'] call cTab885_fnc_centerMapOnPlayerPosition;
 */
 
 private [];
 
-[_this select 0,[["mapWorldPos",getPosASL vehicle cTab_player]],true,true] call cTab_fnc_setSettings;
+[_this select 0,[["mapWorldPos",getPosASL vehicle cTab885_player]],true,true] call cTab885_fnc_setSettings;
 
 true

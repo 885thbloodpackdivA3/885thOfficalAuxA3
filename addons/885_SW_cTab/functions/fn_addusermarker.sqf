@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_addUserMarker
+	Name: cTab885_fnc_addUserMarker
 	
 	Author(s):
 		Gundy
@@ -18,10 +18,10 @@
 	
 	Example:
 		// Client requesting marker addition and server receiving request
-		["bluefor",[[1714.35,5716.82],0,0,0,"12:00",player]]call cTab_fnc_addUserMarker;
+		["bluefor",[[1714.35,5716.82],0,0,0,"12:00",player]]call cTab885_fnc_addUserMarker;
 		
 		// Client receiving marker addition (from server)
-		["bluefor",[21,[[1714.35,5716.82],0,0,0,"12:00",player]],157]call cTab_fnc_addUserMarker;
+		["bluefor",[21,[[1714.35,5716.82],0,0,0,"12:00",player]],157]call cTab885_fnc_addUserMarker;
 */
 
 private ["_encryptionKey","_markerData","_transactionId"];
@@ -35,22 +35,22 @@ call {
 	if (isServer) exitWith {
 		if (isNil "_transactionId") then {
 			// Increase transaction ID
-			cTab_userMarkerTransactionId = cTab_userMarkerTransactionId + 1;
-			_transactionId = cTab_userMarkerTransactionId;
+			cTab885_userMarkerTransactionId = cTab885_userMarkerTransactionId + 1;
+			_transactionId = cTab885_userMarkerTransactionId;
 			
 			// Add marker data to list
-			[cTab_userMarkerLists,_encryptionKey,[[_transactionId,_markerData]]] call cTab_fnc_addToPairs;
+			[cTab885_userMarkerLists,_encryptionKey,[[_transactionId,_markerData]]] call cTab885_fnc_addToPairs;
 			
 			// Send addUserMarker command to all clients
-			[[_encryptionKey,[_transactionId,_markerData],_transactionId],"cTab_fnc_addUserMarker",true,false,true] call bis_fnc_MP;
+			[[_encryptionKey,[_transactionId,_markerData],_transactionId],"cTab885_fnc_addUserMarker",true,false,true] call bis_fnc_MP;
 			
 			// If this was run on a client-server (i.e. in single player or locally hosted), update the marker list
-			if (hasInterface && {_encryptionKey == call cTab_fnc_getPlayerEncryptionKey}) then {
-				call cTab_fnc_updateUserMarkerList;
-				if ((_markerData select 5) != cTab_player) then {
-					["BFT",format ["New marker at #%1",mapGridPosition (_markerData select 0)],20] call cTab_fnc_addNotification;
+			if (hasInterface && {_encryptionKey == call cTab885_fnc_getPlayerEncryptionKey}) then {
+				call cTab885_fnc_updateUserMarkerList;
+				if ((_markerData select 5) != cTab885_player) then {
+					["BFT",format ["New marker at #%1",mapGridPosition (_markerData select 0)],20] call cTab885_fnc_addNotification;
 				} else {
-					["BFT","Marker added succesfully",3] call cTab_fnc_addNotification;
+					["BFT","Marker added succesfully",3] call cTab885_fnc_addNotification;
 				};
 			};
 		};
@@ -59,23 +59,23 @@ call {
 	// If received on a client, sent by the server
 	if (hasInterface && !isNil "_transactionId") exitWith {
 		call {
-			if (cTab_userMarkerTransactionId == _transactionId) exitWith {};
-			if (cTab_userMarkerTransactionId != (_transactionId -1)) exitWith {
+			if (cTab885_userMarkerTransactionId == _transactionId) exitWith {};
+			if (cTab885_userMarkerTransactionId != (_transactionId -1)) exitWith {
 				// get full list
-				["Transaction ID check failed! Had %1, received %2. Requesting user marker list.",cTab_userMarkerTransactionId,_transactionId] call bis_fnc_error;
-				[] call cTab_fnc_getUserMarkerList;
+				["Transaction ID check failed! Had %1, received %2. Requesting user marker list.",cTab885_userMarkerTransactionId,_transactionId] call bis_fnc_error;
+				[] call cTab885_fnc_getUserMarkerList;
 			};
-			cTab_userMarkerTransactionId = _transactionId;
-			[cTab_userMarkerLists,_encryptionKey,[_markerData]] call cTab_fnc_addToPairs;
+			cTab885_userMarkerTransactionId = _transactionId;
+			[cTab885_userMarkerLists,_encryptionKey,[_markerData]] call cTab885_fnc_addToPairs;
 			// only update the user marker list if the marker was added to the player's side
-			if (_encryptionKey == call cTab_fnc_getPlayerEncryptionKey) then {
-				call cTab_fnc_updateUserMarkerList;
+			if (_encryptionKey == call cTab885_fnc_getPlayerEncryptionKey) then {
+				call cTab885_fnc_updateUserMarkerList;
 				
 				// add notification if marker was issued by someone else
-				if ((_markerData select 1 select 5) != cTab_player) then {
-					["BFT",format ["New marker at #%1",mapGridPosition (_markerData select 1 select 0)],20] call cTab_fnc_addNotification;
+				if ((_markerData select 1 select 5) != cTab885_player) then {
+					["BFT",format ["New marker at #%1",mapGridPosition (_markerData select 1 select 0)],20] call cTab885_fnc_addNotification;
 				} else {
-					["BFT","Marker added succesfully",3] call cTab_fnc_addNotification;
+					["BFT","Marker added succesfully",3] call cTab885_fnc_addNotification;
 				};
 			};
 		};
@@ -83,7 +83,7 @@ call {
 
 	// If received on a client, to be sent to the server
 	if (hasInterface) then {
-		[_this,"cTab_fnc_addUserMarker",false,false,true] call bis_fnc_MP;
+		[_this,"cTab885_fnc_addUserMarker",false,false,true] call bis_fnc_MP;
 	};
 };
 

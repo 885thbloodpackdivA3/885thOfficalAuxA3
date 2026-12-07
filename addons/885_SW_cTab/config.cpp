@@ -1,18 +1,18 @@
 #include "BIS_AddonInfo.hpp"
 class CfgPatches
 {
-	class cTab
+	class cTab885
 	{
 		units[]=
 		{
-			"Box_cTab_items"
+			"Box_cTab885_items"
 		};
 		weapons[]=
 		{
-			"ItemcTab",
-			"ItemAndroid",
-			"ItemMicroDAGR",
-			"ItemcTabHCam"
+			"ItemcTab885",
+			"ItemAndroid885",
+			"ItemMicroDAGR885",
+			"ItemcTab885HCam"
 		};
 		requiredVersion=1.3200001;
 		requiredAddons[]=
@@ -20,7 +20,7 @@ class CfgPatches
 			"CBA_MAIN",
 			"A3Data"
 		};
-		versionDesc="cTab";
+		versionDesc="cTab885";
 		version="2.2.2.1";
 		versionStr="2.2.2.1";
 		versionAr[]={2,2,2,1};
@@ -32,9 +32,9 @@ class CfgSettings
 	{
 		class Versioning
 		{
-			class cTab
+			class cTab885
 			{
-				main_addon="cTab";
+				main_addon="cTab885";
 				class Dependencies
 				{
 					CBA[]=
@@ -50,28 +50,28 @@ class CfgSettings
 };
 class CfgMods
 {
-	class cTab
+	class cTab885
 	{
-		dir="@cTab";
-		name="cTab - Blue Force Tracking";
-		picture="\cTab\img\cTab_BFT_ico.paa";
+		dir="@885thOfficalAux";
+		name="885th cTab - Blue Force Tracking";
+		picture="\cTab885\img\cTab885_BFT_ico.paa";
 		hidePicture="True";
 		hideName="True";
 		actionName="Website";
 		action="https://github.com/Riouken/cTab";
-		overview="Commander's Tablet / FBCB2 - Blue Force Tracking\nBattlefield tablet to access real time intel and blue force tracker.";
-		tooltip="Commander's Tablet / FBCB2 - Blue Force Tracking";
+		overview="885th fork of cTab 2.2.2.1 (Gundy / Riouken / Raspu). Namespaced as cTab885 so it runs alongside any Workshop cTab without either overwriting the other.";
+		tooltip="885th cTab - Blue Force Tracking";
 	};
 	author="76561197962969709";
 	timepacked="1433095721";
 };
 class CfgFunctions
 {
-	class cTab
+	class cTab885
 	{
 		class Functions
 		{
-			file="cTab\functions";
+			file="cTab885\functions";
 			class addNotification
 			{
 			};
@@ -225,9 +225,9 @@ class CfgFunctions
 		};
 	};
 };
-class cTab_settings
+class cTab885_settings
 {
-	cTab_vehicleClass_has_FBCB2[]=
+	cTab885_vehicleClass_has_FBCB2[]=
 	{
 		"MRAP_01_base_F",
 		"MRAP_02_base_F",
@@ -237,12 +237,12 @@ class cTab_settings
 		"Truck_01_base_F",
 		"Truck_03_base_F"
 	};
-	cTab_vehicleClass_has_TAD[]=
+	cTab885_vehicleClass_has_TAD[]=
 	{
 		"Helicopter",
 		"Plane"
 	};
-	cTab_helmetClass_has_HCam[]=
+	cTab885_helmetClass_has_HCam[]=
 	{
 		"H_HelmetB_light",
 		"H_Helmet_Kerry",
@@ -253,7 +253,7 @@ class cTab_settings
 		"BWA3_OpsCore_Tropen_Camera"
 	};
 };
-class cTab_keys
+class cTab885_keys
 {
 	class if_main
 	{
@@ -293,13 +293,13 @@ class cTab_keys
 };
 class Extended_PostInit_EventHandlers
 {
-	class cTab
+	class cTab885
 	{
-		clientInit="call compile preProcessFileLineNumbers '\cTab\player_init.sqf'";
-		serverInit="call compile preProcessFileLineNumbers '\cTab\server_init.sqf'";
+		clientInit="call compile preProcessFileLineNumbers '\cTab885\player_init.sqf'";
+		serverInit="call compile preProcessFileLineNumbers '\cTab885\server_init.sqf'";
 	};
 };
-class cTab_RscText
+class cTab885_RscText
 {
 	access=0;
 	type=0;
@@ -319,7 +319,7 @@ class cTab_RscText
 	SizeEx="(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
 	linespacing=1;
 };
-class cTab_RscStructuredText
+class cTab885_RscStructuredText
 {
 	access=0;
 	type=13;
@@ -341,7 +341,7 @@ class cTab_RscStructuredText
 	size="(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
 	shadow=1;
 };
-class cTab_RscPicture
+class cTab885_RscPicture
 {
 	access=0;
 	type=0;
@@ -360,7 +360,7 @@ class cTab_RscPicture
 	w=0.2;
 	h=0.15000001;
 };
-class cTab_RscEdit
+class cTab885_RscEdit
 {
 	access=0;
 	type=2;
@@ -387,7 +387,7 @@ class cTab_RscEdit
 	sizeEx="(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
 	canModify=1;
 };
-class cTab_RscCombo
+class cTab885_RscCombo
 {
 	access=0;
 	type=4;
@@ -441,7 +441,7 @@ class cTab_RscCombo
 	font="PuristaMedium";
 	sizeEx="(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
 };
-class cTab_RscListBox
+class cTab885_RscListBox
 {
 	access=0;
 	type=5;
@@ -504,7 +504,7 @@ class cTab_RscListBox
 		border="\A3\ui_f\data\gui\cfg\scrollbar\border_ca.paa";
 	};
 };
-class cTab_RscButton
+class cTab885_RscButton
 {
 	access=0;
 	type=1;
@@ -555,7 +555,7 @@ class cTab_RscButton
 	offsetPressedY=0.0020000001;
 	borderSize=0;
 };
-class cTab_ActiveText
+class cTab885_ActiveText
 {
 	access=0;
 	type=11;
@@ -626,7 +626,7 @@ class cTab_ActiveText
 	offsetPressedY=0.0020000001;
 	borderSize=0;
 };
-class cTab_HTML
+class cTab885_HTML
 {
 	access=0;
 	style=0;
@@ -644,7 +644,7 @@ class cTab_HTML
 	prevPage="\A3\ui_f\data\gui\rsccommon\rschtml\arrow_left_ca.paa";
 	nextPage="\A3\ui_f\data\gui\rsccommon\rschtml\arrow_right_ca.paa";
 };
-class cTab_RscButtonInv
+class cTab885_RscButtonInv
 {
 	access=0;
 	type=1;
@@ -713,7 +713,7 @@ class cTab_RscButtonInv
 	offsetPressedY=0.0020000001;
 	borderSize=0;
 };
-class cTab_RscShortcutButton
+class cTab885_RscShortcutButton
 {
 	type=16;
 	x=0.1;
@@ -810,7 +810,7 @@ class cTab_RscShortcutButton
 		align="left";
 	};
 };
-class cTab_RscShortcutButtonMain
+class cTab885_RscShortcutButtonMain
 {
 	idc=-1;
 	style=0;
@@ -866,7 +866,7 @@ class cTab_RscShortcutButtonMain
 		align="false";
 	};
 };
-class cTab_RscFrame
+class cTab885_RscFrame
 {
 	type=0;
 	idc=-1;
@@ -878,7 +878,7 @@ class cTab_RscFrame
 	sizeEx=0.02;
 	text="";
 };
-class cTab_RscSlider
+class cTab885_RscSlider
 {
 	access=0;
 	type=3;
@@ -889,7 +889,7 @@ class cTab_RscSlider
 	shadow=0;
 	h=0.025;
 };
-class cTab_IGUIBack
+class cTab885_IGUIBack
 {
 	type=0;
 	idc=124;
@@ -911,7 +911,7 @@ class cTab_IGUIBack
 		"(profilenamespace getvariable ['IGUI_BCG_RGB_A',0.8])"
 	};
 };
-class cTab_RscCheckbox
+class cTab885_RscCheckbox
 {
 	idc=-1;
 	type=7;
@@ -947,7 +947,7 @@ class cTab_RscCheckbox
 		"CHECKED"
 	};
 };
-class cTab_RscButtonMenu
+class cTab885_RscButtonMenu
 {
 	idc=-1;
 	type=16;
@@ -1029,7 +1029,7 @@ class cTab_RscButtonMenu
 		1
 	};
 };
-class cTab_RscButtonMenuOK
+class cTab885_RscButtonMenuOK
 {
 	idc=1;
 	shortcuts[]=
@@ -1048,7 +1048,7 @@ class cTab_RscButtonMenuOK
 		1
 	};
 };
-class cTab_RscButtonMenuCancel
+class cTab885_RscButtonMenuCancel
 {
 	idc=2;
 	shortcuts[]=
@@ -1057,7 +1057,7 @@ class cTab_RscButtonMenuCancel
 	};
 	text="Cancel";
 };
-class cTab_RscControlsGroup
+class cTab885_RscControlsGroup
 {
 	class VScrollbar
 	{
@@ -1097,7 +1097,7 @@ class cTab_RscControlsGroup
 	shadow=0;
 	style=16;
 };
-class cTab_RscMapControl
+class cTab885_RscMapControl
 {
 	access=0;
 	idc=-1;
@@ -1487,7 +1487,7 @@ class cTab_RscMapControl
 		color[]={0,0,0,1};
 	};
 };
-class cTab_MenuItem: cTab_ActiveText
+class cTab885_MenuItem: cTab885_ActiveText
 {
 	colorActive[]=
 	{
@@ -1497,11 +1497,11 @@ class cTab_MenuItem: cTab_ActiveText
 		1
 	};
 };
-class cTab_MenuExit: cTab_MenuItem
+class cTab885_MenuExit: cTab885_MenuItem
 {
 	color[]={1,1,1,0.75};
 };
-class cTab_RscText_Tablet: cTab_RscText
+class cTab885_RscText_Tablet: cTab885_RscText
 {
 	style=2;
 	w="(((((1341)) - (10) * 8) / 7)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
@@ -1512,20 +1512,20 @@ class cTab_RscText_Tablet: cTab_RscText
 	colorBackground[]={0,0,0,0};
 	shadow=0;
 };
-class cTab_RscListbox_Tablet: cTab_RscListBox
+class cTab885_RscListbox_Tablet: cTab885_RscListBox
 {
 	sizeEx="((27) * 1.2) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_RscEdit_Tablet: cTab_RscEdit
+class cTab885_RscEdit_Tablet: cTab885_RscEdit
 {
 	sizeEx="((27) * 1.2) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_RscButton_Tablet: cTab_RscButton
+class cTab885_RscButton_Tablet: cTab885_RscButton
 {
 	font="EtelkaMonospacePro";
 	sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_background: cTab_RscPicture
+class cTab885_Tablet_background: cTab885_RscPicture
 {
 	idc=1200;
 	text="";
@@ -1534,7 +1534,7 @@ class cTab_Tablet_background: cTab_RscPicture
 	w="( (safezoneH * 1.2) * 3/4)";
 	h="(safezoneH * 1.2)";
 };
-class cTab_tablet_header: cTab_RscPicture
+class cTab885_tablet_header: cTab885_RscPicture
 {
 	idc=1;
 	text="#(argb,8,8,3)color(0,0,0,1)";
@@ -1543,145 +1543,145 @@ class cTab_tablet_header: cTab_RscPicture
 	w="((1341)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="((42)) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_OSD_battery: cTab_RscPicture
+class cTab885_Tablet_OSD_battery: cTab885_RscPicture
 {
 	idc=2;
-	text="\cTab\img\icon_battery_ca.paa";
+	text="\cTab885\img\icon_battery_ca.paa";
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (1 - 1))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="((491) + ((42) - (35)) / 2) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="((35)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="((35)) / 2048  *  (safezoneH * 1.2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_Tablet_OSD_time: cTab_RscText_Tablet
+class cTab885_Tablet_OSD_time: cTab885_RscText_Tablet
 {
 	idc=2613;
 	style=2;
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (4 - 1))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="((491) + ((42) - (27)) / 2) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 };
-class cTab_Tablet_OSD_signalStrength: cTab_Tablet_OSD_battery
+class cTab885_Tablet_OSD_signalStrength: cTab885_Tablet_OSD_battery
 {
 	idc=3;
-	text="\cTab\img\icon_signalStrength_ca.paa";
+	text="\cTab885\img\icon_signalStrength_ca.paa";
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (7 - 1)) + ((((1341)) - (10) * 8) / 7) - (35) * 2) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	colorText[]={1,1,1,1};
 };
-class cTab_Tablet_OSD_satellite: cTab_Tablet_OSD_battery
+class cTab885_Tablet_OSD_satellite: cTab885_Tablet_OSD_battery
 {
 	idc=4;
 	text="\a3\ui_f\data\map\Diary\signal_ca.paa";
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (7 - 1)) + ((((1341)) - (10) * 8) / 7) - (35)) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	colorText[]={1,1,1,1};
 };
-class cTab_Tablet_OSD_dirDegree: cTab_Tablet_OSD_time
+class cTab885_Tablet_OSD_dirDegree: cTab885_Tablet_OSD_time
 {
 	idc=2615;
 	style=0;
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (2 - 1))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_OSD_grid: cTab_Tablet_OSD_dirDegree
+class cTab885_Tablet_OSD_grid: cTab885_Tablet_OSD_dirDegree
 {
 	idc=2612;
 	style=1;
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (6 - 1))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_OSD_dirOctant: cTab_Tablet_OSD_dirDegree
+class cTab885_Tablet_OSD_dirOctant: cTab885_Tablet_OSD_dirDegree
 {
 	idc=2616;
 	style=1;
 	x="((((10) + ((257))) + ((10) + ((((1341)) - (10) * 8) / 7)) * (1 - 1))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_window_back_TL: cTab_RscPicture
+class cTab885_Tablet_window_back_TL: cTab885_RscPicture
 {
-	text="\cTab\img\window_2.jpg";
+	text="\cTab885\img\window_2.jpg";
 	x="((((257)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3)) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3)) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="(((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="(((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_window_back_BL: cTab_Tablet_window_back_TL
+class cTab885_Tablet_window_back_BL: cTab885_Tablet_window_back_TL
 {
 	y="((((491) + (42)) + ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3 * 2)) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 };
-class cTab_Tablet_window_back_TR: cTab_Tablet_window_back_TL
+class cTab885_Tablet_window_back_TR: cTab885_Tablet_window_back_TL
 {
 	x="((((257)) + ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3 * 2)) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_window_back_BR: cTab_Tablet_window_back_TR
+class cTab885_Tablet_window_back_BR: cTab885_Tablet_window_back_TR
 {
 	y="((((491) + (42)) + ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3 * 2)) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 };
-class cTab_Tablet_btnF1: cTab_RscButtonInv
+class cTab885_Tablet_btnF1: cTab885_RscButtonInv
 {
 	x="(506) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="(1545) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="(52) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="(52) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_btnF2: cTab_Tablet_btnF1
+class cTab885_Tablet_btnF2: cTab885_Tablet_btnF1
 {
 	x="(569) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnF3: cTab_Tablet_btnF1
+class cTab885_Tablet_btnF3: cTab885_Tablet_btnF1
 {
 	x="(639) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnF4: cTab_Tablet_btnF1
+class cTab885_Tablet_btnF4: cTab885_Tablet_btnF1
 {
 	x="(703) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnF5: cTab_Tablet_btnF1
+class cTab885_Tablet_btnF5: cTab885_Tablet_btnF1
 {
 	x="(768) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnF6: cTab_Tablet_btnF1
+class cTab885_Tablet_btnF6: cTab885_Tablet_btnF1
 {
 	x="(833) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnFn: cTab_Tablet_btnF1
+class cTab885_Tablet_btnFn: cTab885_Tablet_btnF1
 {
 	x="(970) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnPower: cTab_Tablet_btnFn
+class cTab885_Tablet_btnPower: cTab885_Tablet_btnFn
 {
 	x="(1034) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnBrtDn: cTab_Tablet_btnFn
+class cTab885_Tablet_btnBrtDn: cTab885_Tablet_btnFn
 {
 	x="(1100) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnBrtUp: cTab_Tablet_btnFn
+class cTab885_Tablet_btnBrtUp: cTab885_Tablet_btnFn
 {
 	x="(1163) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 };
-class cTab_Tablet_btnTrackpad: cTab_Tablet_btnFn
+class cTab885_Tablet_btnTrackpad: cTab885_Tablet_btnFn
 {
 	x="(1262) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="(1550) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="(48) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="(43) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_btnMouse: cTab_Tablet_btnFn
+class cTab885_Tablet_btnMouse: cTab885_Tablet_btnFn
 {
 	x="(1401) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	w="(91) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 };
-class cTab_Tablet_btnHome: cTab_Tablet_btnMouse
+class cTab885_Tablet_btnHome: cTab885_Tablet_btnMouse
 {
 	x="(897) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="(1534) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="(61) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="(49) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_notificationLight
+class cTab885_Tablet_notificationLight
 {
 	x="(1353) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	y="(1557) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="(28) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="(28) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_OSD_hookGrid: cTab_RscText_Tablet
+class cTab885_Tablet_OSD_hookGrid: cTab885_RscText_Tablet
 {
 	idc=2617;
 	style=2;
@@ -1690,22 +1690,22 @@ class cTab_Tablet_OSD_hookGrid: cTab_RscText_Tablet
 	colorText[]={1,1,1,0.5};
 	colorBackground[]={0,0,0,0.25};
 };
-class cTab_Tablet_OSD_hookElevation: cTab_Tablet_OSD_hookGrid
+class cTab885_Tablet_OSD_hookElevation: cTab885_Tablet_OSD_hookGrid
 {
 	idc=2620;
 	y="((-(0) + (491) + (993)) - (10) - ((42) - (10)) * 3) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 };
-class cTab_Tablet_OSD_hookDst: cTab_Tablet_OSD_hookGrid
+class cTab885_Tablet_OSD_hookDst: cTab885_Tablet_OSD_hookGrid
 {
 	idc=2619;
 	y="((-(0) + (491) + (993)) - (10) - ((42) - (10)) * 2) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 };
-class cTab_Tablet_OSD_hookDir: cTab_Tablet_OSD_hookGrid
+class cTab885_Tablet_OSD_hookDir: cTab885_Tablet_OSD_hookGrid
 {
 	idc=2618;
 	y="((-(0) + (491) + (993)) - (10) - ((42) - (10))) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 };
-class cTab_Tablet_loadingtxt: cTab_RscText_Tablet
+class cTab885_Tablet_loadingtxt: cTab885_RscText_Tablet
 {
 	idc=1000;
 	style=2;
@@ -1716,7 +1716,7 @@ class cTab_Tablet_loadingtxt: cTab_RscText_Tablet
 	h="(((993) - (42) - (0))) / 2048  *  (safezoneH * 1.2)";
 	colorBackground[]={0.2,0.43099999,0.64700001,1};
 };
-class cTab_Tablet_movingHandle_T: cTab_RscText_Tablet
+class cTab885_Tablet_movingHandle_T: cTab885_RscText_Tablet
 {
 	idc=5;
 	moving=1;
@@ -1726,26 +1726,26 @@ class cTab_Tablet_movingHandle_T: cTab_RscText_Tablet
 	w="(2048 ) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="((491)) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_movingHandle_B: cTab_Tablet_movingHandle_T
+class cTab885_Tablet_movingHandle_B: cTab885_Tablet_movingHandle_T
 {
 	idc=6;
 	y="((491) + (993)) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	h="(2048  - ((491) + (993))) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_movingHandle_L: cTab_Tablet_movingHandle_T
+class cTab885_Tablet_movingHandle_L: cTab885_Tablet_movingHandle_T
 {
 	idc=7;
 	y="((491)) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 	w="((257)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	h="((993)) / 2048  *  (safezoneH * 1.2)";
 };
-class cTab_Tablet_movingHandle_R: cTab_Tablet_movingHandle_L
+class cTab885_Tablet_movingHandle_R: cTab885_Tablet_movingHandle_L
 {
 	idc=8;
 	x="((257) + (1341)) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 	w="(2048  - ((257) + (1341))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 };
-class cTab_Tablet_brightness: cTab_RscText_Tablet
+class cTab885_Tablet_brightness: cTab885_RscText_Tablet
 {
 	idc=1005;
 	x="((257)) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -1754,7 +1754,7 @@ class cTab_Tablet_brightness: cTab_RscText_Tablet
 	h="((993)) / 2048  *  (safezoneH * 1.2)";
 	colorBackground[]={0,0,0,0};
 };
-class cTab_Tablet_RscMapControl: cTab_RscMapControl
+class cTab885_Tablet_RscMapControl: cTab885_RscMapControl
 {
 	text="#(argb,8,8,3)color(1,1,1,1)";
 	x="(((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -1775,7 +1775,7 @@ class cTab_Tablet_RscMapControl: cTab_RscMapControl
 	ptsPerSquareObj="4 / (0.86 /  (safezoneH * 1.2))";
 	widthRailWay=1;
 };
-class cTab_Tablet_notification: cTab_RscText_Tablet
+class cTab885_Tablet_notification: cTab885_RscText_Tablet
 {
 	idc=1620;
 	x="(((257)) + (((1341)) * 0.5) / 2) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -1783,59 +1783,59 @@ class cTab_Tablet_notification: cTab_RscText_Tablet
 	w="(((1341)) * 0.5) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 	colorBackground[]={0,0,0,1};
 };
-class cTab_Tablet_dlg
+class cTab885_Tablet_dlg
 {
 	idd=1775154;
 	movingEnable="true";
-	onLoad="_this call cTab_fnc_onIfOpen;";
-	onUnload="[] call cTab_fnc_onIfclose;";
-	onKeyDown="_this call cTab_fnc_onIfKeyDown;";
+	onLoad="_this call cTab885_fnc_onIfOpen;";
+	onUnload="[] call cTab885_fnc_onIfclose;";
+	onKeyDown="_this call cTab885_fnc_onIfKeyDown;";
 	objects[]={};
 	class controlsBackground
 	{
-		class windowsBG: cTab_RscPicture
+		class windowsBG: cTab885_RscPicture
 		{
 			idc=1210;
-			text="\cTab\img\window_background.paa";
+			text="\cTab885\img\window_background.paa";
 			x="((257)) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 			y="((491)) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 			w="((1341)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 			h="((993)) / 2048  *  (safezoneH * 1.2)";
 		};
-		class windowsBar: cTab_RscPicture
+		class windowsBar: cTab885_RscPicture
 		{
 			idc=1211;
-			text="\cTab\img\Desktop_bar.jpg";
+			text="\cTab885\img\Desktop_bar.jpg";
 			x="(((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 			y="(((491) + (993) - (((1341)) / (1024) * (28)))) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 			w="(((1341))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 			h="((((1341)) / (1024) * (28))) / 2048  *  (safezoneH * 1.2)";
 		};
-		class MiniMapBG: cTab_Tablet_window_back_BL
+		class MiniMapBG: cTab885_Tablet_window_back_BL
 		{
 			idc=1218;
 		};
-		class cTabUavMap: cTab_Tablet_RscMapControl
+		class cTab885UavMap: cTab885_Tablet_RscMapControl
 		{
 			idc=1774;
 			x="(((((257)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3) + ((9) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
 			y="(((((491) + (42)) + ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3 * 2) + ((30) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) / 2048  *  (safezoneH * 1.2) +  (safezoneY + (safezoneH -  (safezoneH * 1.2)) / 2)";
 			w="(((276) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 			h="(((232) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 2048  *  (safezoneH * 1.2)";
-			onDraw="nop = _this call cTabOnDrawUAV;";
+			onDraw="nop = _this call cTab885OnDrawUAV;";
 			onMouseButtonDblClick="";
 		};
-		class cTabHcamMap: cTabUavMap
+		class cTab885HcamMap: cTab885UavMap
 		{
 			idc=1220;
-			onDraw="nop = _this call cTabOnDrawHCam;";
+			onDraw="nop = _this call cTab885OnDrawHCam;";
 		};
-		class screen: cTab_Tablet_RscMapControl
+		class screen: cTab885_Tablet_RscMapControl
 		{
 			idc=1201;
-			onDraw="nop = _this call cTabOnDrawbft;";
-			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab\shared\cTab_markerMenu_load.sqf';";
-			onMouseMoving="cTabCursorOnMap = _this select 3;cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
+			onDraw="nop = _this call cTab885OnDrawbft;";
+			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab885\shared\cTab885_markerMenu_load.sqf';";
+			onMouseMoving="cTab885CursorOnMap = _this select 3;cTab885MapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 		};
 		class screenTopo: screen
 		{
@@ -1845,43 +1845,43 @@ class cTab_Tablet_dlg
 	};
 	class controls
 	{
-		class header: cTab_tablet_header
+		class header: cTab885_tablet_header
 		{
 		};
-		class battery: cTab_Tablet_OSD_battery
+		class battery: cTab885_Tablet_OSD_battery
 		{
 		};
-		class time: cTab_Tablet_OSD_time
+		class time: cTab885_Tablet_OSD_time
 		{
 		};
-		class signalStrength: cTab_Tablet_OSD_signalStrength
+		class signalStrength: cTab885_Tablet_OSD_signalStrength
 		{
 		};
-		class satellite: cTab_Tablet_OSD_satellite
+		class satellite: cTab885_Tablet_OSD_satellite
 		{
 		};
-		class dirDegree: cTab_Tablet_OSD_dirDegree
+		class dirDegree: cTab885_Tablet_OSD_dirDegree
 		{
 		};
-		class grid: cTab_Tablet_OSD_grid
+		class grid: cTab885_Tablet_OSD_grid
 		{
 		};
-		class dirOctant: cTab_Tablet_OSD_dirOctant
+		class dirOctant: cTab885_Tablet_OSD_dirOctant
 		{
 		};
-		class hookGrid: cTab_Tablet_OSD_hookGrid
+		class hookGrid: cTab885_Tablet_OSD_hookGrid
 		{
 		};
-		class hookElevation: cTab_Tablet_OSD_hookElevation
+		class hookElevation: cTab885_Tablet_OSD_hookElevation
 		{
 		};
-		class hookDst: cTab_Tablet_OSD_hookDst
+		class hookDst: cTab885_Tablet_OSD_hookDst
 		{
 		};
-		class hookDir: cTab_Tablet_OSD_hookDir
+		class hookDir: cTab885_Tablet_OSD_hookDir
 		{
 		};
-		class Desktop: cTab_RscControlsGroup
+		class Desktop: cTab885_RscControlsGroup
 		{
 			idc=4610;
 			x="(((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -1899,45 +1899,45 @@ class cTab_Tablet_dlg
 			};
 			class controls
 			{
-				class actBFTtxt: cTab_ActiveText
+				class actBFTtxt: cTab885_ActiveText
 				{
 					style=48;
 					idc=1001;
-					text="\cTab\img\cTab_BFT_ico.paa";
+					text="\cTab885\img\cTab885_BFT_ico.paa";
 					x="(((((257)) + (25)) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="(((((491) + (42)) + (25)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 					w="((100)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="((100)) / 2048  *  (safezoneH * 1.2)";
-					action="['cTab_Tablet_dlg',[['mode','BFT']]] call cTab_fnc_setSettings;";
+					action="['cTab885_Tablet_dlg',[['mode','BFT']]] call cTab885_fnc_setSettings;";
 					toolTip="ATAK - Blue Force Tracker";
 				};
 				class actUAVtxt: actBFTtxt
 				{
 					idc=1002;
-					text="\cTab\img\cTab_UAV_ico.paa";
+					text="\cTab885\img\cTab885_UAV_ico.paa";
 					y="(((((491) + (42)) + (25) * 2 + (100)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
-					action="['cTab_Tablet_dlg',[['mode','UAV']]] call cTab_fnc_setSettings;";
+					action="['cTab885_Tablet_dlg',[['mode','UAV']]] call cTab885_fnc_setSettings;";
 					toolTip="ATAK - ISR Access";
 				};
 				class actVIDtxt: actBFTtxt
 				{
 					idc=1003;
-					text="\cTab\img\cTab_HMC_ico.paa";
+					text="\cTab885\img\cTab885_HMC_ico.paa";
 					y="(((((491) + (42)) + (25) * 3 + (100) * 2) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
-					action="['cTab_Tablet_dlg',[['mode','HCAM']]] call cTab_fnc_setSettings;";
+					action="['cTab885_Tablet_dlg',[['mode','HCAM']]] call cTab885_fnc_setSettings;";
 					toolTip="ATAK - Helmet Camera Access";
 				};
 				class actMSGtxt: actBFTtxt
 				{
 					idc=1004;
-					text="\cTab\img\Mail_Main_Icon_ico.paa";
+					text="\cTab885\img\Mail_Main_Icon_ico.paa";
 					y="(((((491) + (42)) + (25) * 4 + (100) * 3) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
-					action="['cTab_Tablet_dlg',[['mode','MESSAGE']]] call cTab_fnc_setSettings;";
+					action="['cTab885_Tablet_dlg',[['mode','MESSAGE']]] call cTab885_fnc_setSettings;";
 					toolTip="ATAK - Text Messaging System";
 				};
 			};
 		};
-		class UAV: cTab_RscControlsGroup
+		class UAV: cTab885_RscControlsGroup
 		{
 			idc=4630;
 			x="(((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -1955,34 +1955,34 @@ class cTab_Tablet_dlg
 			};
 			class controls
 			{
-				class UAVListBG: cTab_Tablet_window_back_TL
+				class UAVListBG: cTab885_Tablet_window_back_TL
 				{
 					idc=9;
 					x="((((((257)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3)) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="((((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 				};
-				class UAVVidBG1: cTab_Tablet_window_back_TR
+				class UAVVidBG1: cTab885_Tablet_window_back_TR
 				{
 					idc=10;
 					x="((((((257)) + ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3 * 2)) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="((((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 				};
-				class UAVVidBG2: cTab_Tablet_window_back_BR
+				class UAVVidBG2: cTab885_Tablet_window_back_BR
 				{
 					idc=11;
 					x="((((((257)) + ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3 * 2)) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="((((((491) + (42)) + ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3 * 2)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 				};
-				class cTabUAVlist: cTab_RscListbox_Tablet
+				class cTab885UAVlist: cTab885_RscListbox_Tablet
 				{
 					idc=1776;
 					x="(((((((257)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3) + ((9) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))))) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="(((((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3) + ((30) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 					w="(((276) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="(((232) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 2048  *  (safezoneH * 1.2)";
-					onLBSelChanged="if (!cTabIfOpenStart && (_this select 1 != -1)) then {['cTab_Tablet_dlg',[['uavCam',(_this select 0) lbData (_this select 1)]]] call cTab_fnc_setSettings;};";
+					onLBSelChanged="if (!cTab885IfOpenStart && (_this select 1 != -1)) then {['cTab885_Tablet_dlg',[['uavCam',(_this select 0) lbData (_this select 1)]]] call cTab885_fnc_setSettings;};";
 				};
-				class cTabUAVdisplay: cTab_RscPicture
+				class cTab885UAVdisplay: cTab885_RscPicture
 				{
 					idc=1773;
 					text="#(argb,512,512,1)r2t(rendertarget8,1.1896551724)";
@@ -1991,7 +1991,7 @@ class cTab_Tablet_dlg
 					w="(((276) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="(((232) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 2048  *  (safezoneH * 1.2)";
 				};
-				class cTabUAV2nddisplay: cTab_RscPicture
+				class cTab885UAV2nddisplay: cTab885_RscPicture
 				{
 					idc=1775;
 					text="#(argb,512,512,1)r2t(rendertarget9,1.1896551724)";
@@ -2002,7 +2002,7 @@ class cTab_Tablet_dlg
 				};
 			};
 		};
-		class HCAM: cTab_RscControlsGroup
+		class HCAM: cTab885_RscControlsGroup
 		{
 			idc=4640;
 			x="(((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -2020,28 +2020,28 @@ class cTab_Tablet_dlg
 			};
 			class controls
 			{
-				class HcamListBG: cTab_Tablet_window_back_TL
+				class HcamListBG: cTab885_Tablet_window_back_TL
 				{
 					idc=12;
 					x="((((((257)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3)) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="((((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 				};
-				class HcamVidBG: cTab_Tablet_window_back_TR
+				class HcamVidBG: cTab885_Tablet_window_back_TR
 				{
 					idc=13;
 					x="((((((257)) + ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3 * 2)) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="((((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3)) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 				};
-				class cTabHcamList: cTab_RscListbox_Tablet
+				class cTab885HcamList: cTab885_RscListbox_Tablet
 				{
 					idc=1230;
 					x="(((((((257)) + (((1341)) - 2 * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 3) + ((9) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))))) - ((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4))";
 					y="(((((((491) + (42)) + (((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - 2 * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)) / 3) + ((30) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 					w="(((276) / (293) * ((293) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49)))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="(((232) / (272) * ((((993) - (42) - (0)) - (((1341)) / (1024) * (28))) * 0.49))) / 2048  *  (safezoneH * 1.2)";
-					onLBSelChanged="if (!cTabIfOpenStart && (_this select 1 != -1)) then {['cTab_Tablet_dlg',[['hCam',(_this select 0) lbData (_this select 1)]]] call cTab_fnc_setSettings;};";
+					onLBSelChanged="if (!cTab885IfOpenStart && (_this select 1 != -1)) then {['cTab885_Tablet_dlg',[['hCam',(_this select 0) lbData (_this select 1)]]] call cTab885_fnc_setSettings;};";
 				};
-				class cTabHcamDisplay: cTab_RscPicture
+				class cTab885HcamDisplay: cTab885_RscPicture
 				{
 					idc=1240;
 					text="#(argb,512,512,1)r2t(rendertarget12,1.1896551724)";
@@ -2052,7 +2052,7 @@ class cTab_Tablet_dlg
 				};
 			};
 		};
-		class MESSAGE: cTab_RscControlsGroup
+		class MESSAGE: cTab885_RscControlsGroup
 		{
 			idc=4650;
 			x="(((257))) / 2048  *  ( (safezoneH * 1.2) * 3/4) +  (safezoneX + (safezoneW -  ( (safezoneH * 1.2) * 3/4)) / 2 + ( ( (safezoneH * 1.2) * 3/4) * 96.5 / 2048))";
@@ -2070,7 +2070,7 @@ class cTab_Tablet_dlg
 			};
 			class controls
 			{
-				class msgframe: cTab_RscFrame
+				class msgframe: cTab885_RscFrame
 				{
 					idc=14;
 					text="Read Message";
@@ -2079,7 +2079,7 @@ class cTab_Tablet_dlg
 					w="((((1341)) - (20) * 2)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="(((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2)) / 2048  *  (safezoneH * 1.2)";
 				};
-				class msgListbox: cTab_RscListbox_Tablet
+				class msgListbox: cTab885_RscListbox_Tablet
 				{
 					idc=15000;
 					style=32;
@@ -2087,9 +2087,9 @@ class cTab_Tablet_dlg
 					y="(((((((491) + (42)) + (10)) + (20))) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 					w="((((((1341)) - (20) * 2) - (10) * 3) / 3)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="((((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2) - (10) - (20))) / 2048  *  (safezoneH * 1.2)";
-					onLBSelChanged="_this call cTab_msg_get_mailTxt;";
+					onLBSelChanged="_this call cTab885_msg_get_mailTxt;";
 				};
-				class msgTxt: cTab_RscEdit_Tablet
+				class msgTxt: cTab885_RscEdit_Tablet
 				{
 					idc=18510;
 					htmlControl="true";
@@ -2102,7 +2102,7 @@ class cTab_Tablet_dlg
 					h="(((((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2) - (10) - (20)) - (10) - (50))) / 2048  *  (safezoneH * 1.2)";
 					canModify=0;
 				};
-				class composeFrame: cTab_RscFrame
+				class composeFrame: cTab885_RscFrame
 				{
 					idc=15;
 					text="Compose Message";
@@ -2111,7 +2111,7 @@ class cTab_Tablet_dlg
 					w="(((((1341)) - (20) * 2))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="((((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2))) / 2048  *  (safezoneH * 1.2)";
 				};
-				class playerlistbox: cTab_RscListbox_Tablet
+				class playerlistbox: cTab885_RscListbox_Tablet
 				{
 					idc=15010;
 					style=32;
@@ -2120,7 +2120,7 @@ class cTab_Tablet_dlg
 					w="(((((((1341)) - (20) * 2) - (10) * 3) / 3))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="(((((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2) - (10) - (20)))) / 2048  *  (safezoneH * 1.2)";
 				};
-				class deletebtn: cTab_RscButton_Tablet
+				class deletebtn: cTab885_RscButton_Tablet
 				{
 					idc=16120;
 					text="Delete";
@@ -2129,9 +2129,9 @@ class cTab_Tablet_dlg
 					y="(((((((((491) + (42)) + (10)) + (20))) + ((((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2) - (10) - (20)) - (10) - (50)) + (10))) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 					w="((150)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="((50)) / 2048  *  (safezoneH * 1.2)";
-					action="['cTab_Tablet_dlg'] call cTab_fnc_onMsgBtnDelete;";
+					action="['cTab885_Tablet_dlg'] call cTab885_fnc_onMsgBtnDelete;";
 				};
-				class sendbtn: cTab_RscButton_Tablet
+				class sendbtn: cTab885_RscButton_Tablet
 				{
 					idc=16130;
 					text="Send";
@@ -2139,9 +2139,9 @@ class cTab_Tablet_dlg
 					y="((((((((((491) + (42)) + (10)) + ((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2) + (10)) + (20))) + (((((((993) - (42) - (0)) - (((1341)) / (1024) * (28)) - (10) * 3) / 2) - (10) - (20)) - (10) - (50))) + (10))) - ((491) + (42))) / 2048  *  (safezoneH * 1.2))";
 					w="((150)) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 					h="((50)) / 2048  *  (safezoneH * 1.2)";
-					action="call cTab_msg_Send;";
+					action="call cTab885_msg_Send;";
 				};
-				class edittxtbox: cTab_RscEdit_Tablet
+				class edittxtbox: cTab885_RscEdit_Tablet
 				{
 					idc=14000;
 					htmlControl="true";
@@ -2155,7 +2155,7 @@ class cTab_Tablet_dlg
 				};
 			};
 		};
-		class cTabHcamFull: cTab_RscPicture
+		class cTab885HcamFull: cTab885_RscPicture
 		{
 			idc=1245;
 			text="#(argb,512,512,1)r2t(rendertarget13,1.3096153846)";
@@ -2164,16 +2164,16 @@ class cTab_Tablet_dlg
 			w="(((1341))) / 2048  *  ( (safezoneH * 1.2) * 3/4)";
 			h="(((993) - (42) - (0))) / 2048  *  (safezoneH * 1.2)";
 		};
-		class notification: cTab_Tablet_notification
+		class notification: cTab885_Tablet_notification
 		{
 		};
-		class loadingtxt: cTab_Tablet_loadingtxt
+		class loadingtxt: cTab885_Tablet_loadingtxt
 		{
 		};
-		class brightness: cTab_Tablet_brightness
+		class brightness: cTab885_Tablet_brightness
 		{
 		};
-		class MainSubmenu: cTab_RscControlsGroup
+		class MainSubmenu: cTab885_RscControlsGroup
 		{
 			idc=3300;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2182,7 +2182,7 @@ class cTab_Tablet_dlg
 			h="(5 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class mainbg: cTab_IGUIBack
+				class mainbg: cTab885_IGUIBack
 				{
 					idc=2200;
 					x=0;
@@ -2190,7 +2190,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(5 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class op4btn: cTab_MenuItem
+				class op4btn: cTab885_MenuItem
 				{
 					idc=2000;
 					text="Enemy SALUTE";
@@ -2199,9 +2199,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[11] call cTab_fnc_userMenuSelect;";
+					action="[11] call cTab885_fnc_userMenuSelect;";
 				};
-				class medbtn: cTab_MenuItem
+				class medbtn: cTab885_MenuItem
 				{
 					idc=2001;
 					text="Medical";
@@ -2210,9 +2210,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[21] call cTab_fnc_userMenuSelect;";
+					action="[21] call cTab885_fnc_userMenuSelect;";
 				};
-				class genbtn: cTab_MenuItem
+				class genbtn: cTab885_MenuItem
 				{
 					idc=2002;
 					text="General";
@@ -2221,9 +2221,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[31] call cTab_fnc_userMenuSelect;";
+					action="[31] call cTab885_fnc_userMenuSelect;";
 				};
-				class lockUavCam: cTab_MenuItem
+				class lockUavCam: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Lock UAV Cam";
@@ -2233,9 +2233,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[2] call cTab_fnc_userMenuSelect;";
+					action="[2] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2244,11 +2244,11 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub1: cTab_RscControlsGroup
+		class EnemySub1: cTab885_RscControlsGroup
 		{
 			idc=3301;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2257,7 +2257,7 @@ class cTab_Tablet_dlg
 			h="(8 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class IGUIBack_2201: cTab_IGUIBack
+				class IGUIBack_2201: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -2265,7 +2265,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(8 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class infbtn: cTab_MenuItem
+				class infbtn: cTab885_MenuItem
 				{
 					idc=2003;
 					text="Infantry";
@@ -2274,9 +2274,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,0];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,0];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class mecinfbtn: cTab_MenuItem
+				class mecinfbtn: cTab885_MenuItem
 				{
 					idc=2004;
 					text="Mechanized Inf";
@@ -2286,9 +2286,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,1];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,1];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class motrinfbtn: cTab_MenuItem
+				class motrinfbtn: cTab885_MenuItem
 				{
 					idc=2032;
 					text="Motorized Inf";
@@ -2298,9 +2298,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,2];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,2];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class amrbtn: cTab_MenuItem
+				class amrbtn: cTab885_MenuItem
 				{
 					idc=2005;
 					text="Armor";
@@ -2309,9 +2309,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,3];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,3];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class helibtn: cTab_MenuItem
+				class helibtn: cTab885_MenuItem
 				{
 					idc=2006;
 					text="Helicopter";
@@ -2320,9 +2320,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,4];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,4];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class plnbtn: cTab_MenuItem
+				class plnbtn: cTab885_MenuItem
 				{
 					idc=2007;
 					text="Plane";
@@ -2331,9 +2331,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,5];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,5];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class uknbtn: cTab_MenuItem
+				class uknbtn: cTab885_MenuItem
 				{
 					idc=2008;
 					text="Unknown";
@@ -2342,9 +2342,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,6];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,6];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2353,11 +2353,11 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub2: cTab_RscControlsGroup
+		class EnemySub2: cTab885_RscControlsGroup
 		{
 			idc=3303;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2366,7 +2366,7 @@ class cTab_Tablet_dlg
 			h="(6 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -2374,7 +2374,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(6 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class ftbtn: cTab_MenuItem
+				class ftbtn: cTab885_MenuItem
 				{
 					idc=2009;
 					text="Singular";
@@ -2383,9 +2383,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[14] call cTab_fnc_userMenuSelect;";
+					action="[14] call cTab885_fnc_userMenuSelect;";
 				};
-				class patbtn: cTab_MenuItem
+				class patbtn: cTab885_MenuItem
 				{
 					idc=2010;
 					text="Patrol";
@@ -2394,9 +2394,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [2,1];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,1];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sqdbtn: cTab_MenuItem
+				class sqdbtn: cTab885_MenuItem
 				{
 					idc=2011;
 					text="Squad";
@@ -2405,9 +2405,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [2,2];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,2];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sctbtn: cTab_MenuItem
+				class sctbtn: cTab885_MenuItem
 				{
 					idc=2012;
 					text="Section";
@@ -2416,9 +2416,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [2,3];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,3];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class pltnbtn: cTab_MenuItem
+				class pltnbtn: cTab885_MenuItem
 				{
 					idc=2013;
 					text="Platoon";
@@ -2427,9 +2427,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [2,4];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,4];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2438,11 +2438,11 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub3: cTab_RscControlsGroup
+		class EnemySub3: cTab885_RscControlsGroup
 		{
 			idc=3304;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2451,7 +2451,7 @@ class cTab_Tablet_dlg
 			h="(10 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class IGUIBack_2203: cTab_IGUIBack
+				class IGUIBack_2203: cTab885_IGUIBack
 				{
 					idc=2203;
 					x=0;
@@ -2459,7 +2459,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(10 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class stnbtn: cTab_MenuItem
+				class stnbtn: cTab885_MenuItem
 				{
 					idc=2029;
 					text="Stationary";
@@ -2468,9 +2468,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[1] call cTab_fnc_userMenuSelect;";
+					action="[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nthbtn: cTab_MenuItem
+				class nthbtn: cTab885_MenuItem
 				{
 					idc=2015;
 					text="N";
@@ -2479,9 +2479,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,1];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,1];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nebtn: cTab_MenuItem
+				class nebtn: cTab885_MenuItem
 				{
 					idc=2016;
 					text="NE";
@@ -2489,9 +2489,9 @@ class cTab_Tablet_dlg
 					y="((27)) / 2048  *  (safezoneH * 1.2) / 0.8 * (3 - 1)";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,2];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,2];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ebtn: cTab_MenuItem
+				class ebtn: cTab885_MenuItem
 				{
 					idc=2017;
 					text="E";
@@ -2500,9 +2500,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,3];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,3];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sebtn: cTab_MenuItem
+				class sebtn: cTab885_MenuItem
 				{
 					idc=2018;
 					text="SE";
@@ -2511,9 +2511,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,4];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,4];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sbtn: cTab_MenuItem
+				class sbtn: cTab885_MenuItem
 				{
 					idc=2019;
 					text="S";
@@ -2522,9 +2522,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,5];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,5];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class swbtn: cTab_MenuItem
+				class swbtn: cTab885_MenuItem
 				{
 					idc=2020;
 					text="SW";
@@ -2533,9 +2533,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,6];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,6];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class wbtn: cTab_MenuItem
+				class wbtn: cTab885_MenuItem
 				{
 					idc=2021;
 					text="W";
@@ -2544,9 +2544,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,7];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,7];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class RscText_1022: cTab_MenuItem
+				class RscText_1022: cTab885_MenuItem
 				{
 					idc=2022;
 					text="NW";
@@ -2555,9 +2555,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [3,8];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,8];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2566,11 +2566,11 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub4: cTab_RscControlsGroup
+		class EnemySub4: cTab885_RscControlsGroup
 		{
 			idc=3307;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2579,7 +2579,7 @@ class cTab_Tablet_dlg
 			h="(8 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -2587,7 +2587,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(8 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class rifle_btn: cTab_MenuItem
+				class rifle_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Rifle";
@@ -2596,9 +2596,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,7];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,7];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class lmg_btn: cTab_MenuItem
+				class lmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="MG";
@@ -2607,9 +2607,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,8];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,8];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class at_btn: cTab_MenuItem
+				class at_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="AT";
@@ -2618,9 +2618,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,9];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,9];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmg_btn: cTab_MenuItem
+				class mmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static MG";
@@ -2629,9 +2629,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,10];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,10];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mat_btn: cTab_MenuItem
+				class mat_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AT";
@@ -2640,9 +2640,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,11];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,11];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class aa_btn: cTab_MenuItem
+				class aa_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AA";
@@ -2651,9 +2651,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,13];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,13];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmortar_btn: cTab_MenuItem
+				class mmortar_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Mortar";
@@ -2662,9 +2662,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,12];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,12];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2673,11 +2673,11 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class CasulSub1: cTab_RscControlsGroup
+		class CasulSub1: cTab885_RscControlsGroup
 		{
 			idc=3305;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2686,7 +2686,7 @@ class cTab_Tablet_dlg
 			h="(5 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class IGUIBack_2204: cTab_IGUIBack
+				class IGUIBack_2204: cTab885_IGUIBack
 				{
 					idc=2204;
 					x=0;
@@ -2694,7 +2694,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(5 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class casltybtn: cTab_MenuItem
+				class casltybtn: cTab885_MenuItem
 				{
 					idc=2024;
 					text="Casualty";
@@ -2703,9 +2703,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,20];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,20];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ccpbtn: cTab_MenuItem
+				class ccpbtn: cTab885_MenuItem
 				{
 					idc=2025;
 					text="CCP";
@@ -2715,9 +2715,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,21];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,21];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class basbtn: cTab_MenuItem
+				class basbtn: cTab885_MenuItem
 				{
 					idc=2026;
 					text="BAS";
@@ -2727,9 +2727,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,22];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,22];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class mcibtn: cTab_MenuItem
+				class mcibtn: cTab885_MenuItem
 				{
 					idc=2031;
 					text="MCI";
@@ -2739,9 +2739,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,23];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,23];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2750,11 +2750,11 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class GenSub1: cTab_RscControlsGroup
+		class GenSub1: cTab885_RscControlsGroup
 		{
 			idc=3306;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -2763,7 +2763,7 @@ class cTab_Tablet_dlg
 			h="(3 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 			class controls
 			{
-				class IGUIBack_2205: cTab_IGUIBack
+				class IGUIBack_2205: cTab885_IGUIBack
 				{
 					idc=2205;
 					x=0;
@@ -2771,7 +2771,7 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="(3 + 0.5) * ((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 				};
-				class hqbtn: cTab_MenuItem
+				class hqbtn: cTab885_MenuItem
 				{
 					idc=2027;
 					text="HQ";
@@ -2781,9 +2781,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,30];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,30];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class lzbtn: cTab_MenuItem
+				class lzbtn: cTab885_MenuItem
 				{
 					idc=2028;
 					text="LZ";
@@ -2793,9 +2793,9 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="cTabUserSelIcon set [1,31];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,31];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -2804,106 +2804,106 @@ class cTab_Tablet_dlg
 					w="(12  + 1.5) * ((27)) / 2048  *  (safezoneH * 1.2) * 3/4 * 0.5";
 					h="((27)) / 2048  *  (safezoneH * 1.2) / 0.8";
 					sizeEx="((27)) / 2048  *  (safezoneH * 1.2)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class background: cTab_Tablet_background
+		class background: cTab885_Tablet_background
 		{
 		};
-		class movingHandle_T: cTab_Tablet_movingHandle_T
+		class movingHandle_T: cTab885_Tablet_movingHandle_T
 		{
 		};
-		class movingHandle_B: cTab_Tablet_movingHandle_B
+		class movingHandle_B: cTab885_Tablet_movingHandle_B
 		{
 		};
-		class movingHandle_L: cTab_Tablet_movingHandle_L
+		class movingHandle_L: cTab885_Tablet_movingHandle_L
 		{
 		};
-		class movingHandle_R: cTab_Tablet_movingHandle_R
+		class movingHandle_R: cTab885_Tablet_movingHandle_R
 		{
 		};
-		class btnF1: cTab_Tablet_btnF1
+		class btnF1: cTab885_Tablet_btnF1
 		{
 			idc=1600;
 			tooltip="Blue Force Tracker - Quick Key";
-			action="['cTab_Tablet_dlg',[['mode','BFT']]] call cTab_fnc_setSettings;";
+			action="['cTab885_Tablet_dlg',[['mode','BFT']]] call cTab885_fnc_setSettings;";
 		};
-		class btnF2: cTab_Tablet_btnF2
+		class btnF2: cTab885_Tablet_btnF2
 		{
 			idc=1601;
 			tooltip="ISR Access - Quick Key";
-			action="['cTab_Tablet_dlg',[['mode','UAV']]] call cTab_fnc_setSettings;";
+			action="['cTab885_Tablet_dlg',[['mode','UAV']]] call cTab885_fnc_setSettings;";
 		};
-		class btnF3: cTab_Tablet_btnF3
+		class btnF3: cTab885_Tablet_btnF3
 		{
 			idc=1602;
 			tooltip="Helmet Camera Access - Quick Key";
-			action="['cTab_Tablet_dlg',[['mode','HCAM']]] call cTab_fnc_setSettings;";
+			action="['cTab885_Tablet_dlg',[['mode','HCAM']]] call cTab885_fnc_setSettings;";
 		};
-		class btnF4: cTab_Tablet_btnF4
+		class btnF4: cTab885_Tablet_btnF4
 		{
 			idc=1603;
 			tooltip="Text Message System - Quick Key";
-			action="['cTab_Tablet_dlg',[['mode','MESSAGE']]] call cTab_fnc_setSettings;";
+			action="['cTab885_Tablet_dlg',[['mode','MESSAGE']]] call cTab885_fnc_setSettings;";
 		};
-		class btnF5: cTab_Tablet_btnF5
+		class btnF5: cTab885_Tablet_btnF5
 		{
 			idc=1604;
 			tooltip="Toggle Map Tools (F5)";
-			action="['cTab_Tablet_dlg'] call cTab_fnc_toggleMapTools;";
+			action="['cTab885_Tablet_dlg'] call cTab885_fnc_toggleMapTools;";
 		};
-		class btnF6: cTab_Tablet_btnF6
+		class btnF6: cTab885_Tablet_btnF6
 		{
 			idc=1605;
 			tooltip="Toggle Map Textures (F6)";
-			action="['cTab_Tablet_dlg'] call cTab_fnc_mapType_toggle;";
+			action="['cTab885_Tablet_dlg'] call cTab885_fnc_mapType_toggle;";
 		};
-		class btnF7: cTab_Tablet_btnTrackpad
+		class btnF7: cTab885_Tablet_btnTrackpad
 		{
 			idc=16;
-			action="['cTab_Tablet_dlg'] call cTab_fnc_centerMapOnPlayerPosition;";
+			action="['cTab885_Tablet_dlg'] call cTab885_fnc_centerMapOnPlayerPosition;";
 			tooltip="Center Map On Current Position (F7)";
 		};
-		class btnMain: cTab_Tablet_btnHome
+		class btnMain: cTab885_Tablet_btnHome
 		{
 			idc=1606;
 			tooltip="Main Menu";
-			action="['cTab_Tablet_dlg',[['mode','DESKTOP']]] call cTab_fnc_setSettings;";
+			action="['cTab885_Tablet_dlg',[['mode','DESKTOP']]] call cTab885_fnc_setSettings;";
 		};
-		class btnFN: cTab_Tablet_btnFn
+		class btnFN: cTab885_Tablet_btnFn
 		{
 			idc=1607;
-			action="['cTab_Tablet_dlg'] call cTab_fnc_iconText_toggle;";
+			action="['cTab885_Tablet_dlg'] call cTab885_fnc_iconText_toggle;";
 			tooltip="Toggle Text on/off";
 		};
-		class btnOFF: cTab_Tablet_btnPower
+		class btnOFF: cTab885_Tablet_btnPower
 		{
 			idc=1608;
 			action="closeDialog 0;";
 			tooltip="Close Interface";
 		};
-		class btnUP: cTab_Tablet_btnBrtUp
+		class btnUP: cTab885_Tablet_btnBrtUp
 		{
 			idc=1609;
-			action="call cTab_fnc_txt_size_inc;";
+			action="call cTab885_fnc_txt_size_inc;";
 			tooltip="Increase Font";
 		};
-		class btnDWN: cTab_Tablet_btnBrtDn
+		class btnDWN: cTab885_Tablet_btnBrtDn
 		{
 			idc=1610;
-			action="call cTab_fnc_txt_size_dec;";
+			action="call cTab885_fnc_txt_size_dec;";
 			tooltip="Decrease Font";
 		};
-		class btnACT: cTab_Tablet_btnMouse
+		class btnACT: cTab885_Tablet_btnMouse
 		{
 			idc=1611;
-			action="_null = [] call cTab_Tablet_btnACT;";
+			action="_null = [] call cTab885_Tablet_btnACT;";
 			tooltip="";
 		};
 	};
 };
-class cTab_RscText_Android: cTab_RscText
+class cTab885_RscText_Android: cTab885_RscText
 {
 	style=2;
 	w="((((1098) - (20) * 6) / 5)) / 2048  *  (safezoneW * 0.8)";
@@ -2914,7 +2914,7 @@ class cTab_RscText_Android: cTab_RscText
 	colorBackground[]={0,0,0,0};
 	shadow=0;
 };
-class cTab_android_RscMapControl: cTab_RscMapControl
+class cTab885_android_RscMapControl: cTab885_RscMapControl
 {
 	idc=1201;
 	text="#(argb,8,8,3)color(1,1,1,1)";
@@ -2923,7 +2923,7 @@ class cTab_android_RscMapControl: cTab_RscMapControl
 	w="(((1098))) / 2048  *  (safezoneW * 0.8)";
 	h="(((626) - (60) - (0))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 	scaleMax=1000;
-	scaleDefault="(missionNamespace getVariable 'cTabMapScale') * 0.86 / safezoneH";
+	scaleDefault="(missionNamespace getVariable 'cTab885MapScale') * 0.86 / safezoneH";
 	maxSatelliteAlpha=10000;
 	alphaFadeStartScale=10;
 	alphaFadeEndScale=10;
@@ -2938,7 +2938,7 @@ class cTab_android_RscMapControl: cTab_RscMapControl
 	ptsPerSquareObj="4 / (0.86 /  ( (safezoneW * 0.8) * 4/3))";
 	widthRailWay=1;
 };
-class cTab_android_background: cTab_RscPicture
+class cTab885_android_background: cTab885_RscPicture
 {
 	idc=1200;
 	text="";
@@ -2947,37 +2947,37 @@ class cTab_android_background: cTab_RscPicture
 	w="(safezoneW * 0.8)";
 	h="( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_btnBack: cTab_RscButtonInv
+class cTab885_android_btnBack: cTab885_RscButtonInv
 {
 	x="(1550) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	y="(806) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 	w="(102) / 2048  *  (safezoneW * 0.8)";
 	h="(102) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_btnMenu: cTab_android_btnBack
+class cTab885_android_btnMenu: cTab885_android_btnBack
 {
 	y="(1140) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 };
-class cTab_android_btnHome: cTab_android_btnBack
+class cTab885_android_btnHome: cTab885_android_btnBack
 {
 	x="(1550) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	y="(972) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 };
-class cTab_android_btnPower: cTab_RscButtonInv
+class cTab885_android_btnPower: cTab885_RscButtonInv
 {
 	x="(1583) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	y="(1407) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 	w="(107) / 2048  *  (safezoneW * 0.8)";
 	h="(48) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_notificationLight
+class cTab885_android_notificationLight
 {
 	x="(360) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	y="(834) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 	w="(35) / 2048  *  (safezoneW * 0.8)";
 	h="(35) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_header: cTab_RscPicture
+class cTab885_android_header: cTab885_RscPicture
 {
 	idc=1;
 	text="#(argb,8,8,3)color(0,0,0,1)";
@@ -2986,56 +2986,56 @@ class cTab_android_header: cTab_RscPicture
 	w="((1098)) / 2048  *  (safezoneW * 0.8)";
 	h="((60)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_on_screen_battery: cTab_RscPicture
+class cTab885_android_on_screen_battery: cTab885_RscPicture
 {
 	idc=2;
-	text="\cTab\img\icon_battery_ca.paa";
+	text="\cTab885\img\icon_battery_ca.paa";
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (1 - 1))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	y="((713) + ((60) - (42)) / 2) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 	w="((42)) / 2048  *  (safezoneW * 0.8)";
 	h="((42)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 	colorText[]={1,1,1,1};
 };
-class cTab_android_on_screen_time: cTab_RscText_Android
+class cTab885_android_on_screen_time: cTab885_RscText_Android
 {
 	idc=2613;
 	style=2;
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (3 - 1))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	y="((713) + ((60) - (38)) / 2) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 };
-class cTab_android_on_screen_signalStrength: cTab_android_on_screen_battery
+class cTab885_android_on_screen_signalStrength: cTab885_android_on_screen_battery
 {
 	idc=3;
-	text="\cTab\img\icon_signalStrength_ca.paa";
+	text="\cTab885\img\icon_signalStrength_ca.paa";
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (5 - 1)) + (((1098) - (20) * 6) / 5) - (42) * 2) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_android_on_screen_satellite: cTab_android_on_screen_battery
+class cTab885_android_on_screen_satellite: cTab885_android_on_screen_battery
 {
 	idc=4;
 	text="\a3\ui_f\data\map\Diary\signal_ca.paa";
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (5 - 1)) + (((1098) - (20) * 6) / 5) - (42)) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_android_on_screen_dirDegree: cTab_android_on_screen_time
+class cTab885_android_on_screen_dirDegree: cTab885_android_on_screen_time
 {
 	idc=2615;
 	style=0;
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (2 - 1))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 };
-class cTab_android_on_screen_grid: cTab_android_on_screen_dirDegree
+class cTab885_android_on_screen_grid: cTab885_android_on_screen_dirDegree
 {
 	idc=2612;
 	style=1;
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (4 - 1))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 };
-class cTab_android_on_screen_dirOctant: cTab_android_on_screen_dirDegree
+class cTab885_android_on_screen_dirOctant: cTab885_android_on_screen_dirDegree
 {
 	idc=2616;
 	style=1;
 	x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (1 - 1))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 };
-class cTab_android_on_screen_hookGrid: cTab_RscText_Android
+class cTab885_android_on_screen_hookGrid: cTab885_RscText_Android
 {
 	idc=2617;
 	style=2;
@@ -3044,22 +3044,22 @@ class cTab_android_on_screen_hookGrid: cTab_RscText_Android
 	colorText[]={1,1,1,0.5};
 	colorBackground[]={0,0,0,0.25};
 };
-class cTab_android_on_screen_hookElevation: cTab_android_on_screen_hookGrid
+class cTab885_android_on_screen_hookElevation: cTab885_android_on_screen_hookGrid
 {
 	idc=2620;
 	y="((-(0) + (713) + (626)) - (20) - ((60) - (20)) * 3) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 };
-class cTab_android_on_screen_hookDst: cTab_android_on_screen_hookGrid
+class cTab885_android_on_screen_hookDst: cTab885_android_on_screen_hookGrid
 {
 	idc=2619;
 	y="((-(0) + (713) + (626)) - (20) - ((60) - (20)) * 2) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 };
-class cTab_android_on_screen_hookDir: cTab_android_on_screen_hookGrid
+class cTab885_android_on_screen_hookDir: cTab885_android_on_screen_hookGrid
 {
 	idc=2618;
 	y="((-(0) + (713) + (626)) - (20) - ((60) - (20))) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 };
-class cTab_android_loadingtxt: cTab_RscText_Android
+class cTab885_android_loadingtxt: cTab885_RscText_Android
 {
 	idc=1000;
 	style=2;
@@ -3070,7 +3070,7 @@ class cTab_android_loadingtxt: cTab_RscText_Android
 	h="(((626) - (60) - (0))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 	colorBackground[]={0.2,0.43099999,0.64700001,1};
 };
-class cTab_android_windowsBG: cTab_RscPicture
+class cTab885_android_windowsBG: cTab885_RscPicture
 {
 	idc=1210;
 	text="#(argb,8,8,3)color(0.2,0.431,0.647,1)";
@@ -3079,7 +3079,7 @@ class cTab_android_windowsBG: cTab_RscPicture
 	w="((1098)) / 2048  *  (safezoneW * 0.8)";
 	h="((626)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_movingHandle_T: cTab_RscText_Android
+class cTab885_android_movingHandle_T: cTab885_RscText_Android
 {
 	idc=5;
 	moving=1;
@@ -3089,26 +3089,26 @@ class cTab_android_movingHandle_T: cTab_RscText_Android
 	w="(2048 ) / 2048  *  (safezoneW * 0.8)";
 	h="((713)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_movingHandle_B: cTab_android_movingHandle_T
+class cTab885_android_movingHandle_B: cTab885_android_movingHandle_T
 {
 	idc=6;
 	y="((713) + (626)) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 	h="(2048  - ((713) + (626))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_movingHandle_L: cTab_android_movingHandle_T
+class cTab885_android_movingHandle_L: cTab885_android_movingHandle_T
 {
 	idc=7;
 	y="((713)) / 2048  *  ( (safezoneW * 0.8) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW * 0.8) * 4/3)) / 2)";
 	w="((452)) / 2048  *  (safezoneW * 0.8)";
 	h="((626)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 };
-class cTab_android_movingHandle_R: cTab_android_movingHandle_L
+class cTab885_android_movingHandle_R: cTab885_android_movingHandle_L
 {
 	idc=8;
 	x="((452) + (1098)) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
 	w="(2048  - ((452) + (1098))) / 2048  *  (safezoneW * 0.8)";
 };
-class cTab_android_brightness: cTab_RscText_Android
+class cTab885_android_brightness: cTab885_RscText_Android
 {
 	idc=1005;
 	x="((452)) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
@@ -3117,7 +3117,7 @@ class cTab_android_brightness: cTab_RscText_Android
 	h="((626)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 	colorBackground[]={0,0,0,0};
 };
-class cTab_android_notification: cTab_RscText_Android
+class cTab885_android_notification: cTab885_RscText_Android
 {
 	idc=1620;
 	x="(((452)) + (((1098)) * 0.2) / 2) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
@@ -3125,24 +3125,24 @@ class cTab_android_notification: cTab_RscText_Android
 	w="(((1098)) * 0.8) / 2048  *  (safezoneW * 0.8)";
 	colorBackground[]={0,0,0,1};
 };
-class cTab_Android_dlg
+class cTab885_Android_dlg
 {
 	idd=177382;
 	movingEnable="true";
-	onLoad="_this call cTab_fnc_onIfOpen;";
-	onUnload="[] call cTab_fnc_onIfclose;";
-	onKeyDown="_this call cTab_fnc_onIfKeyDown;";
+	onLoad="_this call cTab885_fnc_onIfOpen;";
+	onUnload="[] call cTab885_fnc_onIfclose;";
+	onKeyDown="_this call cTab885_fnc_onIfKeyDown;";
 	objects[]={};
 	class controlsBackground
 	{
-		class windowsBG: cTab_android_windowsBG
+		class windowsBG: cTab885_android_windowsBG
 		{
 		};
-		class screen: cTab_android_RscMapControl
+		class screen: cTab885_android_RscMapControl
 		{
-			onDraw="nop = _this call cTabOnDrawbftAndroid;";
-			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab\shared\cTab_markerMenu_load.sqf';";
-			onMouseMoving="cTabCursorOnMap = _this select 3;cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
+			onDraw="nop = _this call cTab885OnDrawbftAndroid;";
+			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab885\shared\cTab885_markerMenu_load.sqf';";
+			onMouseMoving="cTab885CursorOnMap = _this select 3;cTab885MapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 		};
 		class screenTopo: screen
 		{
@@ -3152,43 +3152,43 @@ class cTab_Android_dlg
 	};
 	class controls
 	{
-		class header: cTab_android_header
+		class header: cTab885_android_header
 		{
 		};
-		class battery: cTab_android_on_screen_battery
+		class battery: cTab885_android_on_screen_battery
 		{
 		};
-		class time: cTab_android_on_screen_time
+		class time: cTab885_android_on_screen_time
 		{
 		};
-		class signalStrength: cTab_android_on_screen_signalStrength
+		class signalStrength: cTab885_android_on_screen_signalStrength
 		{
 		};
-		class satellite: cTab_android_on_screen_satellite
+		class satellite: cTab885_android_on_screen_satellite
 		{
 		};
-		class dirDegree: cTab_android_on_screen_dirDegree
+		class dirDegree: cTab885_android_on_screen_dirDegree
 		{
 		};
-		class grid: cTab_android_on_screen_grid
+		class grid: cTab885_android_on_screen_grid
 		{
 		};
-		class dirOctant: cTab_android_on_screen_dirOctant
+		class dirOctant: cTab885_android_on_screen_dirOctant
 		{
 		};
-		class hookGrid: cTab_android_on_screen_hookGrid
+		class hookGrid: cTab885_android_on_screen_hookGrid
 		{
 		};
-		class hookElevation: cTab_android_on_screen_hookElevation
+		class hookElevation: cTab885_android_on_screen_hookElevation
 		{
 		};
-		class hookDst: cTab_android_on_screen_hookDst
+		class hookDst: cTab885_android_on_screen_hookDst
 		{
 		};
-		class hookDir: cTab_android_on_screen_hookDir
+		class hookDir: cTab885_android_on_screen_hookDir
 		{
 		};
-		class menuContainer: cTab_RscControlsGroup
+		class menuContainer: cTab885_RscControlsGroup
 		{
 			idc=4660;
 			x="((((452)) + ((1098)) - (((1098)) / 4))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
@@ -3206,7 +3206,7 @@ class cTab_Android_dlg
 			};
 			class controls
 			{
-				class menuBackground: cTab_IGUIBack
+				class menuBackground: cTab885_IGUIBack
 				{
 					idc=9;
 					x=0;
@@ -3214,7 +3214,7 @@ class cTab_Android_dlg
 					w="((((1098)) / 4)) / 2048  *  (safezoneW * 0.8)";
 					h="((((626) - (60) - (0)))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 				};
-				class btnTextonoff: cTab_RscButton
+				class btnTextonoff: cTab885_RscButton
 				{
 					idc=10;
 					text="Text On/Off";
@@ -3224,7 +3224,7 @@ class cTab_Android_dlg
 					w="(((((1098)) / 4) - (((((1098)) / 4) * 0.05) * 2))) / 2048  *  (safezoneW * 0.8)";
 					h="((((((626) - (60) - (0))) - ((((626) - (60) - (0))) * 0.05) * 8) / 7)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 					tooltip="Toggle Text on/off";
-					action="['cTab_Android_dlg'] call cTab_fnc_iconText_toggle;";
+					action="['cTab885_Android_dlg'] call cTab885_fnc_iconText_toggle;";
 				};
 				class btnIcnSizeup: btnTextonoff
 				{
@@ -3232,7 +3232,7 @@ class cTab_Android_dlg
 					text="Icon Size +";
 					y="(((((((713) + (60))) + ((((626) - (60) - (0))) * 0.05) + ((((((626) - (60) - (0))) - ((((626) - (60) - (0))) * 0.05) * 8) / 7) + ((((626) - (60) - (0))) * 0.05)) * (2 - 1))) - (((713) + (60)))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					tooltip="Increase Icon/Text Size";
-					action="call cTab_fnc_txt_size_inc;";
+					action="call cTab885_fnc_txt_size_inc;";
 				};
 				class btnIconSizedwn: btnTextonoff
 				{
@@ -3240,7 +3240,7 @@ class cTab_Android_dlg
 					text="Icon Size -";
 					y="(((((((713) + (60))) + ((((626) - (60) - (0))) * 0.05) + ((((((626) - (60) - (0))) - ((((626) - (60) - (0))) * 0.05) * 8) / 7) + ((((626) - (60) - (0))) * 0.05)) * (3 - 1))) - (((713) + (60)))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					tooltip="Decrease Icon/Text Size";
-					action="call cTab_fnc_txt_size_dec;";
+					action="call cTab885_fnc_txt_size_dec;";
 				};
 				class btnF5: btnTextonoff
 				{
@@ -3248,7 +3248,7 @@ class cTab_Android_dlg
 					y="(((((((713) + (60))) + ((((626) - (60) - (0))) * 0.05) + ((((((626) - (60) - (0))) - ((((626) - (60) - (0))) * 0.05) * 8) / 7) + ((((626) - (60) - (0))) * 0.05)) * (7 - 1))) - (((713) + (60)))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					text="Map Tools";
 					tooltip="Toggle Map Tools (F5)";
-					action="['cTab_Android_dlg'] call cTab_fnc_toggleMapTools;";
+					action="['cTab885_Android_dlg'] call cTab885_fnc_toggleMapTools;";
 				};
 				class btnF6: btnTextonoff
 				{
@@ -3256,19 +3256,19 @@ class cTab_Android_dlg
 					y="(((((((713) + (60))) + ((((626) - (60) - (0))) * 0.05) + ((((((626) - (60) - (0))) - ((((626) - (60) - (0))) * 0.05) * 8) / 7) + ((((626) - (60) - (0))) * 0.05)) * (5 - 1))) - (((713) + (60)))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					text="Map Textures";
 					tooltip="Toggle Map Textures (F6)";
-					action="['cTab_Android_dlg'] call cTab_fnc_mapType_toggle;";
+					action="['cTab885_Android_dlg'] call cTab885_fnc_mapType_toggle;";
 				};
 				class btnF7: btnTextonoff
 				{
 					idc=15;
 					y="(((((((713) + (60))) + ((((626) - (60) - (0))) * 0.05) + ((((((626) - (60) - (0))) - ((((626) - (60) - (0))) * 0.05) * 8) / 7) + ((((626) - (60) - (0))) * 0.05)) * (6 - 1))) - (((713) + (60)))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					text="Center Map";
-					action="['cTab_Android_dlg'] call cTab_fnc_centerMapOnPlayerPosition;";
+					action="['cTab885_Android_dlg'] call cTab885_fnc_centerMapOnPlayerPosition;";
 					tooltip="Center Map On Current Position (F7)";
 				};
 			};
 		};
-		class MESSAGE: cTab_RscControlsGroup
+		class MESSAGE: cTab885_RscControlsGroup
 		{
 			idc=4650;
 			x="(((452))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
@@ -3286,7 +3286,7 @@ class cTab_Android_dlg
 			};
 			class controls
 			{
-				class msgListbox: cTab_RscListBox
+				class msgListbox: cTab885_RscListBox
 				{
 					idc=15000;
 					style=32;
@@ -3295,9 +3295,9 @@ class cTab_Android_dlg
 					y="((((((713) + (60) + (10)) + (20))) - ((713) + (60))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					w="(((((1098) - (20) * 2) - (10) * 3) / 3)) / 2048  *  (safezoneW * 0.8)";
 					h="((((626) - (60) - (10) * 2) - (10) * 3 - (20) - (60) * 2)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					onLBSelChanged="_this call cTab_msg_get_mailTxt;";
+					onLBSelChanged="_this call cTab885_msg_get_mailTxt;";
 				};
-				class msgframe: cTab_RscFrame
+				class msgframe: cTab885_RscFrame
 				{
 					idc=16;
 					text="Read Message";
@@ -3306,7 +3306,7 @@ class cTab_Android_dlg
 					w="(((1098) - (20) * 2)) / 2048  *  (safezoneW * 0.8)";
 					h="(((626) - (60) - (10) * 2)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 				};
-				class msgTxt: cTab_RscEdit
+				class msgTxt: cTab885_RscEdit
 				{
 					idc=18510;
 					htmlControl="true";
@@ -3320,7 +3320,7 @@ class cTab_Android_dlg
 					h="((((626) - (60) - (10) * 2) - (20) -(10))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 					canModify=0;
 				};
-				class deletebtn: cTab_RscButton
+				class deletebtn: cTab885_RscButton
 				{
 					idc=16120;
 					text="Delete";
@@ -3329,9 +3329,9 @@ class cTab_Android_dlg
 					y="(((((((((713) + (60) + (10))) + (20)) + ((((626) - (60) - (10) * 2) - (10) * 3 - (20) - (60) * 2)) + (10)))) - ((713) + (60))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					w="((((((1098) - (20) * 2) - (10) * 3) / 3))) / 2048  *  (safezoneW * 0.8)";
 					h="((60)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="['cTab_Android_dlg'] call cTab_fnc_onMsgBtnDelete;";
+					action="['cTab885_Android_dlg'] call cTab885_fnc_onMsgBtnDelete;";
 				};
-				class toCompose: cTab_RscButton
+				class toCompose: cTab885_RscButton
 				{
 					idc=17;
 					text="Compose >>";
@@ -3340,11 +3340,11 @@ class cTab_Android_dlg
 					y="(((((((((713) + (60) + (10))) + (20)) + ((((626) - (60) - (10) * 2) - (10) * 3 - (20) - (60) * 2)) + (10)) + (10) + (60))) - ((713) + (60))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					w="((((((1098) - (20) * 2) - (10) * 3) / 3))) / 2048  *  (safezoneW * 0.8)";
 					h="((60)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="['cTab_Android_dlg',[['mode','COMPOSE']]] call cTab_fnc_setSettings;";
+					action="['cTab885_Android_dlg',[['mode','COMPOSE']]] call cTab885_fnc_setSettings;";
 				};
 			};
 		};
-		class COMPOSE: cTab_RscControlsGroup
+		class COMPOSE: cTab885_RscControlsGroup
 		{
 			idc=4655;
 			x="(((452))) / 2048  *  (safezoneW * 0.8) +  (safezoneX + (safezoneW -  (safezoneW * 0.8)) / 2)";
@@ -3362,7 +3362,7 @@ class cTab_Android_dlg
 			};
 			class controls
 			{
-				class composeFrame: cTab_RscFrame
+				class composeFrame: cTab885_RscFrame
 				{
 					idc=18;
 					text="Compose Message";
@@ -3371,7 +3371,7 @@ class cTab_Android_dlg
 					w="((((1098) - (20) * 2))) / 2048  *  (safezoneW * 0.8)";
 					h="((((626) - (60) - (10) * 2))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 				};
-				class playerlistbox: cTab_RscListBox
+				class playerlistbox: cTab885_RscListBox
 				{
 					idc=15010;
 					style=32;
@@ -3381,7 +3381,7 @@ class cTab_Android_dlg
 					w="((((((1098) - (20) * 2) - (10) * 3) / 3))) / 2048  *  (safezoneW * 0.8)";
 					h="(((((626) - (60) - (10) * 2) - (10) * 3 - (20) - (60) * 2))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 				};
-				class sendbtn: cTab_RscButton
+				class sendbtn: cTab885_RscButton
 				{
 					idc=16130;
 					text="Send";
@@ -3389,9 +3389,9 @@ class cTab_Android_dlg
 					y="((((((((713) + (60) + (10))) + (20)) + ((((626) - (60) - (10) * 2) - (10) * 3 - (20) - (60) * 2)) + (10))) - ((713) + (60))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					w="((((((1098) - (20) * 2) - (10) * 3) / 3))) / 2048  *  (safezoneW * 0.8)";
 					h="((60)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="call cTab_msg_Send;";
+					action="call cTab885_msg_Send;";
 				};
-				class edittxtbox: cTab_RscEdit
+				class edittxtbox: cTab885_RscEdit
 				{
 					idc=14000;
 					htmlControl="true";
@@ -3404,7 +3404,7 @@ class cTab_Android_dlg
 					w="(((((((1098) - (20) * 2) - (10) * 3) / 3) * 2))) / 2048  *  (safezoneW * 0.8)";
 					h="(((((626) - (60) - (10) * 2) - (20) -(10)))) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
 				};
-				class toRead: cTab_RscButton
+				class toRead: cTab885_RscButton
 				{
 					idc=19;
 					text="Read >>";
@@ -3413,20 +3413,20 @@ class cTab_Android_dlg
 					y="(((((((((713) + (60) + (10))) + (20)) + ((((626) - (60) - (10) * 2) - (10) * 3 - (20) - (60) * 2)) + (10)) + (10) + (60))) - ((713) + (60))) / 2048  *  ( (safezoneW * 0.8) * 4/3))";
 					w="((((((1098) - (20) * 2) - (10) * 3) / 3))) / 2048  *  (safezoneW * 0.8)";
 					h="((60)) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="['cTab_Android_dlg',[['mode','MESSAGE']]] call cTab_fnc_setSettings;";
+					action="['cTab885_Android_dlg',[['mode','MESSAGE']]] call cTab885_fnc_setSettings;";
 				};
 			};
 		};
-		class notification: cTab_android_notification
+		class notification: cTab885_android_notification
 		{
 		};
-		class loadingtxt: cTab_android_loadingtxt
+		class loadingtxt: cTab885_android_loadingtxt
 		{
 		};
-		class brightness: cTab_android_brightness
+		class brightness: cTab885_android_brightness
 		{
 		};
-		class MainSubmenu: cTab_RscControlsGroup
+		class MainSubmenu: cTab885_RscControlsGroup
 		{
 			idc=3300;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -3435,7 +3435,7 @@ class cTab_Android_dlg
 			h="(4 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class mainbg: cTab_IGUIBack
+				class mainbg: cTab885_IGUIBack
 				{
 					idc=2200;
 					x=0;
@@ -3443,7 +3443,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(4 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class op4btn: cTab_MenuItem
+				class op4btn: cTab885_MenuItem
 				{
 					idc=2000;
 					text="Enemy SALUTE";
@@ -3452,9 +3452,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[11] call cTab_fnc_userMenuSelect;";
+					action="[11] call cTab885_fnc_userMenuSelect;";
 				};
-				class medbtn: cTab_MenuItem
+				class medbtn: cTab885_MenuItem
 				{
 					idc=2001;
 					text="Medical";
@@ -3463,9 +3463,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[21] call cTab_fnc_userMenuSelect;";
+					action="[21] call cTab885_fnc_userMenuSelect;";
 				};
-				class genbtn: cTab_MenuItem
+				class genbtn: cTab885_MenuItem
 				{
 					idc=2002;
 					text="General";
@@ -3474,9 +3474,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[31] call cTab_fnc_userMenuSelect;";
+					action="[31] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -3485,11 +3485,11 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub1: cTab_RscControlsGroup
+		class EnemySub1: cTab885_RscControlsGroup
 		{
 			idc=3301;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -3498,7 +3498,7 @@ class cTab_Android_dlg
 			h="(8 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2201: cTab_IGUIBack
+				class IGUIBack_2201: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -3506,7 +3506,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(8 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class infbtn: cTab_MenuItem
+				class infbtn: cTab885_MenuItem
 				{
 					idc=2003;
 					text="Infantry";
@@ -3515,9 +3515,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,0];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,0];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class mecinfbtn: cTab_MenuItem
+				class mecinfbtn: cTab885_MenuItem
 				{
 					idc=2004;
 					text="Mechanized Inf";
@@ -3527,9 +3527,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,1];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,1];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class motrinfbtn: cTab_MenuItem
+				class motrinfbtn: cTab885_MenuItem
 				{
 					idc=2032;
 					text="Motorized Inf";
@@ -3539,9 +3539,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,2];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,2];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class amrbtn: cTab_MenuItem
+				class amrbtn: cTab885_MenuItem
 				{
 					idc=2005;
 					text="Armor";
@@ -3550,9 +3550,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,3];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,3];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class helibtn: cTab_MenuItem
+				class helibtn: cTab885_MenuItem
 				{
 					idc=2006;
 					text="Helicopter";
@@ -3561,9 +3561,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,4];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,4];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class plnbtn: cTab_MenuItem
+				class plnbtn: cTab885_MenuItem
 				{
 					idc=2007;
 					text="Plane";
@@ -3572,9 +3572,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,5];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,5];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class uknbtn: cTab_MenuItem
+				class uknbtn: cTab885_MenuItem
 				{
 					idc=2008;
 					text="Unknown";
@@ -3583,9 +3583,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,6];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,6];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -3594,11 +3594,11 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub2: cTab_RscControlsGroup
+		class EnemySub2: cTab885_RscControlsGroup
 		{
 			idc=3303;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -3607,7 +3607,7 @@ class cTab_Android_dlg
 			h="(6 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -3615,7 +3615,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(6 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class ftbtn: cTab_MenuItem
+				class ftbtn: cTab885_MenuItem
 				{
 					idc=2009;
 					text="Singular";
@@ -3624,9 +3624,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[14] call cTab_fnc_userMenuSelect;";
+					action="[14] call cTab885_fnc_userMenuSelect;";
 				};
-				class patbtn: cTab_MenuItem
+				class patbtn: cTab885_MenuItem
 				{
 					idc=2010;
 					text="Patrol";
@@ -3635,9 +3635,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [2,1];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,1];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sqdbtn: cTab_MenuItem
+				class sqdbtn: cTab885_MenuItem
 				{
 					idc=2011;
 					text="Squad";
@@ -3646,9 +3646,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [2,2];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,2];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sctbtn: cTab_MenuItem
+				class sctbtn: cTab885_MenuItem
 				{
 					idc=2012;
 					text="Section";
@@ -3657,9 +3657,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [2,3];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,3];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class pltnbtn: cTab_MenuItem
+				class pltnbtn: cTab885_MenuItem
 				{
 					idc=2013;
 					text="Platoon";
@@ -3668,9 +3668,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [2,4];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,4];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -3679,11 +3679,11 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub3: cTab_RscControlsGroup
+		class EnemySub3: cTab885_RscControlsGroup
 		{
 			idc=3304;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -3692,7 +3692,7 @@ class cTab_Android_dlg
 			h="(10 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2203: cTab_IGUIBack
+				class IGUIBack_2203: cTab885_IGUIBack
 				{
 					idc=2203;
 					x=0;
@@ -3700,7 +3700,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(10 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class stnbtn: cTab_MenuItem
+				class stnbtn: cTab885_MenuItem
 				{
 					idc=2029;
 					text="Stationary";
@@ -3709,9 +3709,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[1] call cTab_fnc_userMenuSelect;";
+					action="[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nthbtn: cTab_MenuItem
+				class nthbtn: cTab885_MenuItem
 				{
 					idc=2015;
 					text="N";
@@ -3720,9 +3720,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,1];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,1];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nebtn: cTab_MenuItem
+				class nebtn: cTab885_MenuItem
 				{
 					idc=2016;
 					text="NE";
@@ -3730,9 +3730,9 @@ class cTab_Android_dlg
 					y="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8 * (3 - 1)";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,2];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,2];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ebtn: cTab_MenuItem
+				class ebtn: cTab885_MenuItem
 				{
 					idc=2017;
 					text="E";
@@ -3741,9 +3741,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,3];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,3];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sebtn: cTab_MenuItem
+				class sebtn: cTab885_MenuItem
 				{
 					idc=2018;
 					text="SE";
@@ -3752,9 +3752,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,4];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,4];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sbtn: cTab_MenuItem
+				class sbtn: cTab885_MenuItem
 				{
 					idc=2019;
 					text="S";
@@ -3763,9 +3763,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,5];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,5];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class swbtn: cTab_MenuItem
+				class swbtn: cTab885_MenuItem
 				{
 					idc=2020;
 					text="SW";
@@ -3774,9 +3774,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,6];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,6];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class wbtn: cTab_MenuItem
+				class wbtn: cTab885_MenuItem
 				{
 					idc=2021;
 					text="W";
@@ -3785,9 +3785,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,7];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,7];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class RscText_1022: cTab_MenuItem
+				class RscText_1022: cTab885_MenuItem
 				{
 					idc=2022;
 					text="NW";
@@ -3796,9 +3796,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [3,8];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,8];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -3807,11 +3807,11 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub4: cTab_RscControlsGroup
+		class EnemySub4: cTab885_RscControlsGroup
 		{
 			idc=3307;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -3820,7 +3820,7 @@ class cTab_Android_dlg
 			h="(8 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -3828,7 +3828,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(8 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class rifle_btn: cTab_MenuItem
+				class rifle_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Rifle";
@@ -3837,9 +3837,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,7];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,7];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class lmg_btn: cTab_MenuItem
+				class lmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="MG";
@@ -3848,9 +3848,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,8];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,8];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class at_btn: cTab_MenuItem
+				class at_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="AT";
@@ -3859,9 +3859,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,9];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,9];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmg_btn: cTab_MenuItem
+				class mmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static MG";
@@ -3870,9 +3870,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,10];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,10];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mat_btn: cTab_MenuItem
+				class mat_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AT";
@@ -3881,9 +3881,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,11];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,11];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class aa_btn: cTab_MenuItem
+				class aa_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AA";
@@ -3892,9 +3892,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,13];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,13];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmortar_btn: cTab_MenuItem
+				class mmortar_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Mortar";
@@ -3903,9 +3903,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,12];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,12];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -3914,11 +3914,11 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class CasulSub1: cTab_RscControlsGroup
+		class CasulSub1: cTab885_RscControlsGroup
 		{
 			idc=3305;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -3927,7 +3927,7 @@ class cTab_Android_dlg
 			h="(5 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2204: cTab_IGUIBack
+				class IGUIBack_2204: cTab885_IGUIBack
 				{
 					idc=2204;
 					x=0;
@@ -3935,7 +3935,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(5 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class casltybtn: cTab_MenuItem
+				class casltybtn: cTab885_MenuItem
 				{
 					idc=2024;
 					text="Casualty";
@@ -3944,9 +3944,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,20];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,20];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ccpbtn: cTab_MenuItem
+				class ccpbtn: cTab885_MenuItem
 				{
 					idc=2025;
 					text="CCP";
@@ -3956,9 +3956,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,21];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,21];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class basbtn: cTab_MenuItem
+				class basbtn: cTab885_MenuItem
 				{
 					idc=2026;
 					text="BAS";
@@ -3968,9 +3968,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,22];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,22];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class mcibtn: cTab_MenuItem
+				class mcibtn: cTab885_MenuItem
 				{
 					idc=2031;
 					text="MCI";
@@ -3980,9 +3980,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,23];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,23];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -3991,11 +3991,11 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class GenSub1: cTab_RscControlsGroup
+		class GenSub1: cTab885_RscControlsGroup
 		{
 			idc=3306;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4004,7 +4004,7 @@ class cTab_Android_dlg
 			h="(3 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2205: cTab_IGUIBack
+				class IGUIBack_2205: cTab885_IGUIBack
 				{
 					idc=2205;
 					x=0;
@@ -4012,7 +4012,7 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(3 + 0.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 				};
-				class hqbtn: cTab_MenuItem
+				class hqbtn: cTab885_MenuItem
 				{
 					idc=2027;
 					text="HQ";
@@ -4022,9 +4022,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,30];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,30];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class lzbtn: cTab_MenuItem
+				class lzbtn: cTab885_MenuItem
 				{
 					idc=2028;
 					text="LZ";
@@ -4034,9 +4034,9 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="cTabUserSelIcon set [1,31];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,31];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4045,46 +4045,46 @@ class cTab_Android_dlg
 					w="(12  + 1.5) * (27) / 2048  *  ( (safezoneW * 0.8) * 4/3) * 3/4 * 0.5";
 					h="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3) / 0.8";
 					sizeEx="(27) / 2048  *  ( (safezoneW * 0.8) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class background: cTab_android_background
+		class background: cTab885_android_background
 		{
 		};
-		class movingHandle_T: cTab_android_movingHandle_T
+		class movingHandle_T: cTab885_android_movingHandle_T
 		{
 		};
-		class movingHandle_B: cTab_android_movingHandle_B
+		class movingHandle_B: cTab885_android_movingHandle_B
 		{
 		};
-		class movingHandle_L: cTab_android_movingHandle_L
+		class movingHandle_L: cTab885_android_movingHandle_L
 		{
 		};
-		class movingHandle_R: cTab_android_movingHandle_R
+		class movingHandle_R: cTab885_android_movingHandle_R
 		{
 		};
-		class btnMenu: cTab_android_btnMenu
+		class btnMenu: cTab885_android_btnMenu
 		{
 			idc=1607;
-			action="['cTab_Android_dlg'] call cTab_fnc_showMenu_toggle;";
+			action="['cTab885_Android_dlg'] call cTab885_fnc_showMenu_toggle;";
 			tooltip="Map Options";
 		};
-		class btnPower: cTab_android_btnPower
+		class btnPower: cTab885_android_btnPower
 		{
 			idc=1608;
 			action="closeDialog 0;";
 			tooltip="Close Interface";
 		};
-		class btnHome: cTab_android_btnHome
+		class btnHome: cTab885_android_btnHome
 		{
 			idc=1600;
-			action="['cTab_Android_dlg'] call cTab_fnc_mode_toggle;";
+			action="['cTab885_Android_dlg'] call cTab885_fnc_mode_toggle;";
 			tooltip="Toggle Map (F1) / Messages (F4)";
 		};
 	};
 };
-class cTab_RscText_FBCB2: cTab_RscText
+class cTab885_RscText_FBCB2: cTab885_RscText
 {
 	style=2;
 	w="(((((810)) - (15) * 6) / 5)) / 2048  *  (safezoneW)";
@@ -4095,16 +4095,16 @@ class cTab_RscText_FBCB2: cTab_RscText
 	colorBackground[]={0,0,0,0};
 	shadow=0;
 };
-class cTab_FBCB2_background: cTab_RscPicture
+class cTab885_FBCB2_background: cTab885_RscPicture
 {
 	idc=1200;
-	text="\cTab\img\FBCB2.paa";
+	text="\cTab885\img\FBCB2.paa";
 	x="(safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	y="(safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 	w="(safezoneW)";
 	h="( (safezoneW) * 4/3)";
 };
-class cTab_FBCB2_header: cTab_RscPicture
+class cTab885_FBCB2_header: cTab885_RscPicture
 {
 	idc=1;
 	text="#(argb,8,8,3)color(0,0,0,1)";
@@ -4113,134 +4113,134 @@ class cTab_FBCB2_header: cTab_RscPicture
 	w="((810)) / 2048  *  (safezoneW)";
 	h="((44)) / 2048  *  ( (safezoneW) * 4/3)";
 };
-class cTab_FBCB2_on_screen_battery: cTab_RscPicture
+class cTab885_FBCB2_on_screen_battery: cTab885_RscPicture
 {
 	idc=2;
-	text="\cTab\img\icon_battery_ca.paa";
+	text="\cTab885\img\icon_battery_ca.paa";
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (1 - 1))) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	y="((608) + ((44) - (28.5)) / 2) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 	w="((28.5)) / 2048  *  (safezoneW)";
 	h="((28.5)) / 2048  *  ( (safezoneW) * 4/3)";
 	colorText[]={1,1,1,1};
 };
-class cTab_FBCB2_on_screen_time: cTab_RscText_FBCB2
+class cTab885_FBCB2_on_screen_time: cTab885_RscText_FBCB2
 {
 	idc=2613;
 	style=2;
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (3 - 1))) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	y="((608) + ((44) - (24)) / 2) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_on_screen_signalStrength: cTab_FBCB2_on_screen_battery
+class cTab885_FBCB2_on_screen_signalStrength: cTab885_FBCB2_on_screen_battery
 {
 	idc=3;
-	text="\cTab\img\icon_signalStrength_ca.paa";
+	text="\cTab885\img\icon_signalStrength_ca.paa";
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (5 - 1)) + ((((810)) - (15) * 6) / 5) - (28.5) * 2) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_FBCB2_on_screen_satellite: cTab_FBCB2_on_screen_battery
+class cTab885_FBCB2_on_screen_satellite: cTab885_FBCB2_on_screen_battery
 {
 	idc=4;
 	text="\a3\ui_f\data\map\Diary\signal_ca.paa";
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (5 - 1)) + ((((810)) - (15) * 6) / 5) - (28.5)) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_FBCB2_on_screen_dirDegree: cTab_FBCB2_on_screen_time
+class cTab885_FBCB2_on_screen_dirDegree: cTab885_FBCB2_on_screen_time
 {
 	idc=2615;
 	style=0;
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (2 - 1))) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_on_screen_grid: cTab_FBCB2_on_screen_dirDegree
+class cTab885_FBCB2_on_screen_grid: cTab885_FBCB2_on_screen_dirDegree
 {
 	idc=2612;
 	style=1;
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (4 - 1))) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_on_screen_dirOctant: cTab_FBCB2_on_screen_dirDegree
+class cTab885_FBCB2_on_screen_dirOctant: cTab885_FBCB2_on_screen_dirDegree
 {
 	idc=2616;
 	style=1;
 	x="((((15) + ((685))) + ((15) + ((((810)) - (15) * 6) / 5)) * (1 - 1))) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF1: cTab_RscButtonInv
+class cTab885_FBCB2_btnF1: cTab885_RscButtonInv
 {
 	x="(762) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	y="(1452) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 	w="(70) / 2048  *  (safezoneW)";
 	h="(40) / 2048  *  ( (safezoneW) * 4/3)";
 };
-class cTab_FBCB2_btnF2: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF2: cTab885_FBCB2_btnF1
 {
 	x="(846) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF3: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF3: cTab885_FBCB2_btnF1
 {
 	x="(929) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF4: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF4: cTab885_FBCB2_btnF1
 {
 	x="(1013) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF5: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF5: cTab885_FBCB2_btnF1
 {
 	x="(1097) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF6: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF6: cTab885_FBCB2_btnF1
 {
 	x="(1180) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF7: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF7: cTab885_FBCB2_btnF1
 {
 	x="(1264) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnF8: cTab_FBCB2_btnF1
+class cTab885_FBCB2_btnF8: cTab885_FBCB2_btnF1
 {
 	x="(1349) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 };
-class cTab_FBCB2_btnPWR: cTab_RscButtonInv
+class cTab885_FBCB2_btnPWR: cTab885_RscButtonInv
 {
 	x="(592) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
 	y="(603) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 	w="(40) / 2048  *  (safezoneW)";
 	h="(70) / 2048  *  ( (safezoneW) * 4/3)";
 };
-class cTab_FBCB2_btnBRTplus: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnBRTplus: cTab885_FBCB2_btnPWR
 {
 	y="(680) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnBRTminus: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnBRTminus: cTab885_FBCB2_btnPWR
 {
 	y="(759) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnBLKOUT: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnBLKOUT: cTab885_FBCB2_btnPWR
 {
 	y="(839) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnESC: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnESC: cTab885_FBCB2_btnPWR
 {
 	y="(918) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnRight: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnRight: cTab885_FBCB2_btnPWR
 {
 	y="(998) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnUp: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnUp: cTab885_FBCB2_btnPWR
 {
 	y="(1079) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnDown: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnDown: cTab885_FBCB2_btnPWR
 {
 	y="(1161) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnENT: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnENT: cTab885_FBCB2_btnPWR
 {
 	y="(1241) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_btnFCN: cTab_FBCB2_btnPWR
+class cTab885_FBCB2_btnFCN: cTab885_FBCB2_btnPWR
 {
 	y="(1322) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_on_screen_hookGrid: cTab_RscText_FBCB2
+class cTab885_FBCB2_on_screen_hookGrid: cTab885_RscText_FBCB2
 {
 	idc=2617;
 	style=2;
@@ -4249,22 +4249,22 @@ class cTab_FBCB2_on_screen_hookGrid: cTab_RscText_FBCB2
 	colorText[]={1,1,1,0.5};
 	colorBackground[]={0,0,0,0.25};
 };
-class cTab_FBCB2_on_screen_hookElevation: cTab_FBCB2_on_screen_hookGrid
+class cTab885_FBCB2_on_screen_hookElevation: cTab885_FBCB2_on_screen_hookGrid
 {
 	idc=2620;
 	y="((-(0) + (608) + (810)) - (15) - ((44) - (15)) * 3) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_on_screen_hookDst: cTab_FBCB2_on_screen_hookGrid
+class cTab885_FBCB2_on_screen_hookDst: cTab885_FBCB2_on_screen_hookGrid
 {
 	idc=2619;
 	y="((-(0) + (608) + (810)) - (15) - ((44) - (15)) * 2) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_on_screen_hookDir: cTab_FBCB2_on_screen_hookGrid
+class cTab885_FBCB2_on_screen_hookDir: cTab885_FBCB2_on_screen_hookGrid
 {
 	idc=2618;
 	y="((-(0) + (608) + (810)) - (15) - ((44) - (15))) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 };
-class cTab_FBCB2_loadingtxt: cTab_RscText_FBCB2
+class cTab885_FBCB2_loadingtxt: cTab885_RscText_FBCB2
 {
 	idc=1000;
 	style=2;
@@ -4275,7 +4275,7 @@ class cTab_FBCB2_loadingtxt: cTab_RscText_FBCB2
 	h="(((810) - (44) - (0))) / 2048  *  ( (safezoneW) * 4/3)";
 	colorBackground[]={0,0,0,1};
 };
-class cTab_FBCB2_notification: cTab_RscText_FBCB2
+class cTab885_FBCB2_notification: cTab885_RscText_FBCB2
 {
 	idc=1620;
 	x="(((685)) + (((810)) * 0.2) / 2) / 2048  *  (safezoneW) +  (safezoneX + (safezoneW -  (safezoneW)) / 2)";
@@ -4283,21 +4283,21 @@ class cTab_FBCB2_notification: cTab_RscText_FBCB2
 	w="(((810)) * 0.8) / 2048  *  (safezoneW)";
 	colorBackground[]={0,0,0,1};
 };
-class cTab_FBCB2_dlg
+class cTab885_FBCB2_dlg
 {
 	idd=1775144;
 	movingEnable="true";
-	onLoad="_this call cTab_fnc_onIfOpen;";
-	onUnload="[] call cTab_fnc_onIfclose;";
-	onKeyDown="_this call cTab_fnc_onIfKeyDown;";
+	onLoad="_this call cTab885_fnc_onIfOpen;";
+	onUnload="[] call cTab885_fnc_onIfclose;";
+	onKeyDown="_this call cTab885_fnc_onIfKeyDown;";
 	objects[]={};
 	class controlsBackground
 	{
-		class background: cTab_FBCB2_background
+		class background: cTab885_FBCB2_background
 		{
 			moving=1;
 		};
-		class screen: cTab_RscMapControl
+		class screen: cTab885_RscMapControl
 		{
 			idc=1201;
 			text="#(argb,8,8,3)color(1,1,1,1)";
@@ -4305,9 +4305,9 @@ class cTab_FBCB2_dlg
 			y="(((608) + (44))) / 2048  *  ( (safezoneW) * 4/3) +  (safezoneY + (safezoneH -  ( (safezoneW) * 4/3)) / 2)";
 			w="(((810))) / 2048  *  (safezoneW)";
 			h="(((810) - (44) - (0))) / 2048  *  ( (safezoneW) * 4/3)";
-			onDraw="nop = _this call cTabOnDrawbftVeh;";
-			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab\shared\cTab_markerMenu_load.sqf';";
-			onMouseMoving="cTabCursorOnMap = _this select 3;cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
+			onDraw="nop = _this call cTab885OnDrawbftVeh;";
+			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab885\shared\cTab885_markerMenu_load.sqf';";
+			onMouseMoving="cTab885CursorOnMap = _this select 3;cTab885MapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 			maxSatelliteAlpha=10000;
 			alphaFadeStartScale=10;
 			alphaFadeEndScale=10;
@@ -4330,85 +4330,85 @@ class cTab_FBCB2_dlg
 	};
 	class controls
 	{
-		class header: cTab_FBCB2_header
+		class header: cTab885_FBCB2_header
 		{
 		};
-		class battery: cTab_FBCB2_on_screen_battery
+		class battery: cTab885_FBCB2_on_screen_battery
 		{
 		};
-		class time: cTab_FBCB2_on_screen_time
+		class time: cTab885_FBCB2_on_screen_time
 		{
 		};
-		class signalStrength: cTab_FBCB2_on_screen_signalStrength
+		class signalStrength: cTab885_FBCB2_on_screen_signalStrength
 		{
 		};
-		class satellite: cTab_FBCB2_on_screen_satellite
+		class satellite: cTab885_FBCB2_on_screen_satellite
 		{
 		};
-		class dirDegree: cTab_FBCB2_on_screen_dirDegree
+		class dirDegree: cTab885_FBCB2_on_screen_dirDegree
 		{
 		};
-		class grid: cTab_FBCB2_on_screen_grid
+		class grid: cTab885_FBCB2_on_screen_grid
 		{
 		};
-		class dirOctant: cTab_FBCB2_on_screen_dirOctant
+		class dirOctant: cTab885_FBCB2_on_screen_dirOctant
 		{
 		};
-		class pwrbtn: cTab_FBCB2_btnPWR
+		class pwrbtn: cTab885_FBCB2_btnPWR
 		{
 			idc=1608;
 			action="closeDialog 0;";
 			tooltip="Close Interface";
 		};
-		class btnbrtpls: cTab_FBCB2_btnBRTplus
+		class btnbrtpls: cTab885_FBCB2_btnBRTplus
 		{
 			idc=1609;
-			action="call cTab_fnc_txt_size_inc;";
+			action="call cTab885_fnc_txt_size_inc;";
 			tooltip="Increase Font";
 		};
-		class btnbrtmns: cTab_FBCB2_btnBRTminus
+		class btnbrtmns: cTab885_FBCB2_btnBRTminus
 		{
 			idc=1610;
-			action="call cTab_fnc_txt_size_dec;";
+			action="call cTab885_fnc_txt_size_dec;";
 			tooltip="Decrease Font";
 		};
-		class btnfunction: cTab_FBCB2_btnFCN
+		class btnfunction: cTab885_FBCB2_btnFCN
 		{
 			idc=1607;
-			action="['cTab_FBCB2_dlg'] call cTab_fnc_iconText_toggle;";
+			action="['cTab885_FBCB2_dlg'] call cTab885_fnc_iconText_toggle;";
 			tooltip="Toggle Text on/off";
 		};
-		class btnF5: cTab_FBCB2_btnF5
+		class btnF5: cTab885_FBCB2_btnF5
 		{
 			idc=1604;
 			tooltip="Toggle Map Tools (F5)";
-			action="['cTab_FBCB2_dlg'] call cTab_fnc_toggleMapTools;";
+			action="['cTab885_FBCB2_dlg'] call cTab885_fnc_toggleMapTools;";
 		};
-		class btnF6: cTab_FBCB2_btnF6
+		class btnF6: cTab885_FBCB2_btnF6
 		{
 			idc=1605;
 			tooltip="Toggle Map Textures";
-			action="['cTab_FBCB2_dlg'] call cTab_fnc_mapType_toggle;";
+			action="['cTab885_FBCB2_dlg'] call cTab885_fnc_mapType_toggle;";
 		};
-		class btnF7: cTab_FBCB2_btnF7
+		class btnF7: cTab885_FBCB2_btnF7
 		{
 			idc=5;
-			action="['cTab_FBCB2_dlg'] call cTab_fnc_centerMapOnPlayerPosition;";
+			action="['cTab885_FBCB2_dlg'] call cTab885_fnc_centerMapOnPlayerPosition;";
 			tooltip="Center Map On Current Position (F7)";
 		};
-		class hookGrid: cTab_FBCB2_on_screen_hookGrid
+		class hookGrid: cTab885_FBCB2_on_screen_hookGrid
 		{
 		};
-		class hookElevation: cTab_FBCB2_on_screen_hookElevation
+		class hookElevation: cTab885_FBCB2_on_screen_hookElevation
 		{
 		};
-		class hookDst: cTab_FBCB2_on_screen_hookDst
+		class hookDst: cTab885_FBCB2_on_screen_hookDst
 		{
 		};
-		class hookDir: cTab_FBCB2_on_screen_hookDir
+		class hookDir: cTab885_FBCB2_on_screen_hookDir
 		{
 		};
-		class MainSubmenu: cTab_RscControlsGroup
+		class MainSubmenu: cTab885_RscControlsGroup
 		{
 			idc=3300;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4417,7 +4417,7 @@ class cTab_FBCB2_dlg
 			h="(4 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class mainbg: cTab_IGUIBack
+				class mainbg: cTab885_IGUIBack
 				{
 					idc=2200;
 					x=0;
@@ -4425,7 +4425,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(4 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class op4btn: cTab_MenuItem
+				class op4btn: cTab885_MenuItem
 				{
 					idc=2000;
 					text="Enemy SALUTE";
@@ -4434,9 +4434,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[11] call cTab_fnc_userMenuSelect;";
+					action="[11] call cTab885_fnc_userMenuSelect;";
 				};
-				class medbtn: cTab_MenuItem
+				class medbtn: cTab885_MenuItem
 				{
 					idc=2001;
 					text="Medical";
@@ -4445,9 +4445,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[21] call cTab_fnc_userMenuSelect;";
+					action="[21] call cTab885_fnc_userMenuSelect;";
 				};
-				class genbtn: cTab_MenuItem
+				class genbtn: cTab885_MenuItem
 				{
 					idc=2002;
 					text="General";
@@ -4456,9 +4456,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[31] call cTab_fnc_userMenuSelect;";
+					action="[31] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4467,11 +4467,11 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub1: cTab_RscControlsGroup
+		class EnemySub1: cTab885_RscControlsGroup
 		{
 			idc=3301;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4480,7 +4480,7 @@ class cTab_FBCB2_dlg
 			h="(8 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2201: cTab_IGUIBack
+				class IGUIBack_2201: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -4488,7 +4488,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(8 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class infbtn: cTab_MenuItem
+				class infbtn: cTab885_MenuItem
 				{
 					idc=2003;
 					text="Infantry";
@@ -4497,9 +4497,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,0];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,0];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class mecinfbtn: cTab_MenuItem
+				class mecinfbtn: cTab885_MenuItem
 				{
 					idc=2004;
 					text="Mechanized Inf";
@@ -4509,9 +4509,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,1];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,1];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class motrinfbtn: cTab_MenuItem
+				class motrinfbtn: cTab885_MenuItem
 				{
 					idc=2032;
 					text="Motorized Inf";
@@ -4521,9 +4521,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,2];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,2];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class amrbtn: cTab_MenuItem
+				class amrbtn: cTab885_MenuItem
 				{
 					idc=2005;
 					text="Armor";
@@ -4532,9 +4532,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,3];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,3];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class helibtn: cTab_MenuItem
+				class helibtn: cTab885_MenuItem
 				{
 					idc=2006;
 					text="Helicopter";
@@ -4543,9 +4543,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,4];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,4];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class plnbtn: cTab_MenuItem
+				class plnbtn: cTab885_MenuItem
 				{
 					idc=2007;
 					text="Plane";
@@ -4554,9 +4554,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,5];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,5];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class uknbtn: cTab_MenuItem
+				class uknbtn: cTab885_MenuItem
 				{
 					idc=2008;
 					text="Unknown";
@@ -4565,9 +4565,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,6];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,6];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4576,11 +4576,11 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub2: cTab_RscControlsGroup
+		class EnemySub2: cTab885_RscControlsGroup
 		{
 			idc=3303;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4589,7 +4589,7 @@ class cTab_FBCB2_dlg
 			h="(6 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -4597,7 +4597,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(6 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class ftbtn: cTab_MenuItem
+				class ftbtn: cTab885_MenuItem
 				{
 					idc=2009;
 					text="Singular";
@@ -4606,9 +4606,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[14] call cTab_fnc_userMenuSelect;";
+					action="[14] call cTab885_fnc_userMenuSelect;";
 				};
-				class patbtn: cTab_MenuItem
+				class patbtn: cTab885_MenuItem
 				{
 					idc=2010;
 					text="Patrol";
@@ -4617,9 +4617,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [2,1];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,1];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sqdbtn: cTab_MenuItem
+				class sqdbtn: cTab885_MenuItem
 				{
 					idc=2011;
 					text="Squad";
@@ -4628,9 +4628,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [2,2];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,2];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sctbtn: cTab_MenuItem
+				class sctbtn: cTab885_MenuItem
 				{
 					idc=2012;
 					text="Section";
@@ -4639,9 +4639,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [2,3];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,3];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class pltnbtn: cTab_MenuItem
+				class pltnbtn: cTab885_MenuItem
 				{
 					idc=2013;
 					text="Platoon";
@@ -4650,9 +4650,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [2,4];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,4];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4661,11 +4661,11 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub3: cTab_RscControlsGroup
+		class EnemySub3: cTab885_RscControlsGroup
 		{
 			idc=3304;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4674,7 +4674,7 @@ class cTab_FBCB2_dlg
 			h="(10 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2203: cTab_IGUIBack
+				class IGUIBack_2203: cTab885_IGUIBack
 				{
 					idc=2203;
 					x=0;
@@ -4682,7 +4682,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(10 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class stnbtn: cTab_MenuItem
+				class stnbtn: cTab885_MenuItem
 				{
 					idc=2029;
 					text="Stationary";
@@ -4691,9 +4691,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[1] call cTab_fnc_userMenuSelect;";
+					action="[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nthbtn: cTab_MenuItem
+				class nthbtn: cTab885_MenuItem
 				{
 					idc=2015;
 					text="N";
@@ -4702,9 +4702,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,1];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,1];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nebtn: cTab_MenuItem
+				class nebtn: cTab885_MenuItem
 				{
 					idc=2016;
 					text="NE";
@@ -4712,9 +4712,9 @@ class cTab_FBCB2_dlg
 					y="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8 * (3 - 1)";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,2];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,2];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ebtn: cTab_MenuItem
+				class ebtn: cTab885_MenuItem
 				{
 					idc=2017;
 					text="E";
@@ -4723,9 +4723,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,3];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,3];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sebtn: cTab_MenuItem
+				class sebtn: cTab885_MenuItem
 				{
 					idc=2018;
 					text="SE";
@@ -4734,9 +4734,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,4];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,4];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sbtn: cTab_MenuItem
+				class sbtn: cTab885_MenuItem
 				{
 					idc=2019;
 					text="S";
@@ -4745,9 +4745,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,5];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,5];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class swbtn: cTab_MenuItem
+				class swbtn: cTab885_MenuItem
 				{
 					idc=2020;
 					text="SW";
@@ -4756,9 +4756,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,6];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,6];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class wbtn: cTab_MenuItem
+				class wbtn: cTab885_MenuItem
 				{
 					idc=2021;
 					text="W";
@@ -4767,9 +4767,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,7];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,7];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class RscText_1022: cTab_MenuItem
+				class RscText_1022: cTab885_MenuItem
 				{
 					idc=2022;
 					text="NW";
@@ -4778,9 +4778,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [3,8];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,8];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4789,11 +4789,11 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub4: cTab_RscControlsGroup
+		class EnemySub4: cTab885_RscControlsGroup
 		{
 			idc=3307;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4802,7 +4802,7 @@ class cTab_FBCB2_dlg
 			h="(8 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -4810,7 +4810,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(8 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class rifle_btn: cTab_MenuItem
+				class rifle_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Rifle";
@@ -4819,9 +4819,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,7];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,7];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class lmg_btn: cTab_MenuItem
+				class lmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="MG";
@@ -4830,9 +4830,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,8];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,8];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class at_btn: cTab_MenuItem
+				class at_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="AT";
@@ -4841,9 +4841,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,9];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,9];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmg_btn: cTab_MenuItem
+				class mmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static MG";
@@ -4852,9 +4852,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,10];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,10];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mat_btn: cTab_MenuItem
+				class mat_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AT";
@@ -4863,9 +4863,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,11];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,11];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class aa_btn: cTab_MenuItem
+				class aa_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AA";
@@ -4874,9 +4874,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,13];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,13];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmortar_btn: cTab_MenuItem
+				class mmortar_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Mortar";
@@ -4885,9 +4885,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,12];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,12];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4896,11 +4896,11 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class CasulSub1: cTab_RscControlsGroup
+		class CasulSub1: cTab885_RscControlsGroup
 		{
 			idc=3305;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4909,7 +4909,7 @@ class cTab_FBCB2_dlg
 			h="(5 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2204: cTab_IGUIBack
+				class IGUIBack_2204: cTab885_IGUIBack
 				{
 					idc=2204;
 					x=0;
@@ -4917,7 +4917,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(5 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class casltybtn: cTab_MenuItem
+				class casltybtn: cTab885_MenuItem
 				{
 					idc=2024;
 					text="Casualty";
@@ -4926,9 +4926,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,20];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,20];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ccpbtn: cTab_MenuItem
+				class ccpbtn: cTab885_MenuItem
 				{
 					idc=2025;
 					text="CCP";
@@ -4938,9 +4938,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,21];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,21];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class basbtn: cTab_MenuItem
+				class basbtn: cTab885_MenuItem
 				{
 					idc=2026;
 					text="BAS";
@@ -4950,9 +4950,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,22];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,22];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class mcibtn: cTab_MenuItem
+				class mcibtn: cTab885_MenuItem
 				{
 					idc=2031;
 					text="MCI";
@@ -4962,9 +4962,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,23];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,23];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -4973,11 +4973,11 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class GenSub1: cTab_RscControlsGroup
+		class GenSub1: cTab885_RscControlsGroup
 		{
 			idc=3306;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -4986,7 +4986,7 @@ class cTab_FBCB2_dlg
 			h="(3 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 			class controls
 			{
-				class IGUIBack_2205: cTab_IGUIBack
+				class IGUIBack_2205: cTab885_IGUIBack
 				{
 					idc=2205;
 					x=0;
@@ -4994,7 +4994,7 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="(3 + 0.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 				};
-				class hqbtn: cTab_MenuItem
+				class hqbtn: cTab885_MenuItem
 				{
 					idc=2027;
 					text="HQ";
@@ -5004,9 +5004,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,30];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,30];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class lzbtn: cTab_MenuItem
+				class lzbtn: cTab885_MenuItem
 				{
 					idc=2028;
 					text="LZ";
@@ -5016,9 +5016,9 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="cTabUserSelIcon set [1,31];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,31];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -5027,161 +5027,161 @@ class cTab_FBCB2_dlg
 					w="(12  + 1.5) * ((24)) / 2048  *  ( (safezoneW) * 4/3) * 3/4 * 0.5";
 					h="((24)) / 2048  *  ( (safezoneW) * 4/3) / 0.8";
 					sizeEx="((24)) / 2048  *  ( (safezoneW) * 4/3)";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class notification: cTab_FBCB2_notification
+		class notification: cTab885_FBCB2_notification
 		{
 		};
-		class loadingtxt: cTab_FBCB2_loadingtxt
+		class loadingtxt: cTab885_FBCB2_loadingtxt
 		{
 		};
 	};
 };
-class cTab_RscButton_TAD_OSB: cTab_RscButtonInv
+class cTab885_RscButton_TAD_OSB: cTab885_RscButtonInv
 {
 	w="((134) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="((134) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_RscButton_TAD_OSB01: cTab_RscButton_TAD_OSB
+class cTab885_RscButton_TAD_OSB01: cTab885_RscButton_TAD_OSB
 {
 	x="((577) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((146) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB02: cTab_RscButton_TAD_OSB01
+class cTab885_RscButton_TAD_OSB02: cTab885_RscButton_TAD_OSB01
 {
 	x="((767) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB03: cTab_RscButton_TAD_OSB01
+class cTab885_RscButton_TAD_OSB03: cTab885_RscButton_TAD_OSB01
 {
 	x="((957) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB04: cTab_RscButton_TAD_OSB01
+class cTab885_RscButton_TAD_OSB04: cTab885_RscButton_TAD_OSB01
 {
 	x="((1147) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB05: cTab_RscButton_TAD_OSB01
+class cTab885_RscButton_TAD_OSB05: cTab885_RscButton_TAD_OSB01
 {
 	x="((1337) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB06: cTab_RscButton_TAD_OSB
+class cTab885_RscButton_TAD_OSB06: cTab885_RscButton_TAD_OSB
 {
 	x="((1782) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((563) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB07: cTab_RscButton_TAD_OSB06
+class cTab885_RscButton_TAD_OSB07: cTab885_RscButton_TAD_OSB06
 {
 	y="((760) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB08: cTab_RscButton_TAD_OSB06
+class cTab885_RscButton_TAD_OSB08: cTab885_RscButton_TAD_OSB06
 {
 	y="((957) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB09: cTab_RscButton_TAD_OSB06
+class cTab885_RscButton_TAD_OSB09: cTab885_RscButton_TAD_OSB06
 {
 	y="((1155) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB10: cTab_RscButton_TAD_OSB06
+class cTab885_RscButton_TAD_OSB10: cTab885_RscButton_TAD_OSB06
 {
 	y="((1352) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB11: cTab_RscButton_TAD_OSB
+class cTab885_RscButton_TAD_OSB11: cTab885_RscButton_TAD_OSB
 {
 	x="((1337) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((1811) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB12: cTab_RscButton_TAD_OSB11
+class cTab885_RscButton_TAD_OSB12: cTab885_RscButton_TAD_OSB11
 {
 	x="((1147) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB13: cTab_RscButton_TAD_OSB11
+class cTab885_RscButton_TAD_OSB13: cTab885_RscButton_TAD_OSB11
 {
 	x="((957) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB14: cTab_RscButton_TAD_OSB11
+class cTab885_RscButton_TAD_OSB14: cTab885_RscButton_TAD_OSB11
 {
 	x="((767) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB15: cTab_RscButton_TAD_OSB11
+class cTab885_RscButton_TAD_OSB15: cTab885_RscButton_TAD_OSB11
 {
 	x="((577) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_OSB16: cTab_RscButton_TAD_OSB
+class cTab885_RscButton_TAD_OSB16: cTab885_RscButton_TAD_OSB
 {
 	x="((132) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((1352) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB17: cTab_RscButton_TAD_OSB16
+class cTab885_RscButton_TAD_OSB17: cTab885_RscButton_TAD_OSB16
 {
 	y="((1155) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB18: cTab_RscButton_TAD_OSB16
+class cTab885_RscButton_TAD_OSB18: cTab885_RscButton_TAD_OSB16
 {
 	y="((957) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB19: cTab_RscButton_TAD_OSB16
+class cTab885_RscButton_TAD_OSB19: cTab885_RscButton_TAD_OSB16
 {
 	y="((760) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_OSB20: cTab_RscButton_TAD_OSB16
+class cTab885_RscButton_TAD_OSB20: cTab885_RscButton_TAD_OSB16
 {
 	y="((563) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_ADJ_INC: cTab_RscButtonInv
+class cTab885_RscButton_TAD_ADJ_INC: cTab885_RscButtonInv
 {
 	x="((124) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((257) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="((142) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="((119) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_RscButton_TAD_ADJ_DEC: cTab_RscButton_TAD_ADJ_INC
+class cTab885_RscButton_TAD_ADJ_DEC: cTab885_RscButton_TAD_ADJ_INC
 {
 	y="((376) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_DSP_INC: cTab_RscButton_TAD_ADJ_INC
+class cTab885_RscButton_TAD_DSP_INC: cTab885_RscButton_TAD_ADJ_INC
 {
 	x="((1782) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_DSP_DEC: cTab_RscButton_TAD_DSP_INC
+class cTab885_RscButton_TAD_DSP_DEC: cTab885_RscButton_TAD_DSP_INC
 {
 	y="((376) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_CON_INC: cTab_RscButton_TAD_ADJ_INC
+class cTab885_RscButton_TAD_CON_INC: cTab885_RscButton_TAD_ADJ_INC
 {
 	y="((1539) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_CON_DEC: cTab_RscButton_TAD_CON_INC
+class cTab885_RscButton_TAD_CON_DEC: cTab885_RscButton_TAD_CON_INC
 {
 	y="((1658) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_BRT_INC: cTab_RscButton_TAD_CON_INC
+class cTab885_RscButton_TAD_BRT_INC: cTab885_RscButton_TAD_CON_INC
 {
 	x="((1782) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_BRT_DEC: cTab_RscButton_TAD_BRT_INC
+class cTab885_RscButton_TAD_BRT_DEC: cTab885_RscButton_TAD_BRT_INC
 {
 	y="((1658) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_RscButton_TAD_SYM_INC: cTab_RscButtonInv
+class cTab885_RscButton_TAD_SYM_INC: cTab885_RscButtonInv
 {
 	x="((1663) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((1811) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="((119) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="((142) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_RscButton_TAD_SYM_DEC: cTab_RscButton_TAD_SYM_INC
+class cTab885_RscButton_TAD_SYM_DEC: cTab885_RscButton_TAD_SYM_INC
 {
 	x="((1544) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 };
-class cTab_RscButton_TAD_DNO: cTab_RscButtonInv
+class cTab885_RscButton_TAD_DNO: cTab885_RscButtonInv
 {
 	x="((234) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((1894) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="((142) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="((142) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_RscText_TAD: cTab_RscText
+class cTab885_RscText_TAD: cTab885_RscText
 {
 	style=2;
 	w="(((26)) / 2048  *  (safezoneH * 0.8 * 3/4))";
@@ -5198,7 +5198,7 @@ class cTab_RscText_TAD: cTab_RscText
 	colorBackground[]={0,0,0,1};
 	shadow=0;
 };
-class cTab_TAD_upDownArrow: cTab_RscPicture
+class cTab885_TAD_upDownArrow: cTab885_RscPicture
 {
 	w="(((26)) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="(((32)) / 2048  *  (safezoneH * 0.8))";
@@ -5212,7 +5212,7 @@ class cTab_TAD_upDownArrow: cTab_RscPicture
 	colorBackground[]={0,0,0,1};
 	text="\a3\ui_f\data\IGUI\Cfg\Actions\autohover_ca.paa";
 };
-class cTab_TAD_RscMapControl: cTab_RscMapControl
+class cTab885_TAD_RscMapControl: cTab885_RscMapControl
 {
 	text="#(argb,8,8,3)color(1,1,1,1)";
 	x="(((359)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5220,7 +5220,7 @@ class cTab_TAD_RscMapControl: cTab_RscMapControl
 	w="(((1330)) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="(((1345)) / 2048  *  (safezoneH * 0.8))";
 	scaleMax=1000;
-	scaleDefault="(missionNamespace getVariable 'cTabMapScale') * 0.86 / (safezoneH * 0.8)";
+	scaleDefault="(missionNamespace getVariable 'cTab885MapScale') * 0.86 / (safezoneH * 0.8)";
 	maxSatelliteAlpha=10000;
 	alphaFadeStartScale=10;
 	alphaFadeEndScale=10;
@@ -5235,7 +5235,7 @@ class cTab_TAD_RscMapControl: cTab_RscMapControl
 	ptsPerSquareObj="4 / (0.86 /  (safezoneH * 0.8))";
 	widthRailWay=1;
 };
-class cTab_TAD_RscMapControl_BLACK: cTab_TAD_RscMapControl
+class cTab885_TAD_RscMapControl_BLACK: cTab885_TAD_RscMapControl
 {
 	font="TahomaB";
 	sizeEx=0;
@@ -5600,7 +5600,7 @@ class cTab_TAD_RscMapControl_BLACK: cTab_TAD_RscMapControl
 		coefMax=0;
 	};
 };
-class cTab_TAD_Map_Background: cTab_RscText
+class cTab885_TAD_Map_Background: cTab885_RscText
 {
 	idc=1;
 	x="(((359)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5609,7 +5609,7 @@ class cTab_TAD_Map_Background: cTab_RscText
 	h="(((1345)) / 2048  *  (safezoneH * 0.8))";
 	colorBackground[]={0,0,0,1};
 };
-class cTab_TAD_background: cTab_RscPicture
+class cTab885_TAD_background: cTab885_RscPicture
 {
 	idc=1200;
 	text="";
@@ -5618,7 +5618,7 @@ class cTab_TAD_background: cTab_RscPicture
 	w="(safezoneH * 0.8 * 3/4)";
 	h="(safezoneH * 0.8)";
 };
-class cTab_TAD_OSD_hookGrid: cTab_RscText_TAD
+class cTab885_TAD_OSD_hookGrid: cTab885_RscText_TAD
 {
 	idc=2617;
 	style=2;
@@ -5626,58 +5626,58 @@ class cTab_TAD_OSD_hookGrid: cTab_RscText_TAD
 	y="(((1398) - (53) * 0.5 + (53) * 1) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 6) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_hookElevation: cTab_TAD_OSD_hookGrid
+class cTab885_TAD_OSD_hookElevation: cTab885_TAD_OSD_hookGrid
 {
 	idc=2620;
 	x="((((1384)) - (26) * 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((1398) - (53) * 0.5 + (53) * 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((28) * 4) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_hookDir: cTab_TAD_OSD_hookGrid
+class cTab885_TAD_OSD_hookDir: cTab885_TAD_OSD_hookGrid
 {
 	idc=2618;
 	x="((((1384)) - (26) * 6) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((1398) - (53) * 0.5 + (53) * 0) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((30) * 8) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_hookToggleIconBackground: cTab_RscText_TAD
+class cTab885_TAD_OSD_hookToggleIconBackground: cTab885_RscText_TAD
 {
 	idc=2;
 	x="((((24) + (359)) + (36) - (26)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((((1023)) - (53)  / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_hookToggleIcon: cTab_TAD_upDownArrow
+class cTab885_TAD_OSD_hookToggleIcon: cTab885_TAD_upDownArrow
 {
 	idc=3;
 	x="((((24) + (359)) + (36) - (26)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((((1023)) - (32) / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_hookToggleText1: cTab_RscText_TAD
+class cTab885_TAD_OSD_hookToggleText1: cTab885_RscText_TAD
 {
 	idc=2621;
 	x="((((24) + (359)) + (36)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((((1023)) - (53)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 4) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_hookToggleText2: cTab_TAD_OSD_hookToggleText1
+class cTab885_TAD_OSD_hookToggleText2: cTab885_TAD_OSD_hookToggleText1
 {
 	idc=2626;
 	y="((((1023))) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_currentDirection: cTab_RscText_TAD
+class cTab885_TAD_OSD_currentDirection: cTab885_RscText_TAD
 {
 	idc=2615;
 	x="((((844)) - (26) * 4 / 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((-(24) + (371) + (1345)) - (53) * 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 4) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_currentElevation: cTab_TAD_OSD_currentDirection
+class cTab885_TAD_OSD_currentElevation: cTab885_TAD_OSD_currentDirection
 {
 	idc=2623;
 	x="((((1202)) - (26) * 5 / 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	w="(((26) * 5) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_centerMapText: cTab_RscText_TAD
+class cTab885_TAD_OSD_centerMapText: cTab885_RscText_TAD
 {
 	idc=4;
 	x="((((24) + (359)) + (36)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5685,7 +5685,7 @@ class cTab_TAD_OSD_centerMapText: cTab_RscText_TAD
 	w="(((26) * 3) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	text="CTR";
 };
-class cTab_TAD_loadingtxt: cTab_RscText_TAD
+class cTab885_TAD_loadingtxt: cTab885_RscText_TAD
 {
 	idc=1000;
 	style=2;
@@ -5695,7 +5695,7 @@ class cTab_TAD_loadingtxt: cTab_RscText_TAD
 	w="(((1330)) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="(((1345)) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_TAD_OSD_cursor: cTab_RscPicture
+class cTab885_TAD_OSD_cursor: cTab885_RscPicture
 {
 	idc=5;
 	text="\a3\ui_f\data\IGUI\Cfg\WeaponCursors\cursoraimon_gs.paa";
@@ -5711,7 +5711,7 @@ class cTab_TAD_OSD_cursor: cTab_RscPicture
 		1
 	};
 };
-class cTab_TAD_OSD_navModeOrScale: cTab_RscText_TAD
+class cTab885_TAD_OSD_navModeOrScale: cTab885_RscText_TAD
 {
 	idc=2614;
 	x="(((-(24) + (359) + (1330)) - (38) * 4) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5720,7 +5720,7 @@ class cTab_TAD_OSD_navModeOrScale: cTab_RscText_TAD
 	h="(((82)) / 2048  *  (safezoneH * 0.8))";
 	sizeEx="(((66)) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_TAD_OSD_modeTAD: cTab_RscText_TAD
+class cTab885_TAD_OSD_modeTAD: cTab885_RscText_TAD
 {
 	idc=6;
 	x="((((661)) - (26) * 3 / 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5736,19 +5736,19 @@ class cTab_TAD_OSD_modeTAD: cTab_RscText_TAD
 	};
 	text="TAD";
 };
-class cTab_TAD_OSD_txtToggleIconBg: cTab_RscText_TAD
+class cTab885_TAD_OSD_txtToggleIconBg: cTab885_RscText_TAD
 {
 	idc=7;
 	x="(((-(24) + (359) + (1330)) - (36)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((1398) - (53) / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_txtToggleIcon: cTab_TAD_upDownArrow
+class cTab885_TAD_OSD_txtToggleIcon: cTab885_TAD_upDownArrow
 {
 	idc=8;
 	x="(((-(24) + (359) + (1330)) - (36)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((1398) - (32) / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_txtToggleText1: cTab_RscText_TAD
+class cTab885_TAD_OSD_txtToggleText1: cTab885_RscText_TAD
 {
 	idc=9;
 	x="(((-(24) + (359) + (1330)) - (36) - (26) * 3) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5756,40 +5756,40 @@ class cTab_TAD_OSD_txtToggleText1: cTab_RscText_TAD
 	w="(((26) * 3) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	text="TXT";
 };
-class cTab_TAD_OSD_txtToggleText2: cTab_RscText_TAD
+class cTab885_TAD_OSD_txtToggleText2: cTab885_RscText_TAD
 {
 	idc=2610;
 	x="(((-(24) + (359) + (1330)) - (36) - (26) * 3) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((1398)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 3) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_time: cTab_RscText_TAD
+class cTab885_TAD_OSD_time: cTab885_RscText_TAD
 {
 	idc=2613;
 	x="((((24) + (359))) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((-(24) + (371) + (1345)) - (53)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 5) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_currentGrid: cTab_RscText_TAD
+class cTab885_TAD_OSD_currentGrid: cTab885_RscText_TAD
 {
 	idc=2612;
 	x="((((1023)) - (26) * 6 / 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="(((-(24) + (371) + (1345)) - (53) * 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 6) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_OSD_mapToggleIconBg: cTab_RscText_TAD
+class cTab885_TAD_OSD_mapToggleIconBg: cTab885_RscText_TAD
 {
 	idc=10;
 	x="((((24) + (359)) + (36) - (26)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((((647)) - (53) / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_mapToggleIcon: cTab_TAD_upDownArrow
+class cTab885_TAD_OSD_mapToggleIcon: cTab885_TAD_upDownArrow
 {
 	idc=11;
 	x="((((24) + (359)) + (36) - (26)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((((647)) - (32) / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 };
-class cTab_TAD_OSD_mapToggleText1: cTab_RscText_TAD
+class cTab885_TAD_OSD_mapToggleText1: cTab885_RscText_TAD
 {
 	idc=12;
 	x="((((24) + (359)) + (36)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5797,14 +5797,14 @@ class cTab_TAD_OSD_mapToggleText1: cTab_RscText_TAD
 	w="(((26) * 3) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	text="MAP";
 };
-class cTab_TAD_OSD_mapToggleText2: cTab_RscText_TAD
+class cTab885_TAD_OSD_mapToggleText2: cTab885_RscText_TAD
 {
 	idc=2611;
 	x="((((24) + (359)) + (36)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	y="((((647))) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((26) * 4) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_movingHandle_T: cTab_RscText_TAD
+class cTab885_TAD_movingHandle_T: cTab885_RscText_TAD
 {
 	idc=13;
 	moving=1;
@@ -5814,26 +5814,26 @@ class cTab_TAD_movingHandle_T: cTab_RscText_TAD
 	w="((2048 ) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="(((371)) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_TAD_movingHandle_B: cTab_TAD_movingHandle_T
+class cTab885_TAD_movingHandle_B: cTab885_TAD_movingHandle_T
 {
 	idc=14;
 	y="(((371) + (1345)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	h="((2048  - ((371) + (1345))) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_TAD_movingHandle_L: cTab_TAD_movingHandle_T
+class cTab885_TAD_movingHandle_L: cTab885_TAD_movingHandle_T
 {
 	idc=15;
 	y="(((371)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH))";
 	w="(((359)) / 2048  *  (safezoneH * 0.8 * 3/4))";
 	h="(((1345)) / 2048  *  (safezoneH * 0.8))";
 };
-class cTab_TAD_movingHandle_R: cTab_TAD_movingHandle_L
+class cTab885_TAD_movingHandle_R: cTab885_TAD_movingHandle_L
 {
 	idc=16;
 	x="(((359) + (1330)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
 	w="((2048  - ((359) + (1330))) / 2048  *  (safezoneH * 0.8 * 3/4))";
 };
-class cTab_TAD_brightness: cTab_RscText_TAD
+class cTab885_TAD_brightness: cTab885_RscText_TAD
 {
 	idc=1005;
 	x="(((359)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5842,7 +5842,7 @@ class cTab_TAD_brightness: cTab_RscText_TAD
 	h="(((1345)) / 2048  *  (safezoneH * 0.8))";
 	colorBackground[]={0,0,0,0};
 };
-class cTab_TAD_notification: cTab_RscText_TAD
+class cTab885_TAD_notification: cTab885_RscText_TAD
 {
 	idc=1620;
 	x="(((359) + ((1330) * 0.2) / 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2))";
@@ -5857,118 +5857,118 @@ class cTab_TAD_notification: cTab_RscText_TAD
 	};
 	colorBackground[]={1,1,1,1};
 };
-class cTab_TAD_dlg
+class cTab885_TAD_dlg
 {
 	idd=1755424;
 	movingEnable="true";
-	onLoad="_this call cTab_fnc_onIfOpen;";
-	onUnload="[] call cTab_fnc_onIfclose;";
-	onKeyDown="_this call cTab_fnc_onIfKeyDown;";
+	onLoad="_this call cTab885_fnc_onIfOpen;";
+	onUnload="[] call cTab885_fnc_onIfclose;";
+	onKeyDown="_this call cTab885_fnc_onIfKeyDown;";
 	objects[]={};
 	class controlsBackground
 	{
-		class mapBackground: cTab_TAD_Map_Background
+		class mapBackground: cTab885_TAD_Map_Background
 		{
 		};
-		class screen: cTab_TAD_RscMapControl
+		class screen: cTab885_TAD_RscMapControl
 		{
 			idc=1201;
-			onDraw="nop = _this call cTabOnDrawbftTADdialog;";
-			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab\shared\cTab_markerMenu_load.sqf';";
-			onMouseMoving="cTabCursorOnMap = _this select 3;cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
+			onDraw="nop = _this call cTab885OnDrawbftTADdialog;";
+			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab885\shared\cTab885_markerMenu_load.sqf';";
+			onMouseMoving="cTab885CursorOnMap = _this select 3;cTab885MapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 		};
 		class screenTopo: screen
 		{
 			idc=1202;
 			maxSatelliteAlpha=0;
 		};
-		class screenBlack: cTab_TAD_RscMapControl_BLACK
+		class screenBlack: cTab885_TAD_RscMapControl_BLACK
 		{
 			idc=1203;
-			onDraw="nop = _this call cTabOnDrawbftTADdialog;";
-			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab\shared\cTab_markerMenu_load.sqf';";
-			onMouseMoving="cTabCursorOnMap = _this select 3;cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
+			onDraw="nop = _this call cTab885OnDrawbftTADdialog;";
+			onMouseButtonDblClick="_ok = [3300,_this] execVM '\cTab885\shared\cTab885_markerMenu_load.sqf';";
+			onMouseMoving="cTab885CursorOnMap = _this select 3;cTab885MapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 		};
 	};
 	class controls
 	{
-		class navMode: cTab_TAD_OSD_navModeOrScale
+		class navMode: cTab885_TAD_OSD_navModeOrScale
 		{
 			text="EXT1";
 		};
-		class modeTAD: cTab_TAD_OSD_modeTAD
+		class modeTAD: cTab885_TAD_OSD_modeTAD
 		{
 		};
-		class txtToggleIconBg: cTab_TAD_OSD_txtToggleIconBg
+		class txtToggleIconBg: cTab885_TAD_OSD_txtToggleIconBg
 		{
 		};
-		class txtToggleIcon: cTab_TAD_OSD_txtToggleIcon
+		class txtToggleIcon: cTab885_TAD_OSD_txtToggleIcon
 		{
 		};
-		class txtToggleText1: cTab_TAD_OSD_txtToggleText1
+		class txtToggleText1: cTab885_TAD_OSD_txtToggleText1
 		{
 		};
-		class txtToggleText2: cTab_TAD_OSD_txtToggleText2
+		class txtToggleText2: cTab885_TAD_OSD_txtToggleText2
 		{
 		};
-		class time: cTab_TAD_OSD_time
+		class time: cTab885_TAD_OSD_time
 		{
 		};
-		class currentGrid: cTab_TAD_OSD_currentGrid
+		class currentGrid: cTab885_TAD_OSD_currentGrid
 		{
 		};
-		class mapToggleIconBg: cTab_TAD_OSD_mapToggleIconBg
+		class mapToggleIconBg: cTab885_TAD_OSD_mapToggleIconBg
 		{
 		};
-		class mapToggleIcon: cTab_TAD_OSD_mapToggleIcon
+		class mapToggleIcon: cTab885_TAD_OSD_mapToggleIcon
 		{
 		};
-		class mapToggleText1: cTab_TAD_OSD_mapToggleText1
+		class mapToggleText1: cTab885_TAD_OSD_mapToggleText1
 		{
 		};
-		class mapToggleText2: cTab_TAD_OSD_mapToggleText2
+		class mapToggleText2: cTab885_TAD_OSD_mapToggleText2
 		{
 		};
-		class hookGrid: cTab_TAD_OSD_hookGrid
+		class hookGrid: cTab885_TAD_OSD_hookGrid
 		{
 		};
-		class hookElevation: cTab_TAD_OSD_hookElevation
+		class hookElevation: cTab885_TAD_OSD_hookElevation
 		{
 		};
-		class hookDir: cTab_TAD_OSD_hookDir
+		class hookDir: cTab885_TAD_OSD_hookDir
 		{
 		};
-		class hookToggleIconBackground: cTab_TAD_OSD_hookToggleIconBackground
+		class hookToggleIconBackground: cTab885_TAD_OSD_hookToggleIconBackground
 		{
 		};
-		class hookToggleIcon: cTab_TAD_OSD_hookToggleIcon
+		class hookToggleIcon: cTab885_TAD_OSD_hookToggleIcon
 		{
 		};
-		class hookToggleText1: cTab_TAD_OSD_hookToggleText1
+		class hookToggleText1: cTab885_TAD_OSD_hookToggleText1
 		{
 		};
-		class hookToggleText2: cTab_TAD_OSD_hookToggleText2
+		class hookToggleText2: cTab885_TAD_OSD_hookToggleText2
 		{
 		};
-		class on_screen_currentDirection: cTab_TAD_OSD_currentDirection
+		class on_screen_currentDirection: cTab885_TAD_OSD_currentDirection
 		{
 		};
-		class on_screen_currentElevation: cTab_TAD_OSD_currentElevation
+		class on_screen_currentElevation: cTab885_TAD_OSD_currentElevation
 		{
 		};
-		class on_screen_centerMapText: cTab_TAD_OSD_centerMapText
+		class on_screen_centerMapText: cTab885_TAD_OSD_centerMapText
 		{
 		};
-		class notification: cTab_TAD_notification
+		class notification: cTab885_TAD_notification
 		{
 		};
-		class loadingtxt: cTab_TAD_loadingtxt
+		class loadingtxt: cTab885_TAD_loadingtxt
 		{
 		};
-		class brightness: cTab_TAD_brightness
+		class brightness: cTab885_TAD_brightness
 		{
 		};
-		class MainSubmenu: cTab_RscControlsGroup
+		class MainSubmenu: cTab885_RscControlsGroup
 		{
 			idc=3300;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -5977,7 +5977,7 @@ class cTab_TAD_dlg
 			h="(4 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class mainbg: cTab_IGUIBack
+				class mainbg: cTab885_IGUIBack
 				{
 					idc=2200;
 					x=0;
@@ -5985,7 +5985,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(4 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class op4btn: cTab_MenuItem
+				class op4btn: cTab885_MenuItem
 				{
 					idc=2000;
 					text="Enemy SALUTE";
@@ -5994,9 +5994,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[11] call cTab_fnc_userMenuSelect;";
+					action="[11] call cTab885_fnc_userMenuSelect;";
 				};
-				class medbtn: cTab_MenuItem
+				class medbtn: cTab885_MenuItem
 				{
 					idc=2001;
 					text="Medical";
@@ -6005,9 +6005,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[21] call cTab_fnc_userMenuSelect;";
+					action="[21] call cTab885_fnc_userMenuSelect;";
 				};
-				class genbtn: cTab_MenuItem
+				class genbtn: cTab885_MenuItem
 				{
 					idc=2002;
 					text="General";
@@ -6016,9 +6016,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[31] call cTab_fnc_userMenuSelect;";
+					action="[31] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6027,11 +6027,11 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub1: cTab_RscControlsGroup
+		class EnemySub1: cTab885_RscControlsGroup
 		{
 			idc=3301;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -6040,7 +6040,7 @@ class cTab_TAD_dlg
 			h="(8 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class IGUIBack_2201: cTab_IGUIBack
+				class IGUIBack_2201: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -6048,7 +6048,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(8 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class infbtn: cTab_MenuItem
+				class infbtn: cTab885_MenuItem
 				{
 					idc=2003;
 					text="Infantry";
@@ -6057,9 +6057,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,0];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,0];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class mecinfbtn: cTab_MenuItem
+				class mecinfbtn: cTab885_MenuItem
 				{
 					idc=2004;
 					text="Mechanized Inf";
@@ -6069,9 +6069,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,1];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,1];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class motrinfbtn: cTab_MenuItem
+				class motrinfbtn: cTab885_MenuItem
 				{
 					idc=2032;
 					text="Motorized Inf";
@@ -6081,9 +6081,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,2];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,2];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class amrbtn: cTab_MenuItem
+				class amrbtn: cTab885_MenuItem
 				{
 					idc=2005;
 					text="Armor";
@@ -6092,9 +6092,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,3];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,3];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class helibtn: cTab_MenuItem
+				class helibtn: cTab885_MenuItem
 				{
 					idc=2006;
 					text="Helicopter";
@@ -6103,9 +6103,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,4];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,4];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class plnbtn: cTab_MenuItem
+				class plnbtn: cTab885_MenuItem
 				{
 					idc=2007;
 					text="Plane";
@@ -6114,9 +6114,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,5];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,5];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class uknbtn: cTab_MenuItem
+				class uknbtn: cTab885_MenuItem
 				{
 					idc=2008;
 					text="Unknown";
@@ -6125,9 +6125,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,6];[12] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,6];[12] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6136,11 +6136,11 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub2: cTab_RscControlsGroup
+		class EnemySub2: cTab885_RscControlsGroup
 		{
 			idc=3303;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -6149,7 +6149,7 @@ class cTab_TAD_dlg
 			h="(6 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -6157,7 +6157,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(6 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class ftbtn: cTab_MenuItem
+				class ftbtn: cTab885_MenuItem
 				{
 					idc=2009;
 					text="Singular";
@@ -6166,9 +6166,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[14] call cTab_fnc_userMenuSelect;";
+					action="[14] call cTab885_fnc_userMenuSelect;";
 				};
-				class patbtn: cTab_MenuItem
+				class patbtn: cTab885_MenuItem
 				{
 					idc=2010;
 					text="Patrol";
@@ -6177,9 +6177,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [2,1];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,1];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sqdbtn: cTab_MenuItem
+				class sqdbtn: cTab885_MenuItem
 				{
 					idc=2011;
 					text="Squad";
@@ -6188,9 +6188,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [2,2];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,2];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class sctbtn: cTab_MenuItem
+				class sctbtn: cTab885_MenuItem
 				{
 					idc=2012;
 					text="Section";
@@ -6199,9 +6199,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [2,3];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,3];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class pltnbtn: cTab_MenuItem
+				class pltnbtn: cTab885_MenuItem
 				{
 					idc=2013;
 					text="Platoon";
@@ -6210,9 +6210,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [2,4];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [2,4];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6221,11 +6221,11 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub3: cTab_RscControlsGroup
+		class EnemySub3: cTab885_RscControlsGroup
 		{
 			idc=3304;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -6234,7 +6234,7 @@ class cTab_TAD_dlg
 			h="(10 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class IGUIBack_2203: cTab_IGUIBack
+				class IGUIBack_2203: cTab885_IGUIBack
 				{
 					idc=2203;
 					x=0;
@@ -6242,7 +6242,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(10 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class stnbtn: cTab_MenuItem
+				class stnbtn: cTab885_MenuItem
 				{
 					idc=2029;
 					text="Stationary";
@@ -6251,9 +6251,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[1] call cTab_fnc_userMenuSelect;";
+					action="[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nthbtn: cTab_MenuItem
+				class nthbtn: cTab885_MenuItem
 				{
 					idc=2015;
 					text="N";
@@ -6262,9 +6262,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,1];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,1];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class nebtn: cTab_MenuItem
+				class nebtn: cTab885_MenuItem
 				{
 					idc=2016;
 					text="NE";
@@ -6272,9 +6272,9 @@ class cTab_TAD_dlg
 					y="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8 * (3 - 1)";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,2];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,2];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ebtn: cTab_MenuItem
+				class ebtn: cTab885_MenuItem
 				{
 					idc=2017;
 					text="E";
@@ -6283,9 +6283,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,3];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,3];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sebtn: cTab_MenuItem
+				class sebtn: cTab885_MenuItem
 				{
 					idc=2018;
 					text="SE";
@@ -6294,9 +6294,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,4];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,4];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class sbtn: cTab_MenuItem
+				class sbtn: cTab885_MenuItem
 				{
 					idc=2019;
 					text="S";
@@ -6305,9 +6305,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,5];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,5];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class swbtn: cTab_MenuItem
+				class swbtn: cTab885_MenuItem
 				{
 					idc=2020;
 					text="SW";
@@ -6316,9 +6316,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,6];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,6];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class wbtn: cTab_MenuItem
+				class wbtn: cTab885_MenuItem
 				{
 					idc=2021;
 					text="W";
@@ -6327,9 +6327,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,7];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,7];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class RscText_1022: cTab_MenuItem
+				class RscText_1022: cTab885_MenuItem
 				{
 					idc=2022;
 					text="NW";
@@ -6338,9 +6338,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [3,8];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [3,8];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6349,11 +6349,11 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class EnemySub4: cTab_RscControlsGroup
+		class EnemySub4: cTab885_RscControlsGroup
 		{
 			idc=3307;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -6362,7 +6362,7 @@ class cTab_TAD_dlg
 			h="(8 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class IGUIBack_2202: cTab_IGUIBack
+				class IGUIBack_2202: cTab885_IGUIBack
 				{
 					idc=2202;
 					x=0;
@@ -6370,7 +6370,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(8 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class rifle_btn: cTab_MenuItem
+				class rifle_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Rifle";
@@ -6379,9 +6379,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,7];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,7];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class lmg_btn: cTab_MenuItem
+				class lmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="MG";
@@ -6390,9 +6390,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,8];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,8];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class at_btn: cTab_MenuItem
+				class at_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="AT";
@@ -6401,9 +6401,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,9];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,9];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmg_btn: cTab_MenuItem
+				class mmg_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static MG";
@@ -6412,9 +6412,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,10];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,10];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mat_btn: cTab_MenuItem
+				class mat_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AT";
@@ -6423,9 +6423,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,11];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,11];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class aa_btn: cTab_MenuItem
+				class aa_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Static AA";
@@ -6434,9 +6434,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,13];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,13];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class mmortar_btn: cTab_MenuItem
+				class mmortar_btn: cTab885_MenuItem
 				{
 					idc=-1;
 					text="Mortar";
@@ -6445,9 +6445,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,12];[13] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,12];[13] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6456,11 +6456,11 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class CasulSub1: cTab_RscControlsGroup
+		class CasulSub1: cTab885_RscControlsGroup
 		{
 			idc=3305;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -6469,7 +6469,7 @@ class cTab_TAD_dlg
 			h="(5 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class IGUIBack_2204: cTab_IGUIBack
+				class IGUIBack_2204: cTab885_IGUIBack
 				{
 					idc=2204;
 					x=0;
@@ -6477,7 +6477,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(5 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class casltybtn: cTab_MenuItem
+				class casltybtn: cTab885_MenuItem
 				{
 					idc=2024;
 					text="Casualty";
@@ -6486,9 +6486,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,20];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,20];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class ccpbtn: cTab_MenuItem
+				class ccpbtn: cTab885_MenuItem
 				{
 					idc=2025;
 					text="CCP";
@@ -6498,9 +6498,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,21];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,21];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class basbtn: cTab_MenuItem
+				class basbtn: cTab885_MenuItem
 				{
 					idc=2026;
 					text="BAS";
@@ -6510,9 +6510,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,22];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,22];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class mcibtn: cTab_MenuItem
+				class mcibtn: cTab885_MenuItem
 				{
 					idc=2031;
 					text="MCI";
@@ -6522,9 +6522,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,23];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,23];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6533,11 +6533,11 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class GenSub1: cTab_RscControlsGroup
+		class GenSub1: cTab885_RscControlsGroup
 		{
 			idc=3306;
 			x="safeZoneXAbs + safeZoneWAbs";
@@ -6546,7 +6546,7 @@ class cTab_TAD_dlg
 			h="(3 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 			class controls
 			{
-				class IGUIBack_2205: cTab_IGUIBack
+				class IGUIBack_2205: cTab885_IGUIBack
 				{
 					idc=2205;
 					x=0;
@@ -6554,7 +6554,7 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(3 + 0.5) * (((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 				};
-				class hqbtn: cTab_MenuItem
+				class hqbtn: cTab885_MenuItem
 				{
 					idc=2027;
 					text="HQ";
@@ -6564,9 +6564,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,30];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,30];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class lzbtn: cTab_MenuItem
+				class lzbtn: cTab885_MenuItem
 				{
 					idc=2028;
 					text="LZ";
@@ -6576,9 +6576,9 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="cTabUserSelIcon set [1,31];[1] call cTab_fnc_userMenuSelect;";
+					action="cTab885UserSelIcon set [1,31];[1] call cTab885_fnc_userMenuSelect;";
 				};
-				class exit: cTab_MenuExit
+				class exit: cTab885_MenuExit
 				{
 					idc=-1;
 					text="Exit";
@@ -6587,82 +6587,82 @@ class cTab_TAD_dlg
 					w="(12  + 1.5) * (((42)) / 2048  *  (safezoneH * 0.8)) * 3/4 * 0.5";
 					h="(((42)) / 2048  *  (safezoneH * 0.8)) / 0.8";
 					sizeEx="(((42)) / 2048  *  (safezoneH * 0.8))";
-					action="[0] call cTab_fnc_userMenuSelect;";
+					action="[0] call cTab885_fnc_userMenuSelect;";
 				};
 			};
 		};
-		class background: cTab_TAD_background
+		class background: cTab885_TAD_background
 		{
 		};
-		class movingHandle_T: cTab_TAD_movingHandle_T
+		class movingHandle_T: cTab885_TAD_movingHandle_T
 		{
 		};
-		class movingHandle_B: cTab_TAD_movingHandle_B
+		class movingHandle_B: cTab885_TAD_movingHandle_B
 		{
 		};
-		class movingHandle_L: cTab_TAD_movingHandle_L
+		class movingHandle_L: cTab885_TAD_movingHandle_L
 		{
 		};
-		class movingHandle_R: cTab_TAD_movingHandle_R
+		class movingHandle_R: cTab885_TAD_movingHandle_R
 		{
 		};
-		class pwrbtn: cTab_RscButton_TAD_DNO
+		class pwrbtn: cTab885_RscButton_TAD_DNO
 		{
 			idc=1606;
-			onMouseButtonUp="if (_this select 1 == 0) then {['cTab_TAD_dlg'] call cTab_fnc_toggleNightMode} else {if (_this select 1 == 1) then {[] call cTab_fnc_close};}";
+			onMouseButtonUp="if (_this select 1 == 0) then {['cTab885_TAD_dlg'] call cTab885_fnc_toggleNightMode} else {if (_this select 1 == 1) then {[] call cTab885_fnc_close};}";
 			tooltip="left-click: Toggle DAY / NIGHT mode; right-click: Close interface";
 		};
-		class btnSymInc: cTab_RscButton_TAD_SYM_INC
+		class btnSymInc: cTab885_RscButton_TAD_SYM_INC
 		{
 			idc=1609;
-			action="call cTab_fnc_txt_size_inc;";
+			action="call cTab885_fnc_txt_size_inc;";
 			tooltip="Increase Font";
 		};
-		class btnSymDec: cTab_RscButton_TAD_SYM_DEC
+		class btnSymDec: cTab885_RscButton_TAD_SYM_DEC
 		{
 			idc=1610;
-			action="call cTab_fnc_txt_size_dec;";
+			action="call cTab885_fnc_txt_size_dec;";
 			tooltip="Decrease Font";
 		};
-		class btnBrtInc: cTab_RscButton_TAD_BRT_INC
+		class btnBrtInc: cTab885_RscButton_TAD_BRT_INC
 		{
 			idc=17;
-			action="['cTab_TAD_dlg'] call cTab_fnc_incBrightness;";
+			action="['cTab885_TAD_dlg'] call cTab885_fnc_incBrightness;";
 			tooltip="Increase Brightness";
 		};
-		class btnBrtDec: cTab_RscButton_TAD_BRT_DEC
+		class btnBrtDec: cTab885_RscButton_TAD_BRT_DEC
 		{
 			idc=18;
-			action="['cTab_TAD_dlg'] call cTab_fnc_decBrightness;";
+			action="['cTab885_TAD_dlg'] call cTab885_fnc_decBrightness;";
 			tooltip="Decrease Brightness";
 		};
-		class btnfunction: cTab_RscButton_TAD_OSB10
+		class btnfunction: cTab885_RscButton_TAD_OSB10
 		{
 			idc=1607;
-			action="['cTab_TAD_dlg'] call cTab_fnc_iconText_toggle;";
+			action="['cTab885_TAD_dlg'] call cTab885_fnc_iconText_toggle;";
 			tooltip="Toggle Text on/off";
 		};
-		class btnMapType: cTab_RscButton_TAD_OSB20
+		class btnMapType: cTab885_RscButton_TAD_OSB20
 		{
 			idc=19;
-			action="['cTab_TAD_dlg'] call cTab_fnc_mapType_toggle;";
+			action="['cTab885_TAD_dlg'] call cTab885_fnc_mapType_toggle;";
 			tooltip="Toggle Map Type (F6)";
 		};
-		class btnMapTools: cTab_RscButton_TAD_OSB18
+		class btnMapTools: cTab885_RscButton_TAD_OSB18
 		{
 			idc=20;
-			action="['cTab_TAD_dlg'] call cTab_fnc_toggleMapTools;";
+			action="['cTab885_TAD_dlg'] call cTab885_fnc_toggleMapTools;";
 			tooltip="Toggle Map Tools (F5)";
 		};
-		class btnF7: cTab_RscButton_TAD_OSB19
+		class btnF7: cTab885_RscButton_TAD_OSB19
 		{
 			idc=21;
-			action="['cTab_TAD_dlg'] call cTab_fnc_centerMapOnPlayerPosition;";
+			action="['cTab885_TAD_dlg'] call cTab885_fnc_centerMapOnPlayerPosition;";
 			tooltip="Center Map On Current Position (F7)";
 		};
 	};
 };
-class cTab_microDAGR_header: cTab_RscPicture
+class cTab885_microDAGR_header: cTab885_RscPicture
 {
 	idc=1;
 	text="#(argb,8,8,3)color(0,0,0,1)";
@@ -6671,43 +6671,43 @@ class cTab_microDAGR_header: cTab_RscPicture
 	w="((942)) / 2048  *  (safezoneH * 0.8 * 3/4)";
 	h="((94)) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_microDAGR_footer: cTab_microDAGR_header
+class cTab885_microDAGR_footer: cTab885_microDAGR_header
 {
 	idc=2;
 	y="((317) + (1296) - ((94))) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	h="(((94))) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_RscButton_microDAGR_LeftUp: cTab_RscButtonInv
+class cTab885_RscButton_microDAGR_LeftUp: cTab885_RscButtonInv
 {
 	x="(373) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	y="(400) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	w="(26) / 2048  *  (safezoneH * 0.8 * 3/4)";
 	h="(171) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_RscButton_microDAGR_LeftDown: cTab_RscButton_microDAGR_LeftUp
+class cTab885_RscButton_microDAGR_LeftDown: cTab885_RscButton_microDAGR_LeftUp
 {
 	y="(571) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 };
-class cTab_RscButton_microDAGR_LeftBtn: cTab_RscButtonInv
+class cTab885_RscButton_microDAGR_LeftBtn: cTab885_RscButtonInv
 {
 	x="(368) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	y="(829) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	w="(31) / 2048  *  (safezoneH * 0.8 * 3/4)";
 	h="(184) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_RscButton_microDAGR_RightUp: cTab_RscButton_microDAGR_LeftUp
+class cTab885_RscButton_microDAGR_RightUp: cTab885_RscButton_microDAGR_LeftUp
 {
 	x="(1689) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 };
-class cTab_RscButton_microDAGR_RightDown: cTab_RscButton_microDAGR_LeftDown
+class cTab885_RscButton_microDAGR_RightDown: cTab885_RscButton_microDAGR_LeftDown
 {
 	x="(1689) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 };
-class cTab_RscButton_microDAGR_RightBtn: cTab_RscButton_microDAGR_LeftBtn
+class cTab885_RscButton_microDAGR_RightBtn: cTab885_RscButton_microDAGR_LeftBtn
 {
 	x="(1689) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 };
-class cTab_RscText_microDAGR: cTab_RscText
+class cTab885_RscText_microDAGR: cTab885_RscText
 {
 	style=2;
 	w="((((942) - (24) * 4) / 3)) / 2048  *  (safezoneH * 0.8 * 3/4)";
@@ -6718,7 +6718,7 @@ class cTab_RscText_microDAGR: cTab_RscText
 	colorBackground[]={0,0,0,0};
 	shadow=0;
 };
-class cTab_microDAGR_RscMapControl: cTab_RscMapControl
+class cTab885_microDAGR_RscMapControl: cTab885_RscMapControl
 {
 	idc=1201;
 	text="#(argb,8,8,3)color(1,1,1,1)";
@@ -6741,7 +6741,7 @@ class cTab_microDAGR_RscMapControl: cTab_RscMapControl
 	ptsPerSquareObj="4 / (0.86 /  (safezoneH * 0.8))";
 	widthRailWay=1;
 };
-class cTab_microDAGR_background: cTab_RscPicture
+class cTab885_microDAGR_background: cTab885_RscPicture
 {
 	idc=1200;
 	text="";
@@ -6750,7 +6750,7 @@ class cTab_microDAGR_background: cTab_RscPicture
 	w="(safezoneH * 0.8 * 3/4)";
 	h="(safezoneH * 0.8)";
 };
-class cTab_microDAGR_cursor: cTab_RscPicture
+class cTab885_microDAGR_cursor: cTab885_RscPicture
 {
 	idc=3;
 	text="\a3\ui_f\data\IGUI\Cfg\WeaponCursors\cursoraimon_gs.paa";
@@ -6766,89 +6766,89 @@ class cTab_microDAGR_cursor: cTab_RscPicture
 		1
 	};
 };
-class cTab_microDAGR_btnF7: cTab_RscButton_microDAGR_LeftBtn
+class cTab885_microDAGR_btnF7: cTab885_RscButton_microDAGR_LeftBtn
 {
 	idc=4;
 	tooltip="Center Map On Current Position (F7)";
 };
-class cTab_microDAGR_btnbrtpls: cTab_RscButton_microDAGR_RightUp
+class cTab885_microDAGR_btnbrtpls: cTab885_RscButton_microDAGR_RightUp
 {
 	idc=1609;
-	action="call cTab_fnc_txt_size_inc;";
+	action="call cTab885_fnc_txt_size_inc;";
 	tooltip="Increase Font";
 };
-class cTab_microDAGR_btnbrtmns: cTab_RscButton_microDAGR_RightDown
+class cTab885_microDAGR_btnbrtmns: cTab885_RscButton_microDAGR_RightDown
 {
 	idc=1610;
-	action="call cTab_fnc_txt_size_dec;";
+	action="call cTab885_fnc_txt_size_dec;";
 	tooltip="Decrease Font";
 };
-class cTab_microDAGR_btnfunction: cTab_RscButton_microDAGR_RightBtn
+class cTab885_microDAGR_btnfunction: cTab885_RscButton_microDAGR_RightBtn
 {
 	idc=1607;
 	tooltip="Toggle Text on/off";
 };
-class cTab_microDAGR_btnMapType: cTab_RscButton_microDAGR_LeftUp
+class cTab885_microDAGR_btnMapType: cTab885_RscButton_microDAGR_LeftUp
 {
 	idc=5;
 	tooltip="Toggle Map Type (F6)";
 };
-class cTab_microDAGR_btnMapTools: cTab_RscButton_microDAGR_LeftDown
+class cTab885_microDAGR_btnMapTools: cTab885_RscButton_microDAGR_LeftDown
 {
 	idc=6;
 	tooltip="Toggle Map Tools (F5)";
 };
-class cTab_microDAGR_on_screen_battery: cTab_RscPicture
+class cTab885_microDAGR_on_screen_battery: cTab885_RscPicture
 {
 	idc=7;
-	text="\cTab\img\icon_battery_ca.paa";
+	text="\cTab885\img\icon_battery_ca.paa";
 	x="((((24) + (573)))) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	y="(((24) + (317)) + (((94) - (24)) - (50)) / 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	w="((50)) / 2048  *  (safezoneH * 0.8 * 3/4)";
 	h="((50)) / 2048  *  (safezoneH * 0.8)";
 	colorText[]={1,1,1,1};
 };
-class cTab_microDAGR_on_screen_time: cTab_RscText_microDAGR
+class cTab885_microDAGR_on_screen_time: cTab885_RscText_microDAGR
 {
 	idc=2613;
 	style=2;
 	x="((((24) + (573)) + (24) + (((942) - (24) * 4) / 3))) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	y="(((24) + (317))) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 };
-class cTab_microDAGR_on_screen_signalStrength: cTab_microDAGR_on_screen_battery
+class cTab885_microDAGR_on_screen_signalStrength: cTab885_microDAGR_on_screen_battery
 {
 	idc=8;
-	text="\cTab\img\icon_signalStrength_ca.paa";
+	text="\cTab885\img\icon_signalStrength_ca.paa";
 	x="(((-(24) + (573) + (942)) - (((942) - (24) * 4) / 3)) + (((942) - (24) * 4) / 3) - (50) * 2) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_microDAGR_on_screen_satellite: cTab_microDAGR_on_screen_battery
+class cTab885_microDAGR_on_screen_satellite: cTab885_microDAGR_on_screen_battery
 {
 	idc=9;
 	text="\a3\ui_f\data\map\Diary\signal_ca.paa";
 	x="(((-(24) + (573) + (942)) - (((942) - (24) * 4) / 3)) + (((942) - (24) * 4) / 3) - (50)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	colorText[]={1,1,1,1};
 };
-class cTab_microDAGR_on_screen_dirDegree: cTab_RscText_microDAGR
+class cTab885_microDAGR_on_screen_dirDegree: cTab885_RscText_microDAGR
 {
 	idc=2615;
 	style=0;
 	y="((-((94)) + (317) + (1296))) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	x="((((24) + (573)))) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 };
-class cTab_microDAGR_on_screen_grid: cTab_microDAGR_on_screen_dirDegree
+class cTab885_microDAGR_on_screen_grid: cTab885_microDAGR_on_screen_dirDegree
 {
 	idc=2612;
 	style=2;
 	x="((((24) + (573)) + (24) + (((942) - (24) * 4) / 3))) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 };
-class cTab_microDAGR_on_screen_dirOctant: cTab_microDAGR_on_screen_dirDegree
+class cTab885_microDAGR_on_screen_dirOctant: cTab885_microDAGR_on_screen_dirDegree
 {
 	idc=2616;
 	style=1;
 	x="(((-(24) + (573) + (942)) - (((942) - (24) * 4) / 3))) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 };
-class cTab_microDAGR_on_screen_hookGrid: cTab_RscText_microDAGR
+class cTab885_microDAGR_on_screen_hookGrid: cTab885_RscText_microDAGR
 {
 	idc=2617;
 	style=2;
@@ -6857,22 +6857,22 @@ class cTab_microDAGR_on_screen_hookGrid: cTab_RscText_microDAGR
 	colorText[]={1,1,1,0.5};
 	colorBackground[]={0,0,0,0.25};
 };
-class cTab_microDAGR_on_screen_hookElevation: cTab_microDAGR_on_screen_hookGrid
+class cTab885_microDAGR_on_screen_hookElevation: cTab885_microDAGR_on_screen_hookGrid
 {
 	idc=2620;
 	y="((-((94)) + (317) + (1296)) - (24) - ((94) - (24)) * 3) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 };
-class cTab_microDAGR_on_screen_hookDst: cTab_microDAGR_on_screen_hookGrid
+class cTab885_microDAGR_on_screen_hookDst: cTab885_microDAGR_on_screen_hookGrid
 {
 	idc=2619;
 	y="((-((94)) + (317) + (1296)) - (24) - ((94) - (24)) * 2) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 };
-class cTab_microDAGR_on_screen_hookDir: cTab_microDAGR_on_screen_hookGrid
+class cTab885_microDAGR_on_screen_hookDir: cTab885_microDAGR_on_screen_hookGrid
 {
 	idc=2618;
 	y="((-((94)) + (317) + (1296)) - (24) - ((94) - (24))) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 };
-class cTab_microDAGR_loadingtxt: cTab_RscText_microDAGR
+class cTab885_microDAGR_loadingtxt: cTab885_RscText_microDAGR
 {
 	idc=1000;
 	style=2;
@@ -6883,7 +6883,7 @@ class cTab_microDAGR_loadingtxt: cTab_RscText_microDAGR
 	h="(((1296) - (94) - ((94)))) / 2048  *  (safezoneH * 0.8)";
 	colorBackground[]={0,0,0,0};
 };
-class cTab_microDAGR_movingHandle_T: cTab_RscText_microDAGR
+class cTab885_microDAGR_movingHandle_T: cTab885_RscText_microDAGR
 {
 	idc=10;
 	moving=1;
@@ -6893,26 +6893,26 @@ class cTab_microDAGR_movingHandle_T: cTab_RscText_microDAGR
 	w="(2048 ) / 2048  *  (safezoneH * 0.8 * 3/4)";
 	h="((317)) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_microDAGR_movingHandle_B: cTab_microDAGR_movingHandle_T
+class cTab885_microDAGR_movingHandle_B: cTab885_microDAGR_movingHandle_T
 {
 	idc=11;
 	y="((317) + (1296)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	h="(2048  - ((317) + (1296))) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_microDAGR_movingHandle_L: cTab_microDAGR_movingHandle_T
+class cTab885_microDAGR_movingHandle_L: cTab885_microDAGR_movingHandle_T
 {
 	idc=12;
 	y="((317)) / 2048  *  (safezoneH * 0.8) +  (safezoneY + 0.1 * safezoneH)";
 	w="((573)) / 2048  *  (safezoneH * 0.8 * 3/4)";
 	h="((1296)) / 2048  *  (safezoneH * 0.8)";
 };
-class cTab_microDAGR_movingHandle_R: cTab_microDAGR_movingHandle_L
+class cTab885_microDAGR_movingHandle_R: cTab885_microDAGR_movingHandle_L
 {
 	idc=13;
 	x="((573) + (942)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
 	w="(2048  - ((573) + (942))) / 2048  *  (safezoneH * 0.8 * 3/4)";
 };
-class cTab_microDAGR_brightness: cTab_RscText_microDAGR
+class cTab885_microDAGR_brightness: cTab885_RscText_microDAGR
 {
 	idc=1005;
 	x="((573)) / 2048  *  (safezoneH * 0.8 * 3/4) +  (safezoneX + (safezoneW - safezoneH * 0.8 * 3/4) / 2)";
@@ -6921,21 +6921,21 @@ class cTab_microDAGR_brightness: cTab_RscText_microDAGR
 	h="((1296)) / 2048  *  (safezoneH * 0.8)";
 	colorBackground[]={0,0,0,0};
 };
-class cTab_microDAGR_dlg
+class cTab885_microDAGR_dlg
 {
 	idd=1776134;
 	movingEnable="true";
-	onLoad="_this call cTab_fnc_onIfOpen;";
-	onUnload="[] call cTab_fnc_onIfclose;";
-	onKeyDown="_this call cTab_fnc_onIfKeyDown;";
+	onLoad="_this call cTab885_fnc_onIfOpen;";
+	onUnload="[] call cTab885_fnc_onIfclose;";
+	onKeyDown="_this call cTab885_fnc_onIfKeyDown;";
 	objects[]={};
 	class controlsBackground
 	{
-		class screen: cTab_microDAGR_RscMapControl
+		class screen: cTab885_microDAGR_RscMapControl
 		{
-			onDraw="nop = _this call cTabOnDrawbftmicroDAGRdlg;";
-			onMouseMoving="cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
-			scaleDefault="(missionNamespace getVariable 'cTabMapScale') * 0.86 / (safezoneH * 0.8)";
+			onDraw="nop = _this call cTab885OnDrawbftmicroDAGRdlg;";
+			onMouseMoving="cTab885MapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
+			scaleDefault="(missionNamespace getVariable 'cTab885MapScale') * 0.86 / (safezoneH * 0.8)";
 		};
 		class screenTopo: screen
 		{
@@ -6945,87 +6945,87 @@ class cTab_microDAGR_dlg
 	};
 	class controls
 	{
-		class header: cTab_microDAGR_header
+		class header: cTab885_microDAGR_header
 		{
 		};
-		class footer: cTab_microDAGR_footer
+		class footer: cTab885_microDAGR_footer
 		{
 		};
-		class battery: cTab_microDAGR_on_screen_battery
+		class battery: cTab885_microDAGR_on_screen_battery
 		{
 		};
-		class time: cTab_microDAGR_on_screen_time
+		class time: cTab885_microDAGR_on_screen_time
 		{
 		};
-		class signalStrength: cTab_microDAGR_on_screen_signalStrength
+		class signalStrength: cTab885_microDAGR_on_screen_signalStrength
 		{
 		};
-		class satellite: cTab_microDAGR_on_screen_satellite
+		class satellite: cTab885_microDAGR_on_screen_satellite
 		{
 		};
-		class dirDegree: cTab_microDAGR_on_screen_dirDegree
+		class dirDegree: cTab885_microDAGR_on_screen_dirDegree
 		{
 		};
-		class grid: cTab_microDAGR_on_screen_grid
+		class grid: cTab885_microDAGR_on_screen_grid
 		{
 		};
-		class dirOctant: cTab_microDAGR_on_screen_dirOctant
+		class dirOctant: cTab885_microDAGR_on_screen_dirOctant
 		{
 		};
-		class btnbrtpls: cTab_microDAGR_btnbrtpls
+		class btnbrtpls: cTab885_microDAGR_btnbrtpls
 		{
 		};
-		class btnbrtmns: cTab_microDAGR_btnbrtmns
+		class btnbrtmns: cTab885_microDAGR_btnbrtmns
 		{
 		};
-		class hookGrid: cTab_microDAGR_on_screen_hookGrid
+		class hookGrid: cTab885_microDAGR_on_screen_hookGrid
 		{
 		};
-		class hookElevation: cTab_microDAGR_on_screen_hookElevation
+		class hookElevation: cTab885_microDAGR_on_screen_hookElevation
 		{
 		};
-		class hookDst: cTab_microDAGR_on_screen_hookDst
+		class hookDst: cTab885_microDAGR_on_screen_hookDst
 		{
 		};
-		class hookDir: cTab_microDAGR_on_screen_hookDir
+		class hookDir: cTab885_microDAGR_on_screen_hookDir
 		{
 		};
-		class loadingtxt: cTab_microDAGR_loadingtxt
+		class loadingtxt: cTab885_microDAGR_loadingtxt
 		{
 		};
-		class brightness: cTab_microDAGR_brightness
+		class brightness: cTab885_microDAGR_brightness
 		{
 		};
-		class background: cTab_microDAGR_background
+		class background: cTab885_microDAGR_background
 		{
 		};
-		class movingHandle_T: cTab_microDAGR_movingHandle_T
+		class movingHandle_T: cTab885_microDAGR_movingHandle_T
 		{
 		};
-		class movingHandle_B: cTab_microDAGR_movingHandle_B
+		class movingHandle_B: cTab885_microDAGR_movingHandle_B
 		{
 		};
-		class movingHandle_L: cTab_microDAGR_movingHandle_L
+		class movingHandle_L: cTab885_microDAGR_movingHandle_L
 		{
 		};
-		class movingHandle_R: cTab_microDAGR_movingHandle_R
+		class movingHandle_R: cTab885_microDAGR_movingHandle_R
 		{
 		};
-		class btnMapType: cTab_microDAGR_btnMapType
+		class btnMapType: cTab885_microDAGR_btnMapType
 		{
-			action="['cTab_microDAGR_dlg'] call cTab_fnc_mapType_toggle;";
+			action="['cTab885_microDAGR_dlg'] call cTab885_fnc_mapType_toggle;";
 		};
-		class btnMapTools: cTab_microDAGR_btnMapTools
+		class btnMapTools: cTab885_microDAGR_btnMapTools
 		{
-			action="['cTab_microDAGR_dlg'] call cTab_fnc_toggleMapTools;";
+			action="['cTab885_microDAGR_dlg'] call cTab885_fnc_toggleMapTools;";
 		};
-		class btnF7: cTab_microDAGR_btnF7
+		class btnF7: cTab885_microDAGR_btnF7
 		{
-			action="['cTab_microDAGR_dlg'] call cTab_fnc_centerMapOnPlayerPosition;";
+			action="['cTab885_microDAGR_dlg'] call cTab885_fnc_centerMapOnPlayerPosition;";
 		};
-		class btnfunction: cTab_microDAGR_btnfunction
+		class btnfunction: cTab885_microDAGR_btnfunction
 		{
-			action="['cTab_microDAGR_dlg'] call cTab_fnc_iconText_toggle;";
+			action="['cTab885_microDAGR_dlg'] call cTab885_fnc_iconText_toggle;";
 		};
 	};
 };
@@ -7033,12 +7033,12 @@ class CfgWeapons
 {
 	class CBA_MiscItem;
 	class CBA_MiscItem_ItemInfo;
-	class ItemcTab: CBA_MiscItem
+	class ItemcTab885: CBA_MiscItem
 	{
 		descriptionshort="Republic tactical datapad providing secure communications, mission data, and battlefield command access";
 		descriptionuse="<t color='#9cf953'>Use: </t>Show Commander's Tablet";
 		displayname="[885th] Datapad Integrated Command System [DICS]";
-		picture="\cTab\img\icon_dk10.paa";
+		picture="\cTab885\img\icon_dk10.paa";
 		model="\MRC\JLTS\contraband\Intel\datapad_civ.p3d";
 		scope=2;
 		author="Gundy-Riouken-Raspu";
@@ -7048,12 +7048,12 @@ class CfgWeapons
 			mass=12;
 		};
 	};
-	class ItemAndroid: ItemcTab
+	class ItemAndroid885: ItemcTab885
 	{
 		descriptionshort="SoroSuub Imagecaster";
 		descriptionuse="<t color='#9cf953'>Use: </t>Show ATAK";
 		displayname="[885th] Personal Holoprojector";
-		picture="\cTab\img\icon_Android.paa";
+		picture="\cTab885\img\icon_Android.paa";
 		model="\MRC\JLTS\contraband\Intel\holo.p3d";
 		scope=2;
 		class ItemInfo: CBA_MiscItem_ItemInfo
@@ -7062,12 +7062,12 @@ class CfgWeapons
 		};
 		author="Gundy-Riouken-Raspu";
 	};
-	class ItemMicroDAGR: ItemcTab
+	class ItemMicroDAGR885: ItemcTab885
 	{
 		descriptionshort="A hand-held electronic device used for inputting, storing, and displaying information";
 		descriptionuse="<t color='#9cf953'>Use: </t>Show MicroDAGR";
 		displayname="[885th] Mini Datapad [GPS]";
-		picture="\cTab\img\icon_MicroDAGR.paa";
+		picture="\cTab885\img\icon_MicroDAGR.paa";
 		model="\MRC\JLTS\contraband\Core_contraband\scanner_bounty.p3d";
 		class ItemInfo: CBA_MiscItem_ItemInfo
 		{
@@ -7075,12 +7075,12 @@ class CfgWeapons
 		};
 		author="Gundy-Riouken-Raspu";
 	};
-	class ItemcTabHCam: CBA_MiscItem
+	class ItemcTab885HCam: CBA_MiscItem
 	{
 		descriptionshort="An integrated helmet camera system used by the GAR to provide commanders with real-time battlefield feeds from clone troopers.";
 		descriptionuse="<t color='#9cf953'>Use: </t>Used to record and stream video";
 		displayname="[885th] Clone-cam";
-		picture="\cTab\img\cTab_helmetCam_ico.paa";
+		picture="\cTab885\img\cTab885_helmetCam_ico.paa";
 		scope=2;
 		author="Gundy-Riouken-Raspu";
 		simulation="Weapon";
@@ -7092,10 +7092,10 @@ class CfgWeapons
 };
 class CfgNotifications
 {
-	class cTabUavNotAval
+	class cTab885UavNotAval
 	{
-		title="cTab";
-		iconPicture="\cTab\img\15th_rugged_tab_ico.paa";
+		title="cTab885";
+		iconPicture="\cTab885\img\15th_rugged_tab_ico.paa";
 		iconText="";
 		color[]={1,1,1,1};
 		description="%1";
@@ -7103,10 +7103,10 @@ class CfgNotifications
 		priority=7;
 		difficulty[]={};
 	};
-	class cTabNewMsg
+	class cTab885NewMsg
 	{
-		title="cTab";
-		iconPicture="\cTab\img\icoUnopenedmail.paa";
+		title="cTab885";
+		iconPicture="\cTab885\img\icoUnopenedmail.paa";
 		iconText="";
 		color[]={1,1,1,1};
 		description="%1";
@@ -7114,10 +7114,10 @@ class CfgNotifications
 		priority=7;
 		difficulty[]={};
 	};
-	class cTabMsgSent
+	class cTab885MsgSent
 	{
-		title="cTab";
-		iconPicture="\cTab\img\icoUnopenedmail.paa";
+		title="cTab885";
+		iconPicture="\cTab885\img\icoUnopenedmail.paa";
 		iconText="";
 		color[]={1,1,1,1};
 		description="Your message has been sent.";
@@ -7129,10 +7129,10 @@ class CfgNotifications
 class RscTitles
 {
 	titles[]={};
-	class cTab_mapSize_dsp
+	class cTab885_mapSize_dsp
 	{
 		idd=13673;
-		onLoad="uiNamespace setVariable ['cTab_mapSize_dsp',_this select 0]";
+		onLoad="uiNamespace setVariable ['cTab885_mapSize_dsp',_this select 0]";
 		fadein=0;
 		fadeout=0;
 		duration=9.9999998e+010;
@@ -7140,7 +7140,7 @@ class RscTitles
 		objects[]={};
 		class controls
 		{
-			class mapSize: cTab_RscMapControl
+			class mapSize: cTab885_RscMapControl
 			{
 				idc=1110;
 				type=100;
@@ -7164,11 +7164,11 @@ class RscTitles
 			};
 		};
 	};
-	class cTab_Mail_ico_disp
+	class cTab885_Mail_ico_disp
 	{
 		idd=13672;
-		name="__cTabMailico";
-		onLoad="uiNamespace setVariable ['cTab_Mail_ico_disp', _this select 0]";
+		name="__cTab885Mailico";
+		onLoad="uiNamespace setVariable ['cTab885_Mail_ico_disp', _this select 0]";
 		fadein=0;
 		fadeout=0;
 		duration=9.9999998e+010;
@@ -7189,153 +7189,153 @@ class RscTitles
 				y="(safezoneY + safezoneH * 0.25)";
 				w="( (0.048) * 3/4)";
 				h="(0.048)";
-				text="\cTab\img\icon_mail_ca.paa";
+				text="\cTab885\img\icon_mail_ca.paa";
 			};
 		};
 	};
-	class cTab_RscButton_TAD_OSB: cTab_RscButtonInv
+	class cTab885_RscButton_TAD_OSB: cTab885_RscButtonInv
 	{
 		w="((134) / 2048  *  ( (0.86) * 3/4))";
 		h="((134) / 2048  *  ( (0.86)))";
 	};
-	class cTab_RscButton_TAD_OSB01: cTab_RscButton_TAD_OSB
+	class cTab885_RscButton_TAD_OSB01: cTab885_RscButton_TAD_OSB
 	{
 		x="((577) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((146) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB02: cTab_RscButton_TAD_OSB01
+	class cTab885_RscButton_TAD_OSB02: cTab885_RscButton_TAD_OSB01
 	{
 		x="((767) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB03: cTab_RscButton_TAD_OSB01
+	class cTab885_RscButton_TAD_OSB03: cTab885_RscButton_TAD_OSB01
 	{
 		x="((957) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB04: cTab_RscButton_TAD_OSB01
+	class cTab885_RscButton_TAD_OSB04: cTab885_RscButton_TAD_OSB01
 	{
 		x="((1147) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB05: cTab_RscButton_TAD_OSB01
+	class cTab885_RscButton_TAD_OSB05: cTab885_RscButton_TAD_OSB01
 	{
 		x="((1337) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB06: cTab_RscButton_TAD_OSB
+	class cTab885_RscButton_TAD_OSB06: cTab885_RscButton_TAD_OSB
 	{
 		x="((1782) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((563) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB07: cTab_RscButton_TAD_OSB06
+	class cTab885_RscButton_TAD_OSB07: cTab885_RscButton_TAD_OSB06
 	{
 		y="((760) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB08: cTab_RscButton_TAD_OSB06
+	class cTab885_RscButton_TAD_OSB08: cTab885_RscButton_TAD_OSB06
 	{
 		y="((957) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB09: cTab_RscButton_TAD_OSB06
+	class cTab885_RscButton_TAD_OSB09: cTab885_RscButton_TAD_OSB06
 	{
 		y="((1155) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB10: cTab_RscButton_TAD_OSB06
+	class cTab885_RscButton_TAD_OSB10: cTab885_RscButton_TAD_OSB06
 	{
 		y="((1352) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB11: cTab_RscButton_TAD_OSB
+	class cTab885_RscButton_TAD_OSB11: cTab885_RscButton_TAD_OSB
 	{
 		x="((1337) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((1811) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB12: cTab_RscButton_TAD_OSB11
+	class cTab885_RscButton_TAD_OSB12: cTab885_RscButton_TAD_OSB11
 	{
 		x="((1147) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB13: cTab_RscButton_TAD_OSB11
+	class cTab885_RscButton_TAD_OSB13: cTab885_RscButton_TAD_OSB11
 	{
 		x="((957) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB14: cTab_RscButton_TAD_OSB11
+	class cTab885_RscButton_TAD_OSB14: cTab885_RscButton_TAD_OSB11
 	{
 		x="((767) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB15: cTab_RscButton_TAD_OSB11
+	class cTab885_RscButton_TAD_OSB15: cTab885_RscButton_TAD_OSB11
 	{
 		x="((577) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_OSB16: cTab_RscButton_TAD_OSB
+	class cTab885_RscButton_TAD_OSB16: cTab885_RscButton_TAD_OSB
 	{
 		x="((132) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((1352) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB17: cTab_RscButton_TAD_OSB16
+	class cTab885_RscButton_TAD_OSB17: cTab885_RscButton_TAD_OSB16
 	{
 		y="((1155) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB18: cTab_RscButton_TAD_OSB16
+	class cTab885_RscButton_TAD_OSB18: cTab885_RscButton_TAD_OSB16
 	{
 		y="((957) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB19: cTab_RscButton_TAD_OSB16
+	class cTab885_RscButton_TAD_OSB19: cTab885_RscButton_TAD_OSB16
 	{
 		y="((760) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_OSB20: cTab_RscButton_TAD_OSB16
+	class cTab885_RscButton_TAD_OSB20: cTab885_RscButton_TAD_OSB16
 	{
 		y="((563) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_ADJ_INC: cTab_RscButtonInv
+	class cTab885_RscButton_TAD_ADJ_INC: cTab885_RscButtonInv
 	{
 		x="((124) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((257) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="((142) / 2048  *  ( (0.86) * 3/4))";
 		h="((119) / 2048  *  ( (0.86)))";
 	};
-	class cTab_RscButton_TAD_ADJ_DEC: cTab_RscButton_TAD_ADJ_INC
+	class cTab885_RscButton_TAD_ADJ_DEC: cTab885_RscButton_TAD_ADJ_INC
 	{
 		y="((376) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_DSP_INC: cTab_RscButton_TAD_ADJ_INC
+	class cTab885_RscButton_TAD_DSP_INC: cTab885_RscButton_TAD_ADJ_INC
 	{
 		x="((1782) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_DSP_DEC: cTab_RscButton_TAD_DSP_INC
+	class cTab885_RscButton_TAD_DSP_DEC: cTab885_RscButton_TAD_DSP_INC
 	{
 		y="((376) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_CON_INC: cTab_RscButton_TAD_ADJ_INC
+	class cTab885_RscButton_TAD_CON_INC: cTab885_RscButton_TAD_ADJ_INC
 	{
 		y="((1539) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_CON_DEC: cTab_RscButton_TAD_CON_INC
+	class cTab885_RscButton_TAD_CON_DEC: cTab885_RscButton_TAD_CON_INC
 	{
 		y="((1658) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_BRT_INC: cTab_RscButton_TAD_CON_INC
+	class cTab885_RscButton_TAD_BRT_INC: cTab885_RscButton_TAD_CON_INC
 	{
 		x="((1782) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_BRT_DEC: cTab_RscButton_TAD_BRT_INC
+	class cTab885_RscButton_TAD_BRT_DEC: cTab885_RscButton_TAD_BRT_INC
 	{
 		y="((1658) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_RscButton_TAD_SYM_INC: cTab_RscButtonInv
+	class cTab885_RscButton_TAD_SYM_INC: cTab885_RscButtonInv
 	{
 		x="((1663) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((1811) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="((119) / 2048  *  ( (0.86) * 3/4))";
 		h="((142) / 2048  *  ( (0.86)))";
 	};
-	class cTab_RscButton_TAD_SYM_DEC: cTab_RscButton_TAD_SYM_INC
+	class cTab885_RscButton_TAD_SYM_DEC: cTab885_RscButton_TAD_SYM_INC
 	{
 		x="((1544) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 	};
-	class cTab_RscButton_TAD_DNO: cTab_RscButtonInv
+	class cTab885_RscButton_TAD_DNO: cTab885_RscButtonInv
 	{
 		x="((234) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((1894) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="((142) / 2048  *  ( (0.86) * 3/4))";
 		h="((142) / 2048  *  ( (0.86)))";
 	};
-	class cTab_RscText_TAD: cTab_RscText
+	class cTab885_RscText_TAD: cTab885_RscText
 	{
 		style=2;
 		w="(((26)) / 2048  *  ( (0.86) * 3/4))";
@@ -7352,7 +7352,7 @@ class RscTitles
 		colorBackground[]={0,0,0,1};
 		shadow=0;
 	};
-	class cTab_TAD_upDownArrow: cTab_RscPicture
+	class cTab885_TAD_upDownArrow: cTab885_RscPicture
 	{
 		w="(((26)) / 2048  *  ( (0.86) * 3/4))";
 		h="(((32)) / 2048  *  ( (0.86)))";
@@ -7366,7 +7366,7 @@ class RscTitles
 		colorBackground[]={0,0,0,1};
 		text="\a3\ui_f\data\IGUI\Cfg\Actions\autohover_ca.paa";
 	};
-	class cTab_TAD_RscMapControl: cTab_RscMapControl
+	class cTab885_TAD_RscMapControl: cTab885_RscMapControl
 	{
 		text="#(argb,8,8,3)color(1,1,1,1)";
 		x="(((359)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7374,7 +7374,7 @@ class RscTitles
 		w="(((1330)) / 2048  *  ( (0.86) * 3/4))";
 		h="(((1345)) / 2048  *  ( (0.86)))";
 		scaleMax=1000;
-		scaleDefault="(missionNamespace getVariable 'cTabMapScale') * 0.86 / (safezoneH * 0.8)";
+		scaleDefault="(missionNamespace getVariable 'cTab885MapScale') * 0.86 / (safezoneH * 0.8)";
 		maxSatelliteAlpha=10000;
 		alphaFadeStartScale=10;
 		alphaFadeEndScale=10;
@@ -7389,7 +7389,7 @@ class RscTitles
 		ptsPerSquareObj="4 / (1)";
 		widthRailWay=1;
 	};
-	class cTab_TAD_RscMapControl_BLACK: cTab_TAD_RscMapControl
+	class cTab885_TAD_RscMapControl_BLACK: cTab885_TAD_RscMapControl
 	{
 		font="TahomaB";
 		sizeEx=0;
@@ -7754,7 +7754,7 @@ class RscTitles
 			coefMax=0;
 		};
 	};
-	class cTab_TAD_Map_Background: cTab_RscText
+	class cTab885_TAD_Map_Background: cTab885_RscText
 	{
 		idc=1;
 		x="(((359)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7763,7 +7763,7 @@ class RscTitles
 		h="(((1345)) / 2048  *  ( (0.86)))";
 		colorBackground[]={0,0,0,1};
 	};
-	class cTab_TAD_background: cTab_RscPicture
+	class cTab885_TAD_background: cTab885_RscPicture
 	{
 		idc=1200;
 		text="";
@@ -7772,7 +7772,7 @@ class RscTitles
 		w="( (0.86) * 3/4)";
 		h="( (0.86))";
 	};
-	class cTab_TAD_OSD_hookGrid: cTab_RscText_TAD
+	class cTab885_TAD_OSD_hookGrid: cTab885_RscText_TAD
 	{
 		idc=2617;
 		style=2;
@@ -7780,58 +7780,58 @@ class RscTitles
 		y="(((1398) - (53) * 0.5 + (53) * 1) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 6) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_hookElevation: cTab_TAD_OSD_hookGrid
+	class cTab885_TAD_OSD_hookElevation: cTab885_TAD_OSD_hookGrid
 	{
 		idc=2620;
 		x="((((1384)) - (26) * 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((1398) - (53) * 0.5 + (53) * 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 4) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_hookDir: cTab_TAD_OSD_hookGrid
+	class cTab885_TAD_OSD_hookDir: cTab885_TAD_OSD_hookGrid
 	{
 		idc=2618;
 		x="((((1384)) - (26) * 6) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((1398) - (53) * 0.5 + (53) * 0) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 8) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_hookToggleIconBackground: cTab_RscText_TAD
+	class cTab885_TAD_OSD_hookToggleIconBackground: cTab885_RscText_TAD
 	{
 		idc=2;
 		x="((((24) + (359)) + (36) - (26)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((((1023)) - (53)  / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_hookToggleIcon: cTab_TAD_upDownArrow
+	class cTab885_TAD_OSD_hookToggleIcon: cTab885_TAD_upDownArrow
 	{
 		idc=3;
 		x="((((24) + (359)) + (36) - (26)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((((1023)) - (32) / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_hookToggleText1: cTab_RscText_TAD
+	class cTab885_TAD_OSD_hookToggleText1: cTab885_RscText_TAD
 	{
 		idc=2621;
 		x="((((24) + (359)) + (36)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((((1023)) - (53)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 4) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_hookToggleText2: cTab_TAD_OSD_hookToggleText1
+	class cTab885_TAD_OSD_hookToggleText2: cTab885_TAD_OSD_hookToggleText1
 	{
 		idc=2626;
 		y="((((1023))) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_currentDirection: cTab_RscText_TAD
+	class cTab885_TAD_OSD_currentDirection: cTab885_RscText_TAD
 	{
 		idc=2615;
 		x="((((844)) - (26) * 4 / 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((-(24) + (371) + (1345)) - (53) * 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 4) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_currentElevation: cTab_TAD_OSD_currentDirection
+	class cTab885_TAD_OSD_currentElevation: cTab885_TAD_OSD_currentDirection
 	{
 		idc=2623;
 		x="((((1202)) - (26) * 5 / 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		w="(((26) * 5) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_centerMapText: cTab_RscText_TAD
+	class cTab885_TAD_OSD_centerMapText: cTab885_RscText_TAD
 	{
 		idc=4;
 		x="((((24) + (359)) + (36)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7839,7 +7839,7 @@ class RscTitles
 		w="(((26) * 3) / 2048  *  ( (0.86) * 3/4))";
 		text="CTR";
 	};
-	class cTab_TAD_loadingtxt: cTab_RscText_TAD
+	class cTab885_TAD_loadingtxt: cTab885_RscText_TAD
 	{
 		idc=1000;
 		style=2;
@@ -7849,7 +7849,7 @@ class RscTitles
 		w="(((1330)) / 2048  *  ( (0.86) * 3/4))";
 		h="(((1345)) / 2048  *  ( (0.86)))";
 	};
-	class cTab_TAD_OSD_cursor: cTab_RscPicture
+	class cTab885_TAD_OSD_cursor: cTab885_RscPicture
 	{
 		idc=5;
 		text="\a3\ui_f\data\IGUI\Cfg\WeaponCursors\cursoraimon_gs.paa";
@@ -7865,7 +7865,7 @@ class RscTitles
 			1
 		};
 	};
-	class cTab_TAD_OSD_navModeOrScale: cTab_RscText_TAD
+	class cTab885_TAD_OSD_navModeOrScale: cTab885_RscText_TAD
 	{
 		idc=2614;
 		x="(((-(24) + (359) + (1330)) - (38) * 4) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7874,7 +7874,7 @@ class RscTitles
 		h="(((82)) / 2048  *  ( (0.86)))";
 		sizeEx="(((66)) / 2048  *  ( (0.86)))";
 	};
-	class cTab_TAD_OSD_modeTAD: cTab_RscText_TAD
+	class cTab885_TAD_OSD_modeTAD: cTab885_RscText_TAD
 	{
 		idc=6;
 		x="((((661)) - (26) * 3 / 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7890,19 +7890,19 @@ class RscTitles
 		};
 		text="TAD";
 	};
-	class cTab_TAD_OSD_txtToggleIconBg: cTab_RscText_TAD
+	class cTab885_TAD_OSD_txtToggleIconBg: cTab885_RscText_TAD
 	{
 		idc=7;
 		x="(((-(24) + (359) + (1330)) - (36)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((1398) - (53) / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_txtToggleIcon: cTab_TAD_upDownArrow
+	class cTab885_TAD_OSD_txtToggleIcon: cTab885_TAD_upDownArrow
 	{
 		idc=8;
 		x="(((-(24) + (359) + (1330)) - (36)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((1398) - (32) / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_txtToggleText1: cTab_RscText_TAD
+	class cTab885_TAD_OSD_txtToggleText1: cTab885_RscText_TAD
 	{
 		idc=9;
 		x="(((-(24) + (359) + (1330)) - (36) - (26) * 3) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7910,40 +7910,40 @@ class RscTitles
 		w="(((26) * 3) / 2048  *  ( (0.86) * 3/4))";
 		text="TXT";
 	};
-	class cTab_TAD_OSD_txtToggleText2: cTab_RscText_TAD
+	class cTab885_TAD_OSD_txtToggleText2: cTab885_RscText_TAD
 	{
 		idc=2610;
 		x="(((-(24) + (359) + (1330)) - (36) - (26) * 3) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((1398)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 3) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_time: cTab_RscText_TAD
+	class cTab885_TAD_OSD_time: cTab885_RscText_TAD
 	{
 		idc=2613;
 		x="((((24) + (359))) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((-(24) + (371) + (1345)) - (53)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 5) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_currentGrid: cTab_RscText_TAD
+	class cTab885_TAD_OSD_currentGrid: cTab885_RscText_TAD
 	{
 		idc=2612;
 		x="((((1023)) - (26) * 6 / 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="(((-(24) + (371) + (1345)) - (53) * 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 6) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_OSD_mapToggleIconBg: cTab_RscText_TAD
+	class cTab885_TAD_OSD_mapToggleIconBg: cTab885_RscText_TAD
 	{
 		idc=10;
 		x="((((24) + (359)) + (36) - (26)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((((647)) - (53) / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_mapToggleIcon: cTab_TAD_upDownArrow
+	class cTab885_TAD_OSD_mapToggleIcon: cTab885_TAD_upDownArrow
 	{
 		idc=11;
 		x="((((24) + (359)) + (36) - (26)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((((647)) - (32) / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 	};
-	class cTab_TAD_OSD_mapToggleText1: cTab_RscText_TAD
+	class cTab885_TAD_OSD_mapToggleText1: cTab885_RscText_TAD
 	{
 		idc=12;
 		x="((((24) + (359)) + (36)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7951,14 +7951,14 @@ class RscTitles
 		w="(((26) * 3) / 2048  *  ( (0.86) * 3/4))";
 		text="MAP";
 	};
-	class cTab_TAD_OSD_mapToggleText2: cTab_RscText_TAD
+	class cTab885_TAD_OSD_mapToggleText2: cTab885_RscText_TAD
 	{
 		idc=2611;
 		x="((((24) + (359)) + (36)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		y="((((647))) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((26) * 4) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_movingHandle_T: cTab_RscText_TAD
+	class cTab885_TAD_movingHandle_T: cTab885_RscText_TAD
 	{
 		idc=13;
 		moving=1;
@@ -7968,26 +7968,26 @@ class RscTitles
 		w="((2048 ) / 2048  *  ( (0.86) * 3/4))";
 		h="(((371)) / 2048  *  ( (0.86)))";
 	};
-	class cTab_TAD_movingHandle_B: cTab_TAD_movingHandle_T
+	class cTab885_TAD_movingHandle_B: cTab885_TAD_movingHandle_T
 	{
 		idc=14;
 		y="(((371) + (1345)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		h="((2048  - ((371) + (1345))) / 2048  *  ( (0.86)))";
 	};
-	class cTab_TAD_movingHandle_L: cTab_TAD_movingHandle_T
+	class cTab885_TAD_movingHandle_L: cTab885_TAD_movingHandle_T
 	{
 		idc=15;
 		y="(((371)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2)))";
 		w="(((359)) / 2048  *  ( (0.86) * 3/4))";
 		h="(((1345)) / 2048  *  ( (0.86)))";
 	};
-	class cTab_TAD_movingHandle_R: cTab_TAD_movingHandle_L
+	class cTab885_TAD_movingHandle_R: cTab885_TAD_movingHandle_L
 	{
 		idc=16;
 		x="(((359) + (1330)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 		w="((2048  - ((359) + (1330))) / 2048  *  ( (0.86) * 3/4))";
 	};
-	class cTab_TAD_brightness: cTab_RscText_TAD
+	class cTab885_TAD_brightness: cTab885_RscText_TAD
 	{
 		idc=1005;
 		x="(((359)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -7996,7 +7996,7 @@ class RscTitles
 		h="(((1345)) / 2048  *  ( (0.86)))";
 		colorBackground[]={0,0,0,0};
 	};
-	class cTab_TAD_notification: cTab_RscText_TAD
+	class cTab885_TAD_notification: cTab885_RscText_TAD
 	{
 		idc=1620;
 		x="(((359) + ((1330) * 0.2) / 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
@@ -8011,24 +8011,24 @@ class RscTitles
 		};
 		colorBackground[]={1,1,1,1};
 	};
-	class cTab_TAD_dsp
+	class cTab885_TAD_dsp
 	{
 		idd=1775134;
 		movingEnable="true";
 		duration=9.9999998e+010;
 		fadeIn=0;
 		fadeOut=0;
-		onLoad="_this call cTab_fnc_onIfOpen;";
+		onLoad="_this call cTab885_fnc_onIfOpen;";
 		class controlsBackground
 		{
-			class mapBackground: cTab_TAD_Map_Background
+			class mapBackground: cTab885_TAD_Map_Background
 			{
 			};
-			class screen: cTab_TAD_RscMapControl
+			class screen: cTab885_TAD_RscMapControl
 			{
 				idc=1201;
-				onDraw="nop = _this call cTabOnDrawbftTAD;";
-				scaleDefault="missionNamespace getVariable 'cTabMapScale'";
+				onDraw="nop = _this call cTab885OnDrawbftTAD;";
+				scaleDefault="missionNamespace getVariable 'cTab885MapScale'";
 				colorGrid[]={0.1,0.1,0.1,0};
 				colorGridMap[]={0.1,0.1,0.1,0};
 			};
@@ -8037,91 +8037,91 @@ class RscTitles
 				idc=1202;
 				maxSatelliteAlpha=0;
 			};
-			class screenBlack: cTab_TAD_RscMapControl_BLACK
+			class screenBlack: cTab885_TAD_RscMapControl_BLACK
 			{
 				idc=1203;
-				onDraw="nop = _this call cTabOnDrawbftTAD;";
-				scaleDefault="missionNamespace getVariable 'cTabMapScale'";
+				onDraw="nop = _this call cTab885OnDrawbftTAD;";
+				scaleDefault="missionNamespace getVariable 'cTab885MapScale'";
 				colorGrid[]={0.1,0.1,0.1,0};
 				colorGridMap[]={0.1,0.1,0.1,0};
 			};
 		};
 		class controls
 		{
-			class navModeOrScale: cTab_TAD_OSD_navModeOrScale
+			class navModeOrScale: cTab885_TAD_OSD_navModeOrScale
 			{
 				x="(((-(24) + (359) + (1330)) - (38) * 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (0.05) * 3/4))";
 				w="(((38) * 2) / 2048  *  ( (0.86) * 3/4))";
 			};
-			class modeTAD: cTab_TAD_OSD_modeTAD
+			class modeTAD: cTab885_TAD_OSD_modeTAD
 			{
 			};
-			class txtToggleIconBg: cTab_TAD_OSD_txtToggleIconBg
+			class txtToggleIconBg: cTab885_TAD_OSD_txtToggleIconBg
 			{
 			};
-			class txtToggleIcon: cTab_TAD_OSD_txtToggleIcon
+			class txtToggleIcon: cTab885_TAD_OSD_txtToggleIcon
 			{
 			};
-			class txtToggleText1: cTab_TAD_OSD_txtToggleText1
+			class txtToggleText1: cTab885_TAD_OSD_txtToggleText1
 			{
 			};
-			class txtToggleText2: cTab_TAD_OSD_txtToggleText2
+			class txtToggleText2: cTab885_TAD_OSD_txtToggleText2
 			{
 			};
-			class time: cTab_TAD_OSD_time
+			class time: cTab885_TAD_OSD_time
 			{
 			};
-			class currentGrid: cTab_TAD_OSD_currentGrid
+			class currentGrid: cTab885_TAD_OSD_currentGrid
 			{
 			};
-			class mapToggleIconBg: cTab_TAD_OSD_mapToggleIconBg
+			class mapToggleIconBg: cTab885_TAD_OSD_mapToggleIconBg
 			{
 			};
-			class mapToggleIcon: cTab_TAD_OSD_mapToggleIcon
+			class mapToggleIcon: cTab885_TAD_OSD_mapToggleIcon
 			{
 			};
-			class mapToggleText1: cTab_TAD_OSD_mapToggleText1
+			class mapToggleText1: cTab885_TAD_OSD_mapToggleText1
 			{
 			};
-			class mapToggleText2: cTab_TAD_OSD_mapToggleText2
+			class mapToggleText2: cTab885_TAD_OSD_mapToggleText2
 			{
 			};
-			class hookToggleIconBackground: cTab_TAD_OSD_hookToggleIconBackground
+			class hookToggleIconBackground: cTab885_TAD_OSD_hookToggleIconBackground
 			{
 			};
-			class hookToggleIcon: cTab_TAD_OSD_hookToggleIcon
+			class hookToggleIcon: cTab885_TAD_OSD_hookToggleIcon
 			{
 			};
-			class hookToggleText1: cTab_TAD_OSD_hookToggleText1
+			class hookToggleText1: cTab885_TAD_OSD_hookToggleText1
 			{
 			};
-			class hookToggleText2: cTab_TAD_OSD_hookToggleText2
+			class hookToggleText2: cTab885_TAD_OSD_hookToggleText2
 			{
 			};
-			class on_screen_currentDirection: cTab_TAD_OSD_currentDirection
+			class on_screen_currentDirection: cTab885_TAD_OSD_currentDirection
 			{
 			};
-			class on_screen_currentElevation: cTab_TAD_OSD_currentElevation
+			class on_screen_currentElevation: cTab885_TAD_OSD_currentElevation
 			{
 			};
-			class on_screen_centerMapText: cTab_TAD_OSD_centerMapText
+			class on_screen_centerMapText: cTab885_TAD_OSD_centerMapText
 			{
 			};
-			class notification: cTab_TAD_notification
+			class notification: cTab885_TAD_notification
 			{
 			};
-			class loadingtxt: cTab_TAD_loadingtxt
+			class loadingtxt: cTab885_TAD_loadingtxt
 			{
 			};
-			class brightness: cTab_TAD_brightness
+			class brightness: cTab885_TAD_brightness
 			{
 			};
-			class background: cTab_TAD_background
+			class background: cTab885_TAD_background
 			{
 			};
 		};
 	};
-	class cTab_microDAGR_header: cTab_RscPicture
+	class cTab885_microDAGR_header: cTab885_RscPicture
 	{
 		idc=1;
 		text="#(argb,8,8,3)color(0,0,0,1)";
@@ -8130,43 +8130,43 @@ class RscTitles
 		w="((942)) / 2048  *  ( (0.86) * 3/4)";
 		h="((94)) / 2048  *  ( (0.86))";
 	};
-	class cTab_microDAGR_footer: cTab_microDAGR_header
+	class cTab885_microDAGR_footer: cTab885_microDAGR_header
 	{
 		idc=2;
 		y="((317) + (1296) - ((94))) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		h="(((94))) / 2048  *  ( (0.86))";
 	};
-	class cTab_RscButton_microDAGR_LeftUp: cTab_RscButtonInv
+	class cTab885_RscButton_microDAGR_LeftUp: cTab885_RscButtonInv
 	{
 		x="(373) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		y="(400) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		w="(26) / 2048  *  ( (0.86) * 3/4)";
 		h="(171) / 2048  *  ( (0.86))";
 	};
-	class cTab_RscButton_microDAGR_LeftDown: cTab_RscButton_microDAGR_LeftUp
+	class cTab885_RscButton_microDAGR_LeftDown: cTab885_RscButton_microDAGR_LeftUp
 	{
 		y="(571) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 	};
-	class cTab_RscButton_microDAGR_LeftBtn: cTab_RscButtonInv
+	class cTab885_RscButton_microDAGR_LeftBtn: cTab885_RscButtonInv
 	{
 		x="(368) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		y="(829) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		w="(31) / 2048  *  ( (0.86) * 3/4)";
 		h="(184) / 2048  *  ( (0.86))";
 	};
-	class cTab_RscButton_microDAGR_RightUp: cTab_RscButton_microDAGR_LeftUp
+	class cTab885_RscButton_microDAGR_RightUp: cTab885_RscButton_microDAGR_LeftUp
 	{
 		x="(1689) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 	};
-	class cTab_RscButton_microDAGR_RightDown: cTab_RscButton_microDAGR_LeftDown
+	class cTab885_RscButton_microDAGR_RightDown: cTab885_RscButton_microDAGR_LeftDown
 	{
 		x="(1689) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 	};
-	class cTab_RscButton_microDAGR_RightBtn: cTab_RscButton_microDAGR_LeftBtn
+	class cTab885_RscButton_microDAGR_RightBtn: cTab885_RscButton_microDAGR_LeftBtn
 	{
 		x="(1689) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 	};
-	class cTab_RscText_microDAGR: cTab_RscText
+	class cTab885_RscText_microDAGR: cTab885_RscText
 	{
 		style=2;
 		w="((((942) - (24) * 4) / 3)) / 2048  *  ( (0.86) * 3/4)";
@@ -8177,7 +8177,7 @@ class RscTitles
 		colorBackground[]={0,0,0,0};
 		shadow=0;
 	};
-	class cTab_microDAGR_RscMapControl: cTab_RscMapControl
+	class cTab885_microDAGR_RscMapControl: cTab885_RscMapControl
 	{
 		idc=1201;
 		text="#(argb,8,8,3)color(1,1,1,1)";
@@ -8200,7 +8200,7 @@ class RscTitles
 		ptsPerSquareObj="4 / (1)";
 		widthRailWay=1;
 	};
-	class cTab_microDAGR_background: cTab_RscPicture
+	class cTab885_microDAGR_background: cTab885_RscPicture
 	{
 		idc=1200;
 		text="";
@@ -8209,7 +8209,7 @@ class RscTitles
 		w="( (0.86) * 3/4)";
 		h="( (0.86))";
 	};
-	class cTab_microDAGR_cursor: cTab_RscPicture
+	class cTab885_microDAGR_cursor: cTab885_RscPicture
 	{
 		idc=3;
 		text="\a3\ui_f\data\IGUI\Cfg\WeaponCursors\cursoraimon_gs.paa";
@@ -8225,89 +8225,89 @@ class RscTitles
 			1
 		};
 	};
-	class cTab_microDAGR_btnF7: cTab_RscButton_microDAGR_LeftBtn
+	class cTab885_microDAGR_btnF7: cTab885_RscButton_microDAGR_LeftBtn
 	{
 		idc=4;
 		tooltip="Center Map On Current Position (F7)";
 	};
-	class cTab_microDAGR_btnbrtpls: cTab_RscButton_microDAGR_RightUp
+	class cTab885_microDAGR_btnbrtpls: cTab885_RscButton_microDAGR_RightUp
 	{
 		idc=1609;
-		action="call cTab_fnc_txt_size_inc;";
+		action="call cTab885_fnc_txt_size_inc;";
 		tooltip="Increase Font";
 	};
-	class cTab_microDAGR_btnbrtmns: cTab_RscButton_microDAGR_RightDown
+	class cTab885_microDAGR_btnbrtmns: cTab885_RscButton_microDAGR_RightDown
 	{
 		idc=1610;
-		action="call cTab_fnc_txt_size_dec;";
+		action="call cTab885_fnc_txt_size_dec;";
 		tooltip="Decrease Font";
 	};
-	class cTab_microDAGR_btnfunction: cTab_RscButton_microDAGR_RightBtn
+	class cTab885_microDAGR_btnfunction: cTab885_RscButton_microDAGR_RightBtn
 	{
 		idc=1607;
 		tooltip="Toggle Text on/off";
 	};
-	class cTab_microDAGR_btnMapType: cTab_RscButton_microDAGR_LeftUp
+	class cTab885_microDAGR_btnMapType: cTab885_RscButton_microDAGR_LeftUp
 	{
 		idc=5;
 		tooltip="Toggle Map Type (F6)";
 	};
-	class cTab_microDAGR_btnMapTools: cTab_RscButton_microDAGR_LeftDown
+	class cTab885_microDAGR_btnMapTools: cTab885_RscButton_microDAGR_LeftDown
 	{
 		idc=6;
 		tooltip="Toggle Map Tools (F5)";
 	};
-	class cTab_microDAGR_on_screen_battery: cTab_RscPicture
+	class cTab885_microDAGR_on_screen_battery: cTab885_RscPicture
 	{
 		idc=7;
-		text="\cTab\img\icon_battery_ca.paa";
+		text="\cTab885\img\icon_battery_ca.paa";
 		x="((((24) + (573)))) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		y="(((24) + (317)) + (((94) - (24)) - (50)) / 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		w="((50)) / 2048  *  ( (0.86) * 3/4)";
 		h="((50)) / 2048  *  ( (0.86))";
 		colorText[]={1,1,1,1};
 	};
-	class cTab_microDAGR_on_screen_time: cTab_RscText_microDAGR
+	class cTab885_microDAGR_on_screen_time: cTab885_RscText_microDAGR
 	{
 		idc=2613;
 		style=2;
 		x="((((24) + (573)) + (24) + (((942) - (24) * 4) / 3))) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		y="(((24) + (317))) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 	};
-	class cTab_microDAGR_on_screen_signalStrength: cTab_microDAGR_on_screen_battery
+	class cTab885_microDAGR_on_screen_signalStrength: cTab885_microDAGR_on_screen_battery
 	{
 		idc=8;
-		text="\cTab\img\icon_signalStrength_ca.paa";
+		text="\cTab885\img\icon_signalStrength_ca.paa";
 		x="(((-(24) + (573) + (942)) - (((942) - (24) * 4) / 3)) + (((942) - (24) * 4) / 3) - (50) * 2) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		colorText[]={1,1,1,1};
 	};
-	class cTab_microDAGR_on_screen_satellite: cTab_microDAGR_on_screen_battery
+	class cTab885_microDAGR_on_screen_satellite: cTab885_microDAGR_on_screen_battery
 	{
 		idc=9;
 		text="\a3\ui_f\data\map\Diary\signal_ca.paa";
 		x="(((-(24) + (573) + (942)) - (((942) - (24) * 4) / 3)) + (((942) - (24) * 4) / 3) - (50)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		colorText[]={1,1,1,1};
 	};
-	class cTab_microDAGR_on_screen_dirDegree: cTab_RscText_microDAGR
+	class cTab885_microDAGR_on_screen_dirDegree: cTab885_RscText_microDAGR
 	{
 		idc=2615;
 		style=0;
 		y="((-((94)) + (317) + (1296))) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		x="((((24) + (573)))) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 	};
-	class cTab_microDAGR_on_screen_grid: cTab_microDAGR_on_screen_dirDegree
+	class cTab885_microDAGR_on_screen_grid: cTab885_microDAGR_on_screen_dirDegree
 	{
 		idc=2612;
 		style=2;
 		x="((((24) + (573)) + (24) + (((942) - (24) * 4) / 3))) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 	};
-	class cTab_microDAGR_on_screen_dirOctant: cTab_microDAGR_on_screen_dirDegree
+	class cTab885_microDAGR_on_screen_dirOctant: cTab885_microDAGR_on_screen_dirDegree
 	{
 		idc=2616;
 		style=1;
 		x="(((-(24) + (573) + (942)) - (((942) - (24) * 4) / 3))) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 	};
-	class cTab_microDAGR_on_screen_hookGrid: cTab_RscText_microDAGR
+	class cTab885_microDAGR_on_screen_hookGrid: cTab885_RscText_microDAGR
 	{
 		idc=2617;
 		style=2;
@@ -8316,22 +8316,22 @@ class RscTitles
 		colorText[]={1,1,1,0.5};
 		colorBackground[]={0,0,0,0.25};
 	};
-	class cTab_microDAGR_on_screen_hookElevation: cTab_microDAGR_on_screen_hookGrid
+	class cTab885_microDAGR_on_screen_hookElevation: cTab885_microDAGR_on_screen_hookGrid
 	{
 		idc=2620;
 		y="((-((94)) + (317) + (1296)) - (24) - ((94) - (24)) * 3) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 	};
-	class cTab_microDAGR_on_screen_hookDst: cTab_microDAGR_on_screen_hookGrid
+	class cTab885_microDAGR_on_screen_hookDst: cTab885_microDAGR_on_screen_hookGrid
 	{
 		idc=2619;
 		y="((-((94)) + (317) + (1296)) - (24) - ((94) - (24)) * 2) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 	};
-	class cTab_microDAGR_on_screen_hookDir: cTab_microDAGR_on_screen_hookGrid
+	class cTab885_microDAGR_on_screen_hookDir: cTab885_microDAGR_on_screen_hookGrid
 	{
 		idc=2618;
 		y="((-((94)) + (317) + (1296)) - (24) - ((94) - (24))) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 	};
-	class cTab_microDAGR_loadingtxt: cTab_RscText_microDAGR
+	class cTab885_microDAGR_loadingtxt: cTab885_RscText_microDAGR
 	{
 		idc=1000;
 		style=2;
@@ -8342,7 +8342,7 @@ class RscTitles
 		h="(((1296) - (94) - ((94)))) / 2048  *  ( (0.86))";
 		colorBackground[]={0,0,0,0};
 	};
-	class cTab_microDAGR_movingHandle_T: cTab_RscText_microDAGR
+	class cTab885_microDAGR_movingHandle_T: cTab885_RscText_microDAGR
 	{
 		idc=10;
 		moving=1;
@@ -8352,26 +8352,26 @@ class RscTitles
 		w="(2048 ) / 2048  *  ( (0.86) * 3/4)";
 		h="((317)) / 2048  *  ( (0.86))";
 	};
-	class cTab_microDAGR_movingHandle_B: cTab_microDAGR_movingHandle_T
+	class cTab885_microDAGR_movingHandle_B: cTab885_microDAGR_movingHandle_T
 	{
 		idc=11;
 		y="((317) + (1296)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		h="(2048  - ((317) + (1296))) / 2048  *  ( (0.86))";
 	};
-	class cTab_microDAGR_movingHandle_L: cTab_microDAGR_movingHandle_T
+	class cTab885_microDAGR_movingHandle_L: cTab885_microDAGR_movingHandle_T
 	{
 		idc=12;
 		y="((317)) / 2048  *  ( (0.86)) +  (safeZoneY + safeZoneH -  (0.86) -  (0.2))";
 		w="((573)) / 2048  *  ( (0.86) * 3/4)";
 		h="((1296)) / 2048  *  ( (0.86))";
 	};
-	class cTab_microDAGR_movingHandle_R: cTab_microDAGR_movingHandle_L
+	class cTab885_microDAGR_movingHandle_R: cTab885_microDAGR_movingHandle_L
 	{
 		idc=13;
 		x="((573) + (942)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
 		w="(2048  - ((573) + (942))) / 2048  *  ( (0.86) * 3/4)";
 	};
-	class cTab_microDAGR_brightness: cTab_RscText_microDAGR
+	class cTab885_microDAGR_brightness: cTab885_RscText_microDAGR
 	{
 		idc=1005;
 		x="((573)) / 2048  *  ( (0.86) * 3/4) +  (safeZoneX +  (-0.05) * 3/4)";
@@ -8380,20 +8380,20 @@ class RscTitles
 		h="((1296)) / 2048  *  ( (0.86))";
 		colorBackground[]={0,0,0,0};
 	};
-	class cTab_microDAGR_dsp
+	class cTab885_microDAGR_dsp
 	{
 		idd=1776135;
 		movingEnable="true";
 		duration=9.9999998e+010;
 		fadeIn=0;
 		fadeOut=0;
-		onLoad="_this call cTab_fnc_onIfOpen;";
+		onLoad="_this call cTab885_fnc_onIfOpen;";
 		class controlsBackground
 		{
-			class screen: cTab_microDAGR_RscMapControl
+			class screen: cTab885_microDAGR_RscMapControl
 			{
-				onDraw="nop = _this call cTabOnDrawbftmicroDAGRdsp;";
-				scaleDefault="missionNamespace getVariable 'cTabMapScale'";
+				onDraw="nop = _this call cTab885OnDrawbftmicroDAGRdsp;";
+				scaleDefault="missionNamespace getVariable 'cTab885MapScale'";
 			};
 			class screenTopo: screen
 			{
@@ -8403,45 +8403,45 @@ class RscTitles
 		};
 		class controls
 		{
-			class header: cTab_microDAGR_header
+			class header: cTab885_microDAGR_header
 			{
 			};
-			class footer: cTab_microDAGR_footer
+			class footer: cTab885_microDAGR_footer
 			{
 			};
-			class battery: cTab_microDAGR_on_screen_battery
+			class battery: cTab885_microDAGR_on_screen_battery
 			{
 			};
-			class time: cTab_microDAGR_on_screen_time
+			class time: cTab885_microDAGR_on_screen_time
 			{
 			};
-			class signalStrength: cTab_microDAGR_on_screen_signalStrength
+			class signalStrength: cTab885_microDAGR_on_screen_signalStrength
 			{
 			};
-			class satellite: cTab_microDAGR_on_screen_satellite
+			class satellite: cTab885_microDAGR_on_screen_satellite
 			{
 			};
-			class dirDegree: cTab_microDAGR_on_screen_dirDegree
+			class dirDegree: cTab885_microDAGR_on_screen_dirDegree
 			{
 			};
-			class grid: cTab_microDAGR_on_screen_grid
+			class grid: cTab885_microDAGR_on_screen_grid
 			{
 			};
-			class dirOctant: cTab_microDAGR_on_screen_dirOctant
+			class dirOctant: cTab885_microDAGR_on_screen_dirOctant
 			{
 			};
-			class loadingtxt: cTab_microDAGR_loadingtxt
+			class loadingtxt: cTab885_microDAGR_loadingtxt
 			{
 			};
-			class brightness: cTab_microDAGR_brightness
+			class brightness: cTab885_microDAGR_brightness
 			{
 			};
-			class background: cTab_microDAGR_background
+			class background: cTab885_microDAGR_background
 			{
 			};
 		};
 	};
-	class cTab_RscText_Android: cTab_RscText
+	class cTab885_RscText_Android: cTab885_RscText
 	{
 		style=2;
 		w="((((1098) - (20) * 6) / 5)) / 2048  *  (0.86)";
@@ -8452,7 +8452,7 @@ class RscTitles
 		colorBackground[]={0,0,0,0};
 		shadow=0;
 	};
-	class cTab_android_RscMapControl: cTab_RscMapControl
+	class cTab885_android_RscMapControl: cTab885_RscMapControl
 	{
 		idc=1201;
 		text="#(argb,8,8,3)color(1,1,1,1)";
@@ -8461,7 +8461,7 @@ class RscTitles
 		w="(((1098))) / 2048  *  (0.86)";
 		h="(((626) - (60) - (0))) / 2048  *  ( (0.86) * 4/3)";
 		scaleMax=1000;
-		scaleDefault="(missionNamespace getVariable 'cTabMapScale') * 0.86 / safezoneH";
+		scaleDefault="(missionNamespace getVariable 'cTab885MapScale') * 0.86 / safezoneH";
 		maxSatelliteAlpha=10000;
 		alphaFadeStartScale=10;
 		alphaFadeEndScale=10;
@@ -8476,7 +8476,7 @@ class RscTitles
 		ptsPerSquareObj="4 / (1)";
 		widthRailWay=1;
 	};
-	class cTab_android_background: cTab_RscPicture
+	class cTab885_android_background: cTab885_RscPicture
 	{
 		idc=1200;
 		text="";
@@ -8485,37 +8485,37 @@ class RscTitles
 		w="(0.86)";
 		h="( (0.86) * 4/3)";
 	};
-	class cTab_android_btnBack: cTab_RscButtonInv
+	class cTab885_android_btnBack: cTab885_RscButtonInv
 	{
 		x="(1550) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		y="(806) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 		w="(102) / 2048  *  (0.86)";
 		h="(102) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_btnMenu: cTab_android_btnBack
+	class cTab885_android_btnMenu: cTab885_android_btnBack
 	{
 		y="(1140) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 	};
-	class cTab_android_btnHome: cTab_android_btnBack
+	class cTab885_android_btnHome: cTab885_android_btnBack
 	{
 		x="(1550) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		y="(972) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 	};
-	class cTab_android_btnPower: cTab_RscButtonInv
+	class cTab885_android_btnPower: cTab885_RscButtonInv
 	{
 		x="(1583) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		y="(1407) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 		w="(107) / 2048  *  (0.86)";
 		h="(48) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_notificationLight
+	class cTab885_android_notificationLight
 	{
 		x="(360) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		y="(834) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 		w="(35) / 2048  *  (0.86)";
 		h="(35) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_header: cTab_RscPicture
+	class cTab885_android_header: cTab885_RscPicture
 	{
 		idc=1;
 		text="#(argb,8,8,3)color(0,0,0,1)";
@@ -8524,56 +8524,56 @@ class RscTitles
 		w="((1098)) / 2048  *  (0.86)";
 		h="((60)) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_on_screen_battery: cTab_RscPicture
+	class cTab885_android_on_screen_battery: cTab885_RscPicture
 	{
 		idc=2;
-		text="\cTab\img\icon_battery_ca.paa";
+		text="\cTab885\img\icon_battery_ca.paa";
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (1 - 1))) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		y="((713) + ((60) - (42)) / 2) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 		w="((42)) / 2048  *  (0.86)";
 		h="((42)) / 2048  *  ( (0.86) * 4/3)";
 		colorText[]={1,1,1,1};
 	};
-	class cTab_android_on_screen_time: cTab_RscText_Android
+	class cTab885_android_on_screen_time: cTab885_RscText_Android
 	{
 		idc=2613;
 		style=2;
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (3 - 1))) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		y="((713) + ((60) - (38)) / 2) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 	};
-	class cTab_android_on_screen_signalStrength: cTab_android_on_screen_battery
+	class cTab885_android_on_screen_signalStrength: cTab885_android_on_screen_battery
 	{
 		idc=3;
-		text="\cTab\img\icon_signalStrength_ca.paa";
+		text="\cTab885\img\icon_signalStrength_ca.paa";
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (5 - 1)) + (((1098) - (20) * 6) / 5) - (42) * 2) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		colorText[]={1,1,1,1};
 	};
-	class cTab_android_on_screen_satellite: cTab_android_on_screen_battery
+	class cTab885_android_on_screen_satellite: cTab885_android_on_screen_battery
 	{
 		idc=4;
 		text="\a3\ui_f\data\map\Diary\signal_ca.paa";
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (5 - 1)) + (((1098) - (20) * 6) / 5) - (42)) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		colorText[]={1,1,1,1};
 	};
-	class cTab_android_on_screen_dirDegree: cTab_android_on_screen_time
+	class cTab885_android_on_screen_dirDegree: cTab885_android_on_screen_time
 	{
 		idc=2615;
 		style=0;
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (2 - 1))) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 	};
-	class cTab_android_on_screen_grid: cTab_android_on_screen_dirDegree
+	class cTab885_android_on_screen_grid: cTab885_android_on_screen_dirDegree
 	{
 		idc=2612;
 		style=1;
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (4 - 1))) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 	};
-	class cTab_android_on_screen_dirOctant: cTab_android_on_screen_dirDegree
+	class cTab885_android_on_screen_dirOctant: cTab885_android_on_screen_dirDegree
 	{
 		idc=2616;
 		style=1;
 		x="((((20) + (452)) + ((20) + (((1098) - (20) * 6) / 5)) * (1 - 1))) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 	};
-	class cTab_android_on_screen_hookGrid: cTab_RscText_Android
+	class cTab885_android_on_screen_hookGrid: cTab885_RscText_Android
 	{
 		idc=2617;
 		style=2;
@@ -8582,22 +8582,22 @@ class RscTitles
 		colorText[]={1,1,1,0.5};
 		colorBackground[]={0,0,0,0.25};
 	};
-	class cTab_android_on_screen_hookElevation: cTab_android_on_screen_hookGrid
+	class cTab885_android_on_screen_hookElevation: cTab885_android_on_screen_hookGrid
 	{
 		idc=2620;
 		y="((-(0) + (713) + (626)) - (20) - ((60) - (20)) * 3) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 	};
-	class cTab_android_on_screen_hookDst: cTab_android_on_screen_hookGrid
+	class cTab885_android_on_screen_hookDst: cTab885_android_on_screen_hookGrid
 	{
 		idc=2619;
 		y="((-(0) + (713) + (626)) - (20) - ((60) - (20)) * 2) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 	};
-	class cTab_android_on_screen_hookDir: cTab_android_on_screen_hookGrid
+	class cTab885_android_on_screen_hookDir: cTab885_android_on_screen_hookGrid
 	{
 		idc=2618;
 		y="((-(0) + (713) + (626)) - (20) - ((60) - (20))) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 	};
-	class cTab_android_loadingtxt: cTab_RscText_Android
+	class cTab885_android_loadingtxt: cTab885_RscText_Android
 	{
 		idc=1000;
 		style=2;
@@ -8608,7 +8608,7 @@ class RscTitles
 		h="(((626) - (60) - (0))) / 2048  *  ( (0.86) * 4/3)";
 		colorBackground[]={0.2,0.43099999,0.64700001,1};
 	};
-	class cTab_android_windowsBG: cTab_RscPicture
+	class cTab885_android_windowsBG: cTab885_RscPicture
 	{
 		idc=1210;
 		text="#(argb,8,8,3)color(0.2,0.431,0.647,1)";
@@ -8617,7 +8617,7 @@ class RscTitles
 		w="((1098)) / 2048  *  (0.86)";
 		h="((626)) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_movingHandle_T: cTab_RscText_Android
+	class cTab885_android_movingHandle_T: cTab885_RscText_Android
 	{
 		idc=5;
 		moving=1;
@@ -8627,26 +8627,26 @@ class RscTitles
 		w="(2048 ) / 2048  *  (0.86)";
 		h="((713)) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_movingHandle_B: cTab_android_movingHandle_T
+	class cTab885_android_movingHandle_B: cTab885_android_movingHandle_T
 	{
 		idc=6;
 		y="((713) + (626)) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 		h="(2048  - ((713) + (626))) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_movingHandle_L: cTab_android_movingHandle_T
+	class cTab885_android_movingHandle_L: cTab885_android_movingHandle_T
 	{
 		idc=7;
 		y="((713)) / 2048  *  ( (0.86) * 4/3) +  (safezoneY + safezoneH * 0.88 -  ( (0.86) * 4/3) * 0.72)";
 		w="((452)) / 2048  *  (0.86)";
 		h="((626)) / 2048  *  ( (0.86) * 4/3)";
 	};
-	class cTab_android_movingHandle_R: cTab_android_movingHandle_L
+	class cTab885_android_movingHandle_R: cTab885_android_movingHandle_L
 	{
 		idc=8;
 		x="((452) + (1098)) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
 		w="(2048  - ((452) + (1098))) / 2048  *  (0.86)";
 	};
-	class cTab_android_brightness: cTab_RscText_Android
+	class cTab885_android_brightness: cTab885_RscText_Android
 	{
 		idc=1005;
 		x="((452)) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
@@ -8655,7 +8655,7 @@ class RscTitles
 		h="((626)) / 2048  *  ( (0.86) * 4/3)";
 		colorBackground[]={0,0,0,0};
 	};
-	class cTab_android_notification: cTab_RscText_Android
+	class cTab885_android_notification: cTab885_RscText_Android
 	{
 		idc=1620;
 		x="(((452)) + (((1098)) * 0.2) / 2) / 2048  *  (0.86) +  (safezoneX -  (0.86) * 0.17)";
@@ -8663,22 +8663,22 @@ class RscTitles
 		w="(((1098)) * 0.8) / 2048  *  (0.86)";
 		colorBackground[]={0,0,0,1};
 	};
-	class cTab_Android_dsp
+	class cTab885_Android_dsp
 	{
 		idd=177383;
 		duration=9.9999998e+010;
 		fadeIn=0;
 		fadeOut=0;
-		onLoad="_this call cTab_fnc_onIfOpen;";
+		onLoad="_this call cTab885_fnc_onIfOpen;";
 		objects[]={};
 		class controlsBackground
 		{
-			class windowsBG: cTab_android_windowsBG
+			class windowsBG: cTab885_android_windowsBG
 			{
 			};
-			class screen: cTab_android_RscMapControl
+			class screen: cTab885_android_RscMapControl
 			{
-				onDraw="nop = _this call cTabOnDrawbftAndroidDsp;";
+				onDraw="nop = _this call cTab885OnDrawbftAndroidDsp;";
 			};
 			class screenTopo: screen
 			{
@@ -8688,40 +8688,40 @@ class RscTitles
 		};
 		class controls
 		{
-			class header: cTab_android_header
+			class header: cTab885_android_header
 			{
 			};
-			class battery: cTab_android_on_screen_battery
+			class battery: cTab885_android_on_screen_battery
 			{
 			};
-			class time: cTab_android_on_screen_time
+			class time: cTab885_android_on_screen_time
 			{
 			};
-			class signalStrength: cTab_android_on_screen_signalStrength
+			class signalStrength: cTab885_android_on_screen_signalStrength
 			{
 			};
-			class satellite: cTab_android_on_screen_satellite
+			class satellite: cTab885_android_on_screen_satellite
 			{
 			};
-			class dirDegree: cTab_android_on_screen_dirDegree
+			class dirDegree: cTab885_android_on_screen_dirDegree
 			{
 			};
-			class grid: cTab_android_on_screen_grid
+			class grid: cTab885_android_on_screen_grid
 			{
 			};
-			class dirOctant: cTab_android_on_screen_dirOctant
+			class dirOctant: cTab885_android_on_screen_dirOctant
 			{
 			};
-			class notification: cTab_android_notification
+			class notification: cTab885_android_notification
 			{
 			};
-			class loadingtxt: cTab_android_loadingtxt
+			class loadingtxt: cTab885_android_loadingtxt
 			{
 			};
-			class brightness: cTab_android_brightness
+			class brightness: cTab885_android_brightness
 			{
 			};
-			class background: cTab_android_background
+			class background: cTab885_android_background
 			{
 			};
 		};
@@ -8730,9 +8730,9 @@ class RscTitles
 class CfgVehicles
 {
 	class Box_NATO_WpsSpecial_F;
-	class Box_cTab_items: Box_NATO_WpsSpecial_F
+	class Box_cTab885_items: Box_NATO_WpsSpecial_F
 	{
-		displayname="[cTab] Computer Gear";
+		displayname="[885th] cTab Computer Gear";
 		icon="iconCrateLarge";
 		model="\A3\weapons_F\AmmoBoxes\WpnsBox_large_F";
 		scope=2;
@@ -8740,25 +8740,25 @@ class CfgVehicles
 		transportmaxweapons=12;
 		class TransportItems
 		{
-			class _xx_ItemcTab
+			class _xx_ItemcTab885
 			{
 				count=5;
-				name="ItemcTab";
+				name="ItemcTab885";
 			};
-			class _xx_ItemAndroid
+			class _xx_ItemAndroid885
 			{
 				count=15;
-				name="ItemAndroid";
+				name="ItemAndroid885";
 			};
-			class _xx_ItemMicroDAGR
+			class _xx_ItemMicroDAGR885
 			{
 				count=25;
-				name="ItemMicroDAGR";
+				name="ItemMicroDAGR885";
 			};
-			class _xx_ItemcTabHCam
+			class _xx_ItemcTab885HCam
 			{
 				count=25;
-				name="ItemcTabHCam";
+				name="ItemcTab885HCam";
 			};
 		};
 		class TransportMagazines
@@ -8772,21 +8772,21 @@ class CfgVehicles
 class CfgSounds
 {
 	sounds[]={};
-	class cTab_phoneVibrate
+	class cTab885_phoneVibrate
 	{
 		sound[]=
 		{
-			"\cTab\sounds\phoneVibrate.wss",
+			"\cTab885\sounds\phoneVibrate.wss",
 			1,
 			1
 		};
 		titles[]={};
 	};
-	class cTab_mailSent
+	class cTab885_mailSent
 	{
 		sound[]=
 		{
-			"\cTab\sounds\mailSent.wss",
+			"\cTab885\sounds\mailSent.wss",
 			1,
 			1
 		};

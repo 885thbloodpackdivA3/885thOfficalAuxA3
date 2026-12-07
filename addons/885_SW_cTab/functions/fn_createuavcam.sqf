@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_createUavCam
+	Name: cTab885_fnc_createUavCam
 	
 	Author(s):
 		Gundy
@@ -20,7 +20,7 @@
 		BOOLEAN - If UAV cam could be set up or not
 	
 	Example:
-		[str _uavVehicle,[[0,"rendertarget8"],[1,"rendertarget9"]]] call cTab_fnc_createUavCam;
+		[str _uavVehicle,[[0,"rendertarget8"],[1,"rendertarget9"]]] call cTab885_fnc_createUavCam;
 */
 
 private ["_renderTarget","_data","_seat","_uav","_uavCams","_seatName","_camPosMemPt","_camDirMemPt","_cam"];
@@ -31,10 +31,10 @@ _data = _this select 0;
 // see if given UAV name is still in the list of valid UAVs
 {
 	if (_data == str _x) exitWith {_uav = _x;};
-} count cTabUAVlist;
+} count cTab885UAVlist;
 
 // remove exisitng UAV cameras
-[] call cTab_fnc_deleteUAVcam;
+[] call cTab885_fnc_deleteUAVcam;
 
 // exit if requested UAV could not be found
 if (isNull _uav) exitWith {false};
@@ -74,14 +74,14 @@ _uavCams = _this select 1;
 			};
 			_cam camSetFov 0.5; // set default zoom
 		};
-		0 = cTabUAVcams pushBack [_uav,_renderTarget,_cam,_camPosMemPt,_camDirMemPt];
+		0 = cTab885UAVcams pushBack [_uav,_renderTarget,_cam,_camPosMemPt,_camDirMemPt];
 	};
 } count _uavCams;
 
 // set up event handler
-if !(cTabUAVcams isEqualTo []) exitWith {
-	if (isNil "cTabUavEventHandle") then {
-		cTabUavEventHandle = addMissionEventHandler ["Draw3D",{
+if !(cTab885UAVcams isEqualTo []) exitWith {
+	if (isNil "cTab885UavEventHandle") then {
+		cTab885UavEventHandle = addMissionEventHandler ["Draw3D",{
 			{
 				if !(isNil "_x") then {
 					_uav = _x select 0;
@@ -90,13 +90,13 @@ if !(cTabUAVcams isEqualTo []) exitWith {
 						_dir = (_uav selectionPosition (_x select 3)) vectorFromTo (_uav selectionPosition (_x select 4));
 						_cam setVectorDirAndUp [_dir,_dir vectorCrossProduct [-(_dir select 1), _dir select 0, 0]];
 					} else {
-						[_cam] call cTab_fnc_deleteUAVcam;
+						[_cam] call cTab885_fnc_deleteUAVcam;
 					};
 				};
-			} count cTabUAVcams;
+			} count cTab885UAVcams;
 		}];
 	};
-	cTabActUav = _uav;
+	cTab885ActUav = _uav;
 	true
 };
 

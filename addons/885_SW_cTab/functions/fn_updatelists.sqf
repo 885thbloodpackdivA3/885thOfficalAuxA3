@@ -1,19 +1,19 @@
 /*
-	Name: cTab_fnc_updateLists
+	Name: cTab885_fnc_updateLists
 	
 	Author(s):
 		Gundy, Riouken
 
 	Description:
-		Update lists of cTab units and vehicles
+		Update lists of cTab885 units and vehicles
 		Lists updated:
-			cTabBFTmembers
-			cTabBFTgroups
-			cTabBFTvehicles
-			cTabUAVlist
-			cTabHcamlist
+			cTab885BFTmembers
+			cTab885BFTgroups
+			cTab885BFTvehicles
+			cTab885UAVlist
+			cTab885Hcamlist
 		
-		List format (all except cTabHcamlist):
+		List format (all except cTab885Hcamlist):
 			Index 0: Unit object
 			Index 1: Path to icon A
 			Index 2: Path to icon B (either group size or wingmen)
@@ -27,33 +27,33 @@
 		BOOLEAN - Always TRUE
 	
 	Example:
-		call cTab_fnc_updateLists;
+		call cTab885_fnc_updateLists;
 */
 
-private ["_cTabBFTmembers","_cTabBFTgroups","_cTabBFTvehicles","_cTabUAVlist","_cTabHcamlist","_validSides","_playerEncryptionKey","_playerVehicle","_playerGroup","_updateInterface"];
+private ["_cTab885BFTmembers","_cTab885BFTgroups","_cTab885BFTvehicles","_cTab885UAVlist","_cTab885Hcamlist","_validSides","_playerEncryptionKey","_playerVehicle","_playerGroup","_updateInterface"];
 
-_cTabBFTmembers = []; // members of player's group
-_cTabBFTgroups = []; // other groups
-_cTabBFTvehicles = []; // all vehicles
-_cTabUAVlist =  []; // all remote controllable UAVs
-_cTabHcamlist = [];  // units with a helmet cam
+_cTab885BFTmembers = []; // members of player's group
+_cTab885BFTgroups = []; // other groups
+_cTab885BFTvehicles = []; // all vehicles
+_cTab885UAVlist =  []; // all remote controllable UAVs
+_cTab885Hcamlist = [];  // units with a helmet cam
 
-_validSides = call cTab_fnc_getPlayerSides;
+_validSides = call cTab885_fnc_getPlayerSides;
 
-_playerVehicle = vehicle cTab_player;
-_playerGroup = group cTab_player;
+_playerVehicle = vehicle cTab885_player;
+_playerGroup = group cTab885_player;
 
 /*
-cTabBFTmembers --- GROUP MEMBERS
+cTab885BFTmembers --- GROUP MEMBERS
 */
 {
-	if ((_x != cTab_player) && {[_x,["ItemcTab","ItemAndroid","ItemMicroDAGR"]] call cTab_fnc_checkGear}) then {
-		0 = _cTabBFTmembers pushBack [_x,_x call cTab_fnc_getInfMarkerIcon,"",name _x,str([_x] call CBA_fnc_getGroupIndex)];
+	if ((_x != cTab885_player) && {[_x,["ItemcTab885","ItemAndroid885","ItemMicroDAGR885"]] call cTab885_fnc_checkGear}) then {
+		0 = _cTab885BFTmembers pushBack [_x,_x call cTab885_fnc_getInfMarkerIcon,"",name _x,str([_x] call CBA_fnc_getGroupIndex)];
 	};
-} count units cTab_player;
+} count units cTab885_player;
 
 /*
-cTabBFTgroups --- GROUPS
+cTab885BFTgroups --- GROUPS
 Groups on our side that player is not a member of. Use the leader for positioning if he has a Tablet or Android.
 Else, search through the group and use the first member we find equipped with a Tablet or Android for positioning.
 */
@@ -61,9 +61,9 @@ Else, search through the group and use the first member we find equipped with a 
 	if ((side _x in _validSides) && {_x != _playerGroup}) then {
 		_leader = objNull;
 		call {
-			if ([leader _x,["ItemcTab","ItemAndroid"]] call cTab_fnc_checkGear) exitWith {_leader = leader _x;};
+			if ([leader _x,["ItemcTab885","ItemAndroid885"]] call cTab885_fnc_checkGear) exitWith {_leader = leader _x;};
 			{
-				if ([_x,["ItemcTab","ItemAndroid"]] call cTab_fnc_checkGear) exitWith {_leader = _x;};
+				if ([_x,["ItemcTab885","ItemAndroid885"]] call cTab885_fnc_checkGear) exitWith {_leader = _x;};
 			} count units _x;
 		};
 		if !(IsNull _leader) then {
@@ -73,20 +73,20 @@ Else, search through the group and use the first member we find equipped with a 
 				if (_groupSize <= 9) exitWith {"\A3\ui_f\data\map\markers\nato\group_1.paa"};
 				"\A3\ui_f\data\map\markers\nato\group_2.paa"
 			};
-			0 = _cTabBFTgroups pushBack [_leader,"\A3\ui_f\data\map\markers\nato\b_inf.paa",_sizeIcon,groupID _x,""];
+			0 = _cTab885BFTgroups pushBack [_leader,"\A3\ui_f\data\map\markers\nato\b_inf.paa",_sizeIcon,groupID _x,""];
 		};
 	};
 } count allGroups;
 
 /*
-cTabBFTvehicles --- VEHICLES
+cTab885BFTvehicles --- VEHICLES
 Vehciles on our side, that are not empty and that player is not sitting in.
 */
 {
 	if ((side _x in _validSides) && {count (crew _x) > 0} && {_x != _playerVehicle}) then {
 		_groupID = "";
 		_name = "";
-		_customName = _x getVariable ["cTab_groupId",""];
+		_customName = _x getVariable ["cTab885_groupId",""];
 		call {
 			if !(_customName isEqualTo "") exitWith {
 				_name = _customName;
@@ -99,17 +99,17 @@ Vehciles on our side, that are not empty and that player is not sitting in.
 		_iconA = "";
 		_iconB = "";
 		call {
-			if (_x isKindOf "MRAP_01_base_F") exitWith {_iconA = "\cTab\img\b_mech_inf_wheeled.paa";};
-			if (_x isKindOf "MRAP_02_base_F") exitWith {_iconA = "\cTab\img\b_mech_inf_wheeled.paa";};
-			if (_x isKindOf "MRAP_03_base_F") exitWith {_iconA = "\cTab\img\b_mech_inf_wheeled.paa";};
-			if (_x isKindOf "Wheeled_APC_F") exitWith {_iconA = "\cTab\img\b_mech_inf_wheeled.paa";};
+			if (_x isKindOf "MRAP_01_base_F") exitWith {_iconA = "\cTab885\img\b_mech_inf_wheeled.paa";};
+			if (_x isKindOf "MRAP_02_base_F") exitWith {_iconA = "\cTab885\img\b_mech_inf_wheeled.paa";};
+			if (_x isKindOf "MRAP_03_base_F") exitWith {_iconA = "\cTab885\img\b_mech_inf_wheeled.paa";};
+			if (_x isKindOf "Wheeled_APC_F") exitWith {_iconA = "\cTab885\img\b_mech_inf_wheeled.paa";};
 			if (_x isKindOf "Truck_F" && {getNumber (configfile >> "cfgVehicles" >> typeOf _x >> "transportSoldier") > 2}) exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_motor_inf.paa";};
 			if (_x isKindOf "Truck_F") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_support.paa";};
 			if (_x isKindOf "Car_F") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_motor_inf.paa";};
 			if (_x isKindOf "UAV") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_uav.paa";};
 			if (_x isKindOf "UAV_01_base_F") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_uav.paa";};
-			if (_x isKindOf "Helicopter") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_air.paa"; _iconB = "\cTab\img\icon_air_contact_ca.paa";};
-			if (_x isKindOf "Plane") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_plane.paa"; _iconB = "\cTab\img\icon_air_contact_ca.paa";};
+			if (_x isKindOf "Helicopter") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_air.paa"; _iconB = "\cTab885\img\icon_air_contact_ca.paa";};
+			if (_x isKindOf "Plane") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_plane.paa"; _iconB = "\cTab885\img\icon_air_contact_ca.paa";};
 			if (_x isKindOf "Tank" && {getNumber (configfile >> "cfgVehicles" >> typeOf _x >> "transportSoldier") > 6}) exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_mech_inf.paa";};
 			if (_x isKindOf "MBT_01_arty_base_F") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_art.paa";};
 			if (_x isKindOf "MBT_01_mlrs_base_F") exitWith {_iconA = "\A3\ui_f\data\map\markers\nato\b_art.paa";};
@@ -120,28 +120,28 @@ Vehciles on our side, that are not empty and that player is not sitting in.
 		call {
 			if (_iconA isEqualTo "" && {!(_x isKindOf "Static")} && {!(_x isKindOf "StaticWeapon")}) then {_iconA = "\A3\ui_f\data\map\markers\nato\b_unknown.paa";};
 			if (_iconA isEqualTo "") exitWith {};
-			0 = _cTabBFTvehicles pushBack [_x,_iconA,_iconB,_name,_groupID];
+			0 = _cTab885BFTvehicles pushBack [_x,_iconA,_iconB,_name,_groupID];
 		};
 	};
 } count vehicles;
 
 /*
-cTabUAVlist --- UAVs
+cTab885UAVlist --- UAVs
 */
 {
 	if (side _x in _validSides) then {
-		0 = _cTabUAVlist pushBack _x;
+		0 = _cTab885UAVlist pushBack _x;
 	};
 } count allUnitsUav;
 
 /*
-cTabHcamlist --- HELMET CAMS
-Units on our side, that have either helmets that have been specified to include a helmet cam, or ItemCTabHCAM in their inventory.
+cTab885Hcamlist --- HELMET CAMS
+Units on our side, that have either helmets that have been specified to include a helmet cam, or ItemcTab885HCAM in their inventory.
 */
 {
 	if (side _x in _validSides) then {
-		if (headgear _x in cTab_helmetClass_has_HCam || {[_x,["ItemcTabHCam"]] call cTab_fnc_checkGear}) then {
-			0 = _cTabHcamlist pushBack _x;
+		if (headgear _x in cTab885_helmetClass_has_HCam || {[_x,["ItemcTab885HCam"]] call cTab885_fnc_checkGear}) then {
+			0 = _cTab885Hcamlist pushBack _x;
 		};
 	};
 } count allUnits;
@@ -150,21 +150,21 @@ Units on our side, that have either helmets that have been specified to include 
 _updateInterface = [];
 
 // replace the global list arrays in the end so that we avoid them being empty unnecessarily
-cTabBFTmembers = [] + _cTabBFTmembers;
-cTabBFTgroups = [] + _cTabBFTgroups;
-cTabBFTvehicles = [] + _cTabBFTvehicles;
-if !(cTabUAVlist isEqualTo _cTabUAVlist) then {
-	cTabUAVlist = [] + _cTabUAVlist;
+cTab885BFTmembers = [] + _cTab885BFTmembers;
+cTab885BFTgroups = [] + _cTab885BFTgroups;
+cTab885BFTvehicles = [] + _cTab885BFTvehicles;
+if !(cTab885UAVlist isEqualTo _cTab885UAVlist) then {
+	cTab885UAVlist = [] + _cTab885UAVlist;
 	_updateInterface pushBack ["uavListUpdate",true];
 };
-if !(cTabHcamlist isEqualTo _cTabHcamlist) then {
-	cTabHcamlist = [] + _cTabHcamlist;
+if !(cTab885Hcamlist isEqualTo _cTab885Hcamlist) then {
+	cTab885Hcamlist = [] + _cTab885Hcamlist;
 	_updateInterface pushBack ["hCamListUpdate",true];
 };
 
 // call interface updates
 if (count _updateInterface > 0) then {
-	[_updateInterface] call cTab_fnc_updateInterface;
+	[_updateInterface] call cTab885_fnc_updateInterface;
 };
 
 true

@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_translateUserMarker
+	Name: cTab885_fnc_translateUserMarker
 	
 	Author(s):
 		Gundy
@@ -31,14 +31,14 @@
 		ARRAY - Translated marker data
 	
 	Example:
-		[[1714.35,5716.82],0,0,0,"12:00"] call cTab_fnc_translateUserMarker;
+		[[1714.35,5716.82],0,0,0,"12:00"] call cTab885_fnc_translateUserMarker;
 */
 
 private ["_pos","_markerIcon","_texture1","_markerSize","_texture2","_markerDir","_dir","_text","_align"];
 
 _pos = _this select 0;
 
-_color = cTabColorRed;
+_color = cTab885ColorRed;
 _markerIcon = _this select 1;
 _texture1 = call {
 	if (_markerIcon == 0) exitWith {"\A3\ui_f\data\map\markers\nato\o_inf.paa"};
@@ -48,19 +48,19 @@ _texture1 = call {
 	if (_markerIcon == 4) exitWith {"\A3\ui_f\data\map\markers\nato\o_air.paa";};
 	if (_markerIcon == 5) exitWith {"\A3\ui_f\data\map\markers\nato\o_plane.paa"};
 	if (_markerIcon == 6) exitWith {"\A3\ui_f\data\map\markers\nato\o_unknown.paa"};
-	if (_markerIcon == 7) exitWith {"\cTab\img\o_inf_rifle.paa"};
-	if (_markerIcon == 8) exitWith {"\cTab\img\o_inf_mg.paa"};
-	if (_markerIcon == 9) exitWith {"\cTab\img\o_inf_at.paa"};
-	if (_markerIcon == 10) exitWith {"\cTab\img\o_inf_mmg.paa"};
-	if (_markerIcon == 11) exitWith {"\cTab\img\o_inf_mat.paa"};
-	if (_markerIcon == 12) exitWith {"\cTab\img\o_inf_mmortar.paa"};
-	if (_markerIcon == 13) exitWith {"\cTab\img\o_inf_aa.paa"};
-	_color = cTabColorGreen;
+	if (_markerIcon == 7) exitWith {"\cTab885\img\o_inf_rifle.paa"};
+	if (_markerIcon == 8) exitWith {"\cTab885\img\o_inf_mg.paa"};
+	if (_markerIcon == 9) exitWith {"\cTab885\img\o_inf_at.paa"};
+	if (_markerIcon == 10) exitWith {"\cTab885\img\o_inf_mmg.paa"};
+	if (_markerIcon == 11) exitWith {"\cTab885\img\o_inf_mat.paa"};
+	if (_markerIcon == 12) exitWith {"\cTab885\img\o_inf_mmortar.paa"};
+	if (_markerIcon == 13) exitWith {"\cTab885\img\o_inf_aa.paa"};
+	_color = cTab885ColorGreen;
 	if (_markerIcon == 20) exitWith {"\A3\ui_f\data\map\markers\military\join_CA.paa"};
 	if (_markerIcon == 21) exitWith {"\A3\ui_f\data\map\markers\military\circle_CA.paa"};
 	if (_markerIcon == 22) exitWith {"\A3\ui_f\data\map\mapcontrol\Hospital_CA.paa"};
 	if (_markerIcon == 23) exitWith {"\A3\ui_f\data\map\markers\military\warning_CA.paa"};
-	_color = cTabColorBlue;
+	_color = cTab885ColorBlue;
 	if (_markerIcon == 30) exitWith {"\A3\ui_f\data\map\markers\nato\b_hq.paa"};
 	if (_markerIcon == 31) exitWith {"\A3\ui_f\data\map\markers\military\end_CA.paa"};
 	""

@@ -1,11 +1,11 @@
 /*
- 	Name: cTab_fnc_setSettings
+ 	Name: cTab885_fnc_setSettings
  	
  	Author(s):
 		Gundy
 
  	Description:
-		Write cTab settings. Will call cTab_updateInterface for any setting that changed.
+		Write cTab885 settings. Will call cTab885_updateInterface for any setting that changed.
 
 	Parameters:
 		0: STRING - Name of uiNamespace display / dialog variable
@@ -19,24 +19,24 @@
  		BOOLEAN - If settings could be stored
  	
  	Example:
-		["cTab_Tablet_dlg",[["mapType","SAT"],["mapScaleDsp","4"]]] call cTab_fnc_setSettings;
+		["cTab885_Tablet_dlg",[["mapType","SAT"],["mapScaleDsp","4"]]] call cTab885_fnc_setSettings;
 		
 		// Update mapWorldPos and update the interface even if the value has not changed
-		["cTab_Tablet_dlg",[["mapWorldPos",getPosASL vehicle player]],true,true] call cTab_fnc_setSettings;
+		["cTab885_Tablet_dlg",[["mapWorldPos",getPosASL vehicle player]],true,true] call cTab885_fnc_setSettings;
 		
 		// Update mapWorldPos and mapScale, but do not update the interface
-		["cTab_Tablet_dlg",[["mapWorldPos",getPosASL vehicle player],["mapScaleDsp","2"]],false] call cTab_fnc_setSettings;
+		["cTab885_Tablet_dlg",[["mapWorldPos",getPosASL vehicle player],["mapScaleDsp","2"]],false] call cTab885_fnc_setSettings;
 */
 
 private ["_propertyGroupName","_commonProperties","_groupProperties","_properties","_commonPropertiesUpdate","_combinedPropertiesUpdate","_key","_value","_currentValue","_updateInterface","_forceInterfaceUpdate"];
 
-_propertyGroupName = [cTabDisplayPropertyGroups,_this select 0] call cTab_fnc_getFromPairs;
+_propertyGroupName = [cTab885DisplayPropertyGroups,_this select 0] call cTab885_fnc_getFromPairs;
 
-// Exit with FALSE if uiNamespace variable cannot be found in cTabDisplayPropertyGroups
+// Exit with FALSE if uiNamespace variable cannot be found in cTab885DisplayPropertyGroups
 if (isNil "_propertyGroupName") exitWith {false};
 
-_commonProperties = [cTabSettings,"COMMON"] call cTab_fnc_getFromPairs;
-_groupProperties = [cTabSettings,_propertyGroupName] call cTab_fnc_getFromPairs;
+_commonProperties = [cTab885Settings,"COMMON"] call cTab885_fnc_getFromPairs;
+_groupProperties = [cTab885Settings,_propertyGroupName] call cTab885_fnc_getFromPairs;
 if (isNil "_groupProperties") then {_groupProperties = [];};
 
 _properties = _this select 1;
@@ -50,7 +50,7 @@ _combinedPropertiesUpdate = [];
 	_key = _x select 0;
 	_value = _x select 1;
 	call {
-		_currentValue = [_groupProperties,_key] call cTab_fnc_getFromPairs;
+		_currentValue = [_groupProperties,_key] call cTab885_fnc_getFromPairs;
 		if (!isNil "_currentValue") exitWith {
 			call {
 				if !(_currentValue isEqualTo _value) exitWith {
@@ -62,7 +62,7 @@ _combinedPropertiesUpdate = [];
 				};
 			};
 		};
-		_currentValue = [_commonProperties,_key] call cTab_fnc_getFromPairs;
+		_currentValue = [_commonProperties,_key] call cTab885_fnc_getFromPairs;
 		if (!isNil "_currentValue") then {
 			call {
 				if !(_currentValue isEqualTo _value) then {
@@ -76,18 +76,18 @@ _combinedPropertiesUpdate = [];
 		};
 	};
 } forEach _properties;
-[cTabSettings,_propertyGroupName,_groupProperties] call BIS_fnc_setToPairs;
-[cTabSettings,"COMMON",_commonProperties] call BIS_fnc_setToPairs;
+[cTab885Settings,_propertyGroupName,_groupProperties] call BIS_fnc_setToPairs;
+[cTab885Settings,"COMMON",_commonProperties] call BIS_fnc_setToPairs;
 
 // Finally, call an interface update for the updated properties, but only if the currently interface uses the same property group, if not, pass changed common properties only.
-if (!isNil "cTabIfOpen") then {
+if (!isNil "cTab885IfOpen") then {
 	call {
 		if (!_updateInterface) exitWith {};
-		if ((([cTabDisplayPropertyGroups,cTabIfOpen select 1] call cTab_fnc_getFromPairs) == _propertyGroupName) && {count _combinedPropertiesUpdate > 0}) exitWith {
-			[_combinedPropertiesUpdate] call cTab_fnc_updateInterface;
+		if ((([cTab885DisplayPropertyGroups,cTab885IfOpen select 1] call cTab885_fnc_getFromPairs) == _propertyGroupName) && {count _combinedPropertiesUpdate > 0}) exitWith {
+			[_combinedPropertiesUpdate] call cTab885_fnc_updateInterface;
 		};
 		if (count _commonPropertiesUpdate > 0) then {
-			[_commonPropertiesUpdate] call cTab_fnc_updateInterface;
+			[_commonPropertiesUpdate] call cTab885_fnc_updateInterface;
 		};
 	};
 };

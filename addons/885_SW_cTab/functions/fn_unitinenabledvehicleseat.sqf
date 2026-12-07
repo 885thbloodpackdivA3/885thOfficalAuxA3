@@ -1,11 +1,11 @@
 /*
- 	Name: cTab_fnc_unitInEnabledVehicleSeat
+ 	Name: cTab885_fnc_unitInEnabledVehicleSeat
  	
  	Author(s):
 		Gundy
 
  	Description:
-		Determines if a unit sits in the front-section of a cTab enabled vehicle.
+		Determines if a unit sits in the front-section of a cTab885 enabled vehicle.
 		The front seciton-of a vehilce is defined as:
 			- Ground vehicles, everyone in the same compartment as the driver, including the driver. Excluded are people sitting in the cargo / passenger compartment of a Truck or APC
 			- Aircraft, pilot and co-pilot / gunner, but not door gunners or any passengers
@@ -16,10 +16,10 @@
 		2: STRING - String of device to check for (current options are: "FBCB2" and "TAD")
  	
  	Returns:
-		BOOLEAN - True if unit is in the front-section of a cTab enabled vehicle, false if not
+		BOOLEAN - True if unit is in the front-section of a cTab885 enabled vehicle, false if not
  	
  	Example:
-		_playerHasCtabItem = [player,["ItemcTab","ItemAndroid","ItemMicroDAGR"]] call cTab_fnc_unitInEnabledVehicleSeat;
+		_playerHascTab885Item = [player,["ItemcTab885","ItemAndroid885","ItemMicroDAGR885"]] call cTab885_fnc_unitInEnabledVehicleSeat;
 */
 
 private ["_return","_unit","_vehicle","_type","_typeClassList","_cargoIndex","_cargoCompartments","_cargoIsCoDriver","_transportSoldier"];
@@ -33,8 +33,8 @@ _type = _this select 2;
 if (_vehicle isKindOf "ParachuteBase") exitWith {false};
 
 switch (_type) do {
-    case "FBCB2": {_typeClassList = cTab_vehicleClass_has_FBCB2;};
-	case "TAD": {_typeClassList = cTab_vehicleClass_has_TAD;};
+    case "FBCB2": {_typeClassList = cTab885_vehicleClass_has_FBCB2;};
+	case "TAD": {_typeClassList = cTab885_vehicleClass_has_TAD;};
 	default {_typeClassList = [];};
 };
 
@@ -60,7 +60,7 @@ switch (_type) do {
 				};
 			};
 			if (_type == "TAD") then {
-				if (_unit == _vehicle call cTab_fnc_getCopilot) then {_return = true};
+				if (_unit == _vehicle call cTab885_fnc_getCopilot) then {_return = true};
 			};
 		};
 	};

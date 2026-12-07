@@ -1,5 +1,5 @@
 /*
-	Name: cTab_fnc_deleteHelmetCam
+	Name: cTab885_fnc_deleteHelmetCam
 	
 	Author(s):
 		Gundy
@@ -14,18 +14,18 @@
 		BOOLEAN - TRUE
 	
 	Example:
-		call cTab_fnc_deleteHelmetCam;
+		call cTab885_fnc_deleteHelmetCam;
 
 */
 
 private ["_cam"];
 
-if (!isNil "cTabHcams") then {
-	_cam = cTabHcams select 0;
+if (!isNil "cTab885Hcams") then {
+	_cam = cTab885Hcams select 0;
 	_cam cameraEffect ["TERMINATE","BACK"];
 	camDestroy _cam;
-	deleteVehicle (cTabHcams select 1);
-	cTabHcams = nil;
+	deleteVehicle (cTab885Hcams select 1);
+	cTab885Hcams = nil;
 };
 
 true

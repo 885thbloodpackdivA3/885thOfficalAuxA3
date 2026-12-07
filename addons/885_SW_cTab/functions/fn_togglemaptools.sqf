@@ -1,5 +1,5 @@
 /*
- 	Name: cTab_fnc_toggleMapTools
+ 	Name: cTab885_fnc_toggleMapTools
  	
  	Author(s):
 		Gundy
@@ -15,13 +15,13 @@
 		BOOLEAN - Draw map tools
  	
  	Example:
-		cTabDrawMapTools = call cTab_fnc_toggleMapTools;
+		cTab885DrawMapTools = call cTab885_fnc_toggleMapTools;
 */
 
 private ["_displayName","_currentMapTools","_newMapTools"];
 
 _displayName = _this select 0;
-_currentMapTools = [_displayName,"mapTools"] call cTab_fnc_getSettings;
+_currentMapTools = [_displayName,"mapTools"] call cTab885_fnc_getSettings;
 _newMapTools = if (_currentMapTools) then {false} else {true};
-[_displayName,[["mapTools",_newMapTools]]] call cTab_fnc_setSettings;
+[_displayName,[["mapTools",_newMapTools]]] call cTab885_fnc_setSettings;
 _newMapTools
