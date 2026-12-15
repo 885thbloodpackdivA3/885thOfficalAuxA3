@@ -218,30 +218,31 @@ class CfgAmmo
 		};
 	};
 
-	// V-wing swarm missile: light, short-range dogfight missile on the 3AS Discord
-	// model (blue trail). Fired in quick pairs; two hits ~ one LAAT AA missile.
-	// Air targets only, nose cone lock, flares still work against it.
+	// V-wing swarm missile: fast, short-range dogfight missile on the 3AS Discord
+	// model (blue trail). Fired in quick pairs. Tuned fast (little time to react)
+	// and hard-hitting, mainly for use against AI. Air targets only, nose cone
+	// lock, flares (cmImmunity 0.8) are still the counter.
 	class 885th_VWING_Swarm_Missile : 3AS_Discord_Missile
 	{
 		warheadName = "HE";
-		hit = 160;
-		indirectHit = 70;
+		hit = 220;
+		indirectHit = 90;
 		indirectHitRange = 6;
 		proximityExplosionDistance = 10;
 		cmImmunity = 0.8;
 		lockSeekRadius = 0;
-		timeToLive = 9;
-		maneuvrability = 42;
+		timeToLive = 8;
+		maneuvrability = 50;
 		lockType = 0;
 		airLock = 2;
 		irLock = 1;
 		laserLock = 0;
 		nvLock = 0;
 		weaponLockSystem = "2 + 16";
-		initTime = 0.05;
-		maxSpeed = 780;
-		thrust = 280;
-		thrustTime = 4;
+		initTime = 0;
+		maxSpeed = 1100;
+		thrust = 500;
+		thrustTime = 3;
 		trackOversteer = 1;
 		trackLead = 0.9;
 		missileLockCone = 40;
