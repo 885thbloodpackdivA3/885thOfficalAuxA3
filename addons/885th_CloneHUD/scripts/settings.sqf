@@ -1176,6 +1176,17 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 	nil,
 	{}
 ] call CBA_fnc_addSetting;
+// Arma's own custom waypoint marker lives in that same layer, so Smart / Hide
+// hide it too. The Clone HUD can draw its own (intel.sqf marker layer).
+[
+	"BPD_CloneHUD_HUD_WAYPOINT",
+	"LIST",
+	["HUD Waypoint Marker","Draws your custom waypoint (Shift+click on the map) on the Clone HUD with its distance. Arma's own waypoint marker is hidden along with the crosshair in Smart / Hide. When crosshair is hidden: only then, so you never see two markers (default). Always: on foot, even when Arma's own shows. Off: never."],
+	["885th Clone HUD","3. Vanilla HUD"],
+	[[1,2,0],["When crosshair is hidden","Always (on foot)","Off"],0],
+	nil,
+	{}
+] call CBA_fnc_addSetting;
 
 [
 	"BPD_CloneHUD_HIDE_DUI",
@@ -1330,10 +1341,14 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 ///////////
 ["BPD_CloneHUD_PING_ENABLED","CHECKBOX",["Spotting Pings","Allow the Spot / Ping Target key (default Shift+T): marks what you aim at on your squad's HUD with a short callout. Server setting."],["885th Clone HUD","8. Intel & Jamming"],true,true,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PING_SCOPE","LIST",["Who Sees Pings","Server setting."],["885th Clone HUD","8. Intel & Jamming"],[[0,1],["Own squad","All friendlies in range"],0],true,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_PING_RANGE","SLIDER",["Ping Range (m)","For 'All friendlies in range': how far from the pinged spot you can be and still get it. Server setting."],["885th Clone HUD","8. Intel & Jamming"],[100,3000,800,0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PING_RANGE","SLIDER",["Ping Range (m)","For 'All friendlies in range': how far you can be and still get a ping (measured as set in 'Ping Range Measured From'). Your own squad always gets your pings. Server setting."],["885th Clone HUD","8. Intel & Jamming"],[100,3000,800,0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PING_RANGE_FROM","LIST",["Ping Range Measured From","For 'All friendlies in range'. The sender: troopers near the spotter get the ping, even when the target is far away (long-range spotting). The pinged spot: only troopers near the target get it (old behaviour). Server setting."],["885th Clone HUD","8. Intel & Jamming"],[[0,1],["The sender","The pinged spot"],0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_MARK_RANGE","SLIDER",["Marking Range (m)","How far away you can ping (Shift+T) or aim a Send Intel marker, on foot, through optics or from a drone camera. 5000 m is the engine's limit. Server setting."],["885th Clone HUD","8. Intel & Jamming"],[500,5000,5000,0],true,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PING_DURATION","SLIDER",["Ping Marker Time (s)","How long a ping marker stays up. Server setting."],["885th Clone HUD","8. Intel & Jamming"],[5,60,20,0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PING_MAP","CHECKBOX",["Pings on the Map","Pings you receive also drop a marker on your main map (red CONTACT, blue friendly, yellow civilian, white mark), which clears after 'Ping Map Marker Time'. Per player."],["885th Clone HUD","8. Intel & Jamming"],true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PING_MAP_TIME","SLIDER",["Ping Map Marker Time (s)","How long a ping's map marker stays on your map. A new ping from the same trooper replaces it. Per player."],["885th Clone HUD","8. Intel & Jamming"],[10,600,90,0],nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_INTEL_SENDERS","LIST",["Who Can Send Intel","Who gets 'Send Intel' in the Clone HUD ACE menu (Zeus can always use the ZEN module). Server setting."],["885th Clone HUD","8. Intel & Jamming"],[[0,1],["Squad leaders + Zeus","Everyone"],0],true,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_INTEL_MAP","CHECKBOX",["Intel on the Map","Intel and objectives sent with a marker also show on your map (blue ? intel, orange ! priority, green objective), for as long as the 3D marker stays. Per player."],["885th Clone HUD","8. Intel & Jamming"],true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_INTEL_MAP","CHECKBOX",["Intel on the Map","Intel and objectives sent with a marker also show on your map (blue ? intel, orange ! priority, green objective, red X enemy), for as long as the 3D marker stays. Per player."],["885th Clone HUD","8. Intel & Jamming"],true,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_OBJ_DONE_TIME","SLIDER",["Completed Objective Marker Time (s)","After Zeus completes an objective ('Complete HUD Objective' module) its map marker stays greyed out as COMPLETE for this long (the 3D marker up to 30 s). 0 = keep it on the map. Server setting."],["885th Clone HUD","8. Intel & Jamming"],[0,600,60,0],true,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_OBJ_NOTIFY","CHECKBOX",["Objective Complete Card","Show the game's 'Task Completed' card and sound when an objective is completed. Off: just the HUD line and a bell."],["885th Clone HUD","8. Intel & Jamming"],true,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_INTEL_YELLOW","CHECKBOX",["Yellow Team Sends Mission-Wide","Troopers assigned to Yellow fireteam get 'Send Intel' too, and can send it to every squad in the mission (all friendly player squads), not just their own. Server setting."],["885th Clone HUD","8. Intel & Jamming"],true,true,{}] call CBA_fnc_addSetting;
@@ -1490,7 +1505,8 @@ BPD_CloneHUD_fnc_relayout = {
 	["INTEL",   "Intel Log",             "intel log panel",                       1,   0.5,  0.2, 1],
 	["KILLS",   "Kill Counter",          "kill counter panel",                    8,   1,    0.25, 0.85],
 	["FLIGHT",  "Flight Readout",        "pilot flight readout (pilot helmets, in aircraft)", 3, 0, 0.5, 0.9],
-	["CALLOUT", "Bearing & Range Bar",   "bearing / range callout bar",    8,   0.5,  0.165, 1]
+	["CALLOUT", "Bearing & Range Bar",   "bearing / range callout bar",    8,   0.5,  0.165, 1],
+	["PRADAR",  "Pilot Radar",           "Pilot HUD radar scope (pilot helmets, in aircraft)", 5, 0, 1, 1]
 ];
 
 // Pilot mode (pilotMode.sqf) - pilot helmets only, in an aircraft only.
@@ -1515,6 +1531,30 @@ private _pl = ["885th Clone HUD","13. Pilot"];
 ["BPD_CloneHUD_PILOT_HUD_3RD","CHECKBOX",["Pilot HUD in 3rd Person","Also draw the Pilot HUD in third person (from the camera)."],_pl,false,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_VANILLA","LIST",["Vanilla / ACE Vehicle HUD","Pilot helmets in an aircraft. Keep: Arma's / ACE's vehicle panels stay. Hide Vehicle Info: the weapon panel and the aircraft status panel / icons go - the Pilot HUD, Cockpit Ammo Counter and Flight Readout show all of that. Hide All: also the radar / sensor panels and compass. Uses ACE UI when ACE is loaded; works without 'Replace Vanilla HUD'."],_pl,[[0,1,2],["Keep","Hide vehicle info","Hide all"],1],nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_PILOT_SEATS","LIST",["Pilot Mode Seats","Which seats get pilot mode (declutter + flight readout) when wearing a pilot helmet."],_pl,[[0,1],["Any aircraft seat","Pilot and co-pilot only"],0],nil,{}] call CBA_fnc_addSetting;
+// Pilot Datalink (pilotDatalink.sqf) - squad-only shot / lock sharing
+["BPD_CloneHUD_PDL","CHECKBOX",["Pilot Datalink","When a squadmate fires from an aircraft, pilots in the same squad see what they're engaging on the Pilot HUD (bracket + tag on the target, optional line from their aircraft) and on the Tac Map, so two ships don't waste ordnance on one target. Locked missiles report their lock; guns and rockets report where they're aimed. Squad only, pilot helmets only; cut by datalink jamming. Server setting."],_pl,true,true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PDL_SENDERS","LIST",["Datalink Senders","Whose shots go on the datalink. Pilot helmets: only squadmates in a pilot helmet (pilots and pilot gunners). Anyone in an aircraft: also non-pilot door gunners in the squad. Server setting."],_pl,[[0,1],["Pilot helmets","Anyone in an aircraft"],0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PDL_TIME","SLIDER",["Datalink Track Time (s)","How long a squadmate's target stays marked after their last shot. Server setting."],_pl,[2,20,6,0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PDL_LINES","CHECKBOX",["Datalink Shot Lines","Draw a line from each squadmate's aircraft to their target (team colour). Off: brackets and tags only."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PDL_LOG","CHECKBOX",["Datalink Lock Log","Only for a target you deliberately lock (your Lock Target / Next Target keys - not whatever the crosshair passes over). When you lock an enemy from an aircraft, the message log reads LOCK ... SCANNING, then FREE TO ENGAGE or '<callsign> ENGAGING' (a wingman in your squad is already locked on or firing at it), and again if that changes while you hold the lock."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PDL_CLEAR","CHECKBOX",["Datalink CLEAR Cue","A green CLEAR under your target when no squadmate is on it (a flashing TAKEN warning always shows when one is)."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+// Pilot Radar (pilotRadar.sqf)
+["BPD_CloneHUD_RADAR","CHECKBOX",["Radar Scope","Pilot HUD: a heading-up radar scope in the corner - contacts from the aircraft's own sensors (red enemy, blue friendly, yellow unknown), squadmates and callsigned pilots, wingman targets and your target. Scope range: 'Cycle Pilot Radar Range' keybind."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_RANGE","LIST",["Radar Start Range","Scope range when you first get in. Change it in flight with the 'Cycle Pilot Radar Range' keybind."],_pl,[[0,1,2,3],["2 km","4 km","8 km","16 km"],2],nil,{}] call CBA_fnc_addSetting;
+// Pilot radar position / size: 2. Layout - Pilot Radar (key PRADAR)
+["BPD_CloneHUD_RADAR_SWEEP","CHECKBOX",["Radar Sweep","A scan beam turns round the scope and flashes each contact as it passes. Contacts (with name and range tags) are always live either way."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_SWEEP_TIME","SLIDER",["Radar Sweep Time (s)","Seconds for one full turn of the beam."],_pl,[1,8,3,1],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_LOG","CHECKBOX",["Radar Scan Log","In the aircraft, a radar scan runs on entry and then on a timer: 'RADAR SCAN...' in the message log, then how many aircraft are inside the scope range (hostile / friendly / unknown)."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_LOG_TIME","SLIDER",["Radar Scan Interval (s)","Seconds between radar scan log reports."],_pl,[10,300,60,0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_PING","CHECKBOX",["Radar Sweep Ping","A soft sonar ping each time the beam passes the nose."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_BOXES","CHECKBOX",["Radar Target Boxes","Small bracket with name and range on every non-friendly radar contact within scope range."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+// Pilot Callsigns (pilotCallsign.sqf)
+["BPD_CloneHUD_CS","CHECKBOX",["Pilot Callsigns","Pilot helmets can set a callsign (ACE self-interaction > Clone HUD > Pilot Callsign...). Other pilots get an ONLINE / OFFLINE notice, see it over the aircraft on the Pilot HUD and next to the pilot on the map, and the Pilot Datalink uses it. Server setting."],_pl,true,true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_CS_NOTIFY","LIST",["Callsign Notices","Which pilots get the ONLINE / OFFLINE notice. Server setting."],_pl,[[0,1],["All friendly pilots","Own squad pilots"],0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_CS_MAP","LIST",["Callsigns on Map","Callsigns written next to the pilot / their aircraft on the main map and the Tac Map, like the blue force tracker. Server setting."],_pl,[[2,1,0],["Everyone","Pilots only","Off"],0],true,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_CS_HUD","CHECKBOX",["Callsign Tags on Pilot HUD","Name tag with range over other callsigned pilots' aircraft on your Pilot HUD."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_CS_HUD_RANGE","SLIDER",["Callsign Tag Range (m)","How far away callsign tags show on the Pilot HUD."],_pl,[500,10000,6000,0],nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_PDL_MAP","CHECKBOX",["Datalink on Tac Map","Show squadmates' targets and shot lines on the Clone HUD Tac Map too."],_pl,true,nil,{}] call CBA_fnc_addSetting;
 
 // Bearing & Range callout bar (callout.sqf) - per player, all live
 private _br = ["885th Clone HUD","15. Bearing & Range"];

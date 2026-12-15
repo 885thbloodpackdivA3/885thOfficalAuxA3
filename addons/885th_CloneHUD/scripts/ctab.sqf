@@ -404,6 +404,8 @@ BPD_CloneHUD_fnc_tacmapDraw = {
 			_map drawIcon [_icon, _rgba, _pos, 20, 20, 0, "", 0, 0.03, "RobotoCondensedBold", "right"];
 		} forEach BPD_CloneHUD_intelMarkers;
 	};
+	if (!isNil "BPD_CloneHUD_fnc_pdlMapDraw") then { [_map] call BPD_CloneHUD_fnc_pdlMapDraw; };
+	if (!_jammed && {!isNil "BPD_CloneHUD_fnc_csMapDraw"}) then { [_map] call BPD_CloneHUD_fnc_csMapDraw; };
 	// self - cTab's own arrow, colour and size
 	_map drawIcon [
 		"\A3\ui_f\data\map\VehicleIcons\iconmanvirtual_ca.paa",
@@ -491,6 +493,7 @@ BPD_CloneHUD_fnc_addAceMenu = {
 		// squad lead: complete / clear intel that reached them, like the Zeus module
 		["BPD_CloneHUD_resolveIntel", "Complete / Clear Intel...", { [getPosASL player, true] call BPD_CloneHUD_fnc_intelResolveDialog; },
 			{ !isNil "BPD_CloneHUD_fnc_canResolveIntel" && {call BPD_CloneHUD_fnc_canResolveIntel} && {(call BPD_CloneHUD_fnc_intelResolvable) isNotEqualTo []} }],
+		["BPD_CloneHUD_callsign",  "Pilot Callsign...", { call BPD_CloneHUD_fnc_csDialog; }, { !isNil "BPD_CloneHUD_fnc_csCanUse" && {call BPD_CloneHUD_fnc_csCanUse} }],
 		["BPD_CloneHUD_intelLog",  "Intel Log",     { call BPD_CloneHUD_fnc_intelShowLog; },     { !isNil "BPD_CloneHUD_fnc_intelShowLog" }],
 		["BPD_CloneHUD_kills",     "Kill Counter",  { call BPD_CloneHUD_fnc_killToggle; },       { !isNil "BPD_CloneHUD_fnc_killToggle" && {missionNamespace getVariable ["BPD_CloneHUD_KILLS_ENABLED", true]} }]
 	];

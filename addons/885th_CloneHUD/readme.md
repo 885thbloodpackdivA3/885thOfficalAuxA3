@@ -290,6 +290,39 @@ The squad list now shows each member's real medical state
 - Font: Orbitron by Matt McInerney, SIL Open Font License 1.1,
   converted with Arma 3 Tools FontToTGA and registered as `BPD_Orbitron`.
 
+## Pilot Datalink + Pilot Callsigns (2026-12-14)
+
+Settings: *885th Clone HUD > 13. Pilot*. Details in the headers of
+`scripts/pilotDatalink.sqf` and `scripts/pilotCallsign.sqf`.
+
+- **Pilot Datalink** - squad only, pilot helmets only. When a squadmate
+  fires from an aircraft, you see what they're engaging on the Pilot HUD
+  and Tac Map: a team-coloured bracket and tag on the target
+  ("2x ON  AAT  1.4 km - VIPER 1 MSL / VIPER 2 GUN"), an optional shot
+  line, SPLASH when it dies. Locked missiles send their lock; guns and
+  rockets send where they're heading. Jamming cuts it.
+- **Pilot Callsigns** - ACE self-interaction *Clone HUD > Pilot
+  Callsign...*. Other pilots get "VIPER 1 ONLINE"; callsigns show over
+  aircraft on the Pilot HUD and next to the pilot on the main map / Tac
+  Map (BFT style), and label datalink tracks.
+
+## Intel feedback pass (op feedback, 2026-12-11)
+
+- **HUD Waypoint Marker** (*3. Vanilla HUD*): your Shift+click map waypoint
+  is drawn on the Clone HUD with its distance. Arma's own marker shares the
+  crosshair layer, so Smart / Hide crosshair hid it. Default: only while
+  that layer is hidden (no double markers). Options: Always (on foot), Off.
+- **Marking Range** (*8. Intel*): pings and Send Intel aim reach up to
+  5000 m (was 2000 / 3000 m), from optics and drone cameras too (the ray
+  skips the drone you're looking through).
+- **Ping Range Measured From**: for "All friendlies in range", range now
+  counts from the sender by default, and your own squad always gets your
+  pings. The old "from the pinged spot" is still an option.
+- **Pings on the Map** / **Ping Map Marker Time** (per player): received
+  pings drop a coloured marker on the main map (default 90 s).
+- **ENEMY** intel type: red marker (HUD + map), threat sound; completing
+  it reads THREAT NEUTRALISED.
+
 ## 1.4.0 - Intel: spotting pings + broadcasts
 
 See the header of `scripts/intel.sqf`. Settings: *885th Clone HUD > 8.

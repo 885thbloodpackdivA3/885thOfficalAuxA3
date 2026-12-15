@@ -260,35 +260,39 @@ BPD_CloneHUD_fnc_phudDraw = {
 	};
 	BPD_CloneHUD_phudPrevV = _v;
 
+	// ---- radar scope (pilotRadar.sqf) - drawn first, so in a busy frame
+	// (ladder, datalink, target boxes) the engine never drops its ring ----
+	if (!isNil "BPD_CloneHUD_fnc_radarDraw") then { [_veh] call BPD_CloneHUD_fnc_radarDraw; };
+
 	// ================= CONFORMAL =================
 
 	// ---- horizon + pitch ladder ----
 	if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_LADDER", true]) then {
 		private _f = [sin _hdg, cos _hdg, 0];
 		private _r = [cos _hdg, -(sin _hdg), 0];
-		private _z = [0, 0, 1];
+		private _zu = [0, 0, 1];
 		private _p0 = 5 * round (_pitch / 5);
 		for "_k" from -3 to 3 do {
-			private _p = _p0 + 5 * _k;
-			if (abs _p <= 85) then {
-				private _c = (_f vectorMultiply (cos _p)) vectorAdd (_z vectorMultiply (sin _p));
+			private _pa = _p0 + 5 * _k;
+			if (abs _pa <= 85) then {
+				private _c = (_f vectorMultiply (cos _pa)) vectorAdd (_zu vectorMultiply (sin _pa));
 				if (_c call _seen) then {
-					if (_p == 0) then {
+					if (_pa == 0) then {
 						// horizon: long, open in the middle for the flight path marker
 						{
 							[_c vectorAdd (_r vectorMultiply (_x select 0)), _c vectorAdd (_r vectorMultiply (_x select 1))] call _WL;
 						} forEach [[-0.7, -0.35], [-0.35, -0.06], [0.06, 0.35], [0.35, 0.7]];
 					} else {
-						private _up = (_f vectorMultiply (-(sin _p))) vectorAdd (_z vectorMultiply (cos _p));
-						private _major = (_p mod 10) == 0;
+						private _up = (_f vectorMultiply (-(sin _pa))) vectorAdd (_zu vectorMultiply (cos _pa));
+						private _major = (_pa mod 10) == 0;
 						private _in = 0.045;
 						private _out = [0.1, 0.15] select _major;
-						private _tick = _up vectorMultiply ([0.022, -0.022] select (_p > 0));	// end ticks point at the horizon
+						private _tick = _up vectorMultiply ([0.022, -0.022] select (_pa > 0));	// end ticks point at the horizon
 						{
 							private _s = _x;
 							private _a = _c vectorAdd (_r vectorMultiply (_s * _in));
 							private _b = _c vectorAdd (_r vectorMultiply (_s * _out));
-							if (_p > 0) then {
+							if (_pa > 0) then {
 								[_a, _b] call _WL;
 							} else {
 								// dashed below the horizon
@@ -297,7 +301,7 @@ BPD_CloneHUD_fnc_phudDraw = {
 							};
 							[_b, _b vectorAdd _tick] call _WL;
 							if (_major) then {
-								drawIcon3D ["", _col, (_c vectorAdd (_r vectorMultiply (_s * (_out + 0.04)))) call _W, 0, 0, 0, str (abs _p), 0, _ts * 0.8, _font, "center"];
+								drawIcon3D ["", _col, (_c vectorAdd (_r vectorMultiply (_s * (_out + 0.04)))) call _W, 0, 0, 0, str (abs _pa), 0, _ts * 0.8, _font, "center"];
 							};
 						} forEach [-1, 1];
 					};
@@ -365,14 +369,21 @@ BPD_CloneHUD_fnc_phudDraw = {
 		drawIcon3D ["\a3\ui_f\data\igui\cfg\cursors\select_target_ca.paa", _red, ASLToAGL getPosASLVisual _o, 1, 1, 45, ["LAUNCH", "MSL"] select _isM, 0, _ts * 0.8, _font, "center", true];
 	} forEach BPD_CloneHUD_phudThreats;
 
+	// ---- squad datalink: what wingmen are engaging (pilotDatalink.sqf) ----
+	if (!isNil "BPD_CloneHUD_fnc_pdlDraw") then { [_veh, _ts, _font, _lw] call BPD_CloneHUD_fnc_pdlDraw; };
+	// ---- other pilots' callsigns over their aircraft (pilotCallsign.sqf) ----
+	if (!isNil "BPD_CloneHUD_fnc_csDraw3D") then { [_veh, _ts, _font] call BPD_CloneHUD_fnc_csDraw3D; };
+	// ---- radar target boxes (pilotRadar.sqf) ----
+	if (!isNil "BPD_CloneHUD_fnc_radarBoxes") then { [_veh] call BPD_CloneHUD_fnc_radarBoxes; };
+
 	// ================= HELMET-FIXED =================
 
 	// ---- heading tape ----
 	private _hy = 0.82;
 	private _pd = 0.013;	// HUD units per degree
-	for "_t" from (5 * ceil ((_hdg - 22) / 5)) to (_hdg + 22) step 5 do {
-		private _x0 = (_t - _hdg) * _pd;
-		private _n = round ((((_t mod 360) + 360) mod 360));
+	for "_tk" from (5 * ceil ((_hdg - 22) / 5)) to (_hdg + 22) step 5 do {
+		private _x0 = (_tk - _hdg) * _pd;
+		private _n = round ((((_tk mod 360) + 360) mod 360));
 		if (_n == 360) then { _n = 0; };
 		private _maj = (_n mod 10) == 0;
 		[[_x0, _hy], [_x0, _hy + ([0.015, 0.03] select _maj)]] call _L;
