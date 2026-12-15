@@ -17,6 +17,7 @@ BPD_fnc_arcHitFX        = compile preprocessFileLineNumbers (ARC_PATH + "fn_arcH
 BPD_fnc_arcRepair       = compile preprocessFileLineNumbers (ARC_PATH + "fn_arcRepair.sqf");
 BPD_fnc_repairTick      = compile preprocessFileLineNumbers (ARC_PATH + "fn_repairTick.sqf");
 BPD_fnc_vwingInit       = compile preprocessFileLineNumbers (ARC_PATH + "fn_vwingInit.sqf");
+BPD_fnc_vwingEject      = compile preprocessFileLineNumbers (ARC_PATH + "fn_vwingEject.sqf");
 
 // mission clock that's the same on every machine (time alone differs for JIP)
 BPD_fnc_arcNow = { [time, serverTime] select isMultiplayer };

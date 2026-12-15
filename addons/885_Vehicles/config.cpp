@@ -36,7 +36,8 @@ class Cfgpatches
 			"885th_Main_Turret",
 			"885th_Commander_Turret",
 			"885th_RocketPod",
-			"885th_AA_Launcher"};
+			"885th_AA_Launcher",
+			"885th_VWING_SwarmLauncher"};
 	};
 };
 class ls_impulsor_base;
@@ -216,6 +217,82 @@ class CfgAmmo
 			};
 		};
 	};
+
+	// V-wing swarm missile: light, short-range dogfight missile on the 3AS Discord
+	// model (blue trail). Fired in quick pairs; two hits ~ one LAAT AA missile.
+	// Air targets only, nose cone lock, flares still work against it.
+	class 885th_VWING_Swarm_Missile : 3AS_Discord_Missile
+	{
+		warheadName = "HE";
+		hit = 160;
+		indirectHit = 70;
+		indirectHitRange = 6;
+		proximityExplosionDistance = 10;
+		cmImmunity = 0.8;
+		lockSeekRadius = 0;
+		timeToLive = 9;
+		maneuvrability = 42;
+		lockType = 0;
+		airLock = 2;
+		irLock = 1;
+		laserLock = 0;
+		nvLock = 0;
+		weaponLockSystem = "2 + 16";
+		initTime = 0.05;
+		maxSpeed = 780;
+		thrust = 280;
+		thrustTime = 4;
+		trackOversteer = 1;
+		trackLead = 0.9;
+		missileLockCone = 40;
+		missileKeepLockedCone = 120;
+		missileLockMinDistance = 100;
+		missileLockMaxDistance = 3500;
+		missileLockMaxSpeed = 600;
+		aiAmmoUsageFlags = "256";
+		class Components
+		{
+			class SensorsManagerComponent
+			{
+				class Components
+				{
+					class IRSensorComponent
+					{
+						componentType = "IRSensorComponent";
+						class AirTarget
+						{
+							minRange = 100;
+							maxRange = 3500;
+							objectDistanceLimitCoef = -1;
+							viewDistanceLimitCoef = -1;
+						};
+						class GroundTarget
+						{
+							minRange = 0;
+							maxRange = 0;
+							objectDistanceLimitCoef = -1;
+							viewDistanceLimitCoef = -1;
+						};
+						angleRangeHorizontal = 60;
+						angleRangeVertical = 60;
+						groundNoiseDistanceCoef = 0.2;
+						maxGroundNoiseDistance = 50;
+						minSpeedThreshold = 30;
+						maxSpeedThreshold = 40;
+						minTrackableSpeed = -1e+010;
+						maxTrackableSpeed = 1000;
+						minTrackableATL = 10;
+						maxTrackableATL = 1e+010;
+						typeRecognitionDistance = 3500;
+						allowsMarking = 1;
+						animDirection = "";
+						aimDown = 0;
+						color[] = {0, 1, 1, 1};
+					};
+				};
+			};
+		};
+	};
 };
 
 class CfgMagazines
@@ -320,6 +397,19 @@ class CfgMagazines
 		pylonWeapon = "885th_AA_Launcher";
 		mass = 125;
 	};
+
+	// V-wing swarm missiles: 6 per magazine = 3 volleys of 2
+	class 885th_VWING_6Rnd_Swarm_Missile : 3AS_1Rnd_Discord_Missile
+	{
+		scope = 2;
+		displayName = "[885th] Swarm Missiles x6";
+		displayNameShort = "SWARM";
+		descriptionShort = "6 short-range IR air-to-air missiles, fired in pairs";
+		displayNameMFDFormat = "SWARM";
+		ammo = "885th_VWING_Swarm_Missile";
+		count = 6;
+		initSpeed = 0;
+	};
 };
 
 class CfgWeapons
@@ -411,6 +501,30 @@ class CfgWeapons
 		midRangeProbab = 0.95;
 		maxRange = 2000;
 		maxRangeProbab = 0.85;
+	};
+
+	// ---- V-wing swarm launcher: fast lock, a pair of missiles per trigger pull ----
+	// 0.75 s lock, 0.2 s between missiles, 6 s to load the next magazine.
+	class 885th_VWING_SwarmLauncher : 3AS_Discord_Missile_Weapon
+	{
+		displayName = "[885th] Swarm Missiles";
+		magazines[] = {"885th_VWING_6Rnd_Swarm_Missile"};
+		weaponLockDelay = 0.75;
+		weaponLockSystem = 2;
+		lockAcquire = 1;
+		cmImmunity = 0.8;
+		autoFire = 0;
+		burst = 2;
+		reloadTime = 0.2;
+		magazineReloadTime = 6;
+		aiRateOfFire = 3;
+		aiRateOfFireDistance = 1500;
+		minRange = 100;
+		minRangeProbab = 0.6;
+		midRange = 1200;
+		midRangeProbab = 0.9;
+		maxRange = 3000;
+		maxRangeProbab = 0.7;
 	};
 
 	class 885th_HRB_127 : HMG_127 {
@@ -1975,11 +2089,33 @@ class CfgVehicles
 		scopeCurator = 2;
 		// Lore: Kuat Systems Engineering Alpha-3 Nimbus-class V-wing. Short-range,
 		// carrier-launched Republic interceptor: fastest and lightest Republic fighter,
-		// twin laser cannons only (no missiles, no ground attack), Q7 astromech.
-		// Flight model stays the 3AS one (maxSpeed 1100 vs ARC-170 738).
+		// twin laser cannons + short-range swarm missiles for dogfighting (no ground
+		// attack), Q7 astromech. Flight model stays the 3AS one (maxSpeed 1100 vs ARC-170 738).
 		displayname = "[885th] Alpha-3 Nimbus V-Wing";
+		// The inherited Buzzard ejection seat (bis_fnc_planeEjection) needs seat-rail
+		// animations and memory points the 3AS model doesn't have: the pilot got stuck
+		// in a seat glued inside the jet. Disable it; BPD_fnc_vwingEject does the eject.
+		class EjectionSystem
+		{
+			EjectionSeatEnabled = 0;
+		};
 		class UserActions : UserActions
 		{
+			// Same class name as the vanilla Buzzard action, so this replaces it
+			// (keeps the default Eject key binding).
+			class Plane_Fighter_03_Eject
+			{
+				priority = 0.05;
+				shortcut = "Eject";
+				displayName = "$STR_A3_action_eject";
+				condition = "player in this && {speed this > 1}";
+				statement = "[this, player] call BPD_fnc_vwingEject";
+				position = "pilotcontrol";
+				radius = 10;
+				onlyForPlayer = 1;
+				showWindow = 0;
+				hideOnUse = 1;
+			};
 			// Emergency repair (scripts\arc170, shared with the ARC-170): patches hull +
 			// components up to the CBA cap. 1 charge, reloaded by refueling while landed.
 			// Shown as the Q7 astromech's damage control. Bindable as "Use Action 14".
@@ -2002,8 +2138,8 @@ class CfgVehicles
 		editorSubcategory = "Sub885thLWFighters";
 		camouflage = 6.0;
 		ejectSpeed[] = { 0, 60, 0 };
-		// Guns only: the twin laser cannons (3 x 700) + 2 flare mags. No missiles / AGM.
-		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
+		// Twin laser cannons (3 x 700) + swarm missiles (5 x 6, air only) + 2 flare mags. No AGM / bombs.
+		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
 		// Short-range, carrier-dependent: less fuel than the 3AS default (2000).
 		// Refuelling while landed also reloads the Q7 damage-control charge.
 		fuelCapacity = 1200;
@@ -2076,7 +2212,7 @@ class CfgVehicles
 		armorAvionics = 1.0;
 		crew = "885th_Pilot";
 		cost = 1000;
-		weapons[] = {"3AS_Vwing_Medium_Cannon", "CMFlareLauncher"};
+		weapons[] = {"3AS_Vwing_Medium_Cannon", "885th_VWING_SwarmLauncher", "CMFlareLauncher"};
 		textureList[] = {
 			"885th_LC",
 			1,
@@ -4316,6 +4452,18 @@ class Extended_Init_EventHandlers
 		class 885th_VWING_Repair
 		{
 			init = "[_this select 0] call BPD_fnc_vwingInit";
+		};
+	};
+};
+// AI pilots: the vanilla hit handler's AI eject goes through the disabled
+// Buzzard seat, so eject them here instead once the jet is badly damaged.
+class Extended_Hit_EventHandlers
+{
+	class 885th_VWING
+	{
+		class 885th_VWING_AIEject
+		{
+			hit = "params ['_v']; private _d = driver _v; if (local _v && {alive _v} && {damage _v >= 0.75} && {alive _d} && {!isPlayer _d} && {speed _v > 1} && {!(_v getVariable ['BPD_vwing_aiEjected', false])}) then { _v setVariable ['BPD_vwing_aiEjected', true]; [_v, _d] call BPD_fnc_vwingEject; };";
 		};
 	};
 };
