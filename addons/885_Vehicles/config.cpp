@@ -219,17 +219,18 @@ class CfgAmmo
 	};
 
 	// V-wing swarm missile: fast, short-range dogfight missile on the 3AS Discord
-	// model (blue trail). Fired in quick pairs. Tuned fast (little time to react)
-	// and hard-hitting, mainly for use against AI. Air targets only, nose cone
-	// lock, flares (cmImmunity 0.8) are still the counter.
+	// model (blue trail). Streamed in rapid fire to swarm a target. Tuned fast
+	// (little time to react), mainly for use against AI. Each missile is a bit
+	// lighter than a single big AA missile; the stream is what kills, and it
+	// overwhelms flares (each missile ignores them 90% of the time).
 	class 885th_VWING_Swarm_Missile : 3AS_Discord_Missile
 	{
 		warheadName = "HE";
-		hit = 220;
-		indirectHit = 90;
+		hit = 170;
+		indirectHit = 75;
 		indirectHitRange = 6;
 		proximityExplosionDistance = 10;
-		cmImmunity = 0.8;
+		cmImmunity = 0.9;
 		lockSeekRadius = 0;
 		timeToLive = 8;
 		maneuvrability = 50;
@@ -399,16 +400,16 @@ class CfgMagazines
 		mass = 125;
 	};
 
-	// V-wing swarm missiles: 6 per magazine = 3 volleys of 2
-	class 885th_VWING_6Rnd_Swarm_Missile : 3AS_1Rnd_Discord_Missile
+	// V-wing swarm missiles: 12 per magazine, streamed while the trigger is held
+	class 885th_VWING_12Rnd_Swarm_Missile : 3AS_1Rnd_Discord_Missile
 	{
 		scope = 2;
-		displayName = "[885th] Swarm Missiles x6";
+		displayName = "[885th] Swarm Missiles x12";
 		displayNameShort = "SWARM";
-		descriptionShort = "6 short-range IR air-to-air missiles, fired in pairs";
+		descriptionShort = "12 short-range IR air-to-air missiles, rapid fire";
 		displayNameMFDFormat = "SWARM";
 		ammo = "885th_VWING_Swarm_Missile";
-		count = 6;
+		count = 12;
 		initSpeed = 0;
 	};
 };
@@ -504,21 +505,23 @@ class CfgWeapons
 		maxRangeProbab = 0.85;
 	};
 
-	// ---- V-wing swarm launcher: fast lock, a pair of missiles per trigger pull ----
-	// 0.75 s lock, 0.2 s between missiles, 6 s to load the next magazine.
+	// ---- V-wing swarm launcher: fast lock, hold the trigger to stream missiles ----
+	// 0.75 s lock, ~7 missiles a second (0.15 s), 5 s to load the next magazine.
+	// A full stream outnumbers the target's flares: each missile rolls its own
+	// countermeasure check, so some get through even when it pops flares.
 	class 885th_VWING_SwarmLauncher : 3AS_Discord_Missile_Weapon
 	{
 		displayName = "[885th] Swarm Missiles";
-		magazines[] = {"885th_VWING_6Rnd_Swarm_Missile"};
+		magazines[] = {"885th_VWING_12Rnd_Swarm_Missile"};
 		weaponLockDelay = 0.75;
 		weaponLockSystem = 2;
 		lockAcquire = 1;
-		cmImmunity = 0.8;
-		autoFire = 0;
-		burst = 2;
-		reloadTime = 0.2;
-		magazineReloadTime = 6;
-		aiRateOfFire = 3;
+		cmImmunity = 0.9;
+		autoFire = 1;
+		burst = 1;
+		reloadTime = 0.15;
+		magazineReloadTime = 5;
+		aiRateOfFire = 1;
 		aiRateOfFireDistance = 1500;
 		minRange = 100;
 		minRangeProbab = 0.6;
@@ -2139,8 +2142,8 @@ class CfgVehicles
 		editorSubcategory = "Sub885thLWFighters";
 		camouflage = 6.0;
 		ejectSpeed[] = { 0, 60, 0 };
-		// Twin laser cannons (3 x 700) + swarm missiles (5 x 6, air only) + 2 flare mags. No AGM / bombs.
-		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","885th_VWING_6Rnd_Swarm_Missile","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
+		// Twin laser cannons (3 x 700) + swarm missiles (5 x 12, air only) + 2 flare mags. No AGM / bombs.
+		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
 		// Short-range, carrier-dependent: less fuel than the 3AS default (2000).
 		// Refuelling while landed also reloads the Q7 damage-control charge.
 		fuelCapacity = 1200;
