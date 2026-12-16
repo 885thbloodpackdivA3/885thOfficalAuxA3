@@ -84,12 +84,9 @@ class Cfgpatches
 			"885th_EOD_Helm",
 			"885th_Medic_P2_Helm",
 			"885th_Nexu_Medic_P2_Helm",
-			"885th_Nightsingers_P1_Pilot_Helm",
 			"885th_Nightsingers_P2_Pilot_Helm",
 			"885th_Nightsingers_P2_Pilot_Senior_Helm",
 			"885th_Nightsingers_P2_Pilot_Officer_Helm",
-			"885th_Nightsingers_Senior_Pilot_Helm",
-			"885th_Nightsingers_Officer_Pilot_Helm",
 			"885th_Nightsingers_P3_Pilot_Helm",
 			"885th_Nightsingers_P3_Senior_Pilot_Helm",
 			"885th_Nightsingers_P3_Officer_Pilot_Helm",
@@ -1106,96 +1103,6 @@ class CfgWeapons
             "\Indecisive_Armoury_units\REPUBLIC\Clone_P2_Helmet\IDA_P2_Helmet_Visor.rvmat",
         };
     };
-	class 885th_Nightsingers_P1_Pilot_Helm: LSEA_Helmet_Pilot_P1_Base
-	{
-		HelmetFXChain = HFX_PILOT;
-		scope=1;
-		author="885th Bloodpack Division";
-		displayName="[885th] Nightsingers Pilot Helm";
-		picture="";
-		hiddenSelections[]=
-		{
-			"camo1",
-			"camo2",
-			"visor"
-		};
-		hiddenSelectionsTextures[]=
-		{
-			"885_Armor\885_Armor\Nightsingers\Nightsingers_P1_Helm_co.paa",
-			"885_Armor\885_Armor\Nightsingers\Nightsingers_Lifesys_co.paa",
-			"885_Armor\885_Armor\Nightsingers\Nightsingers_P1_Helm_co.paa"
-		};
-		subItems[] = {"Integrated_NVG_TI_0_F"};
-		ace_hearing_lowerVolume = 0;
-		ace_hearing_protection = 1;
-		class ItemInfo: HeadgearItem
-		{
-			mass=11;
-			uniformModel="JLTS_AE\LS_Helmet_Pilot_P1.p3d";
-			allowedSlots[]={801,901,701,605};
-			modelSides[]={6};
-			hiddenSelections[]=
-			{
-				"Camo1",
-				"Camo2",
-				"Visor"
-			};
-			class HitpointsProtectionInfo
-			{
-				class Head
-				{
-					hitpointName="HitHead";
-					armor=12;
-					passThrough=0.6;
-				};
-				class Face
-				{
-					hitpointName = "HitFace";
-					armor = 10;
-					visual = "injury_Head";
-					PassThrough = 0.08975;
-				};
-			};
-		};
-	};
-	class 885th_Nightsingers_Senior_Pilot_Helm: 885th_Nightsingers_P1_Pilot_Helm
-	{
-		scope=1;
-		author="885th Bloodpack Division";
-		displayName="[885th] Nightsingers Senior Pilot Helm";
-		picture="";
-		hiddenSelections[]=
-		{
-			"camo1",
-			"camo2",
-			"visor"
-		};
-		hiddenSelectionsTextures[]=
-		{
-			"885_Armor\885_Armor\Nightsingers\Senior\Nightsinger_CXX_Helm_co.paa",
-			"885_Armor\885_Armor\Nightsingers\Senior\Nightsingers_Senior_Lifesys_co.paa",
-			"885_Armor\885_Armor\Nightsingers\Senior\Nightsinger_CXX_Helm_co.paa"
-		};
-	};
-	class 885th_Nightsingers_Officer_Pilot_Helm: 885th_Nightsingers_P1_Pilot_Helm
-	{
-		scope=1;
-		author="885th Bloodpack Division";
-		displayName="[885th] Nightsingers Officer Pilot Helm";
-		picture="";
-		hiddenSelections[]=
-		{
-			"camo1",
-			"camo2",
-			"visor"
-		};
-		hiddenSelectionsTextures[]=
-		{
-			"885_Armor\885_Armor\Nightsingers\Officer\Nightsinger_Officer_Helm_co.paa",
-			"885_Armor\885_Armor\Nightsingers\Officer\Nightsingers_Officer_Lifesys_co.paa",
-			"885_Armor\885_Armor\Nightsingers\Officer\Nightsinger_Officer_Helm_co.paa"
-		};
-	};
 	class 885th_Nightsingers_Armor_Crew_Helmet_Base: H_HelmetO_ViperSP_hex_F
     {
         HelmetFXChain = HFX_PILOT;
@@ -1266,8 +1173,10 @@ class CfgWeapons
 			};
 		};
 	};
-	class 885th_Owl_Pilot_Helm: 885th_Nightsingers_P1_Pilot_Helm
+	// Last P1 pilot helm: standalone on the JLTS_AE P1 model (the Nightsingers P1 helms were removed).
+	class 885th_Owl_Pilot_Helm: LSEA_Helmet_Pilot_P1_Base
 	{
+		HelmetFXChain = HFX_PILOT;
 		scope=2;
 		author="885th Bloodpack Division";
 		displayName="[885th] Owl's Pilot Helm";
@@ -1283,6 +1192,38 @@ class CfgWeapons
 			"885_Armor\885_Armor\Customs\Owl\885th_Owl_Pilot_Helm_co.paa",
 			"885_Armor\885_Armor\Customs\Owl\885th_Owl_LifesSupport_co.paa",
 			"885_Armor\885_Armor\Customs\Owl\885th_Owl_Pilot_Helm_co.paa"
+		};
+		subItems[] = {"Integrated_NVG_TI_0_F"};
+		ace_hearing_lowerVolume = 0;
+		ace_hearing_protection = 1;
+		class ItemInfo: HeadgearItem
+		{
+			mass=11;
+			uniformModel="JLTS_AE\LS_Helmet_Pilot_P1.p3d";
+			allowedSlots[]={801,901,701,605};
+			modelSides[]={6};
+			hiddenSelections[]=
+			{
+				"Camo1",
+				"Camo2",
+				"Visor"
+			};
+			class HitpointsProtectionInfo
+			{
+				class Head
+				{
+					hitpointName="HitHead";
+					armor=12;
+					passThrough=0.6;
+				};
+				class Face
+				{
+					hitpointName = "HitFace";
+					armor = 10;
+					visual = "injury_Head";
+					PassThrough = 0.08975;
+				};
+			};
 		};
 	};
 	class 885th_Nightsingers_P2_Pilot_Helm_Base: H_HelmetO_ViperSP_hex_F
