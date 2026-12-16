@@ -233,7 +233,7 @@ class CfgAmmo
 		cmImmunity = 0.9;
 		lockSeekRadius = 0;
 		timeToLive = 8;
-		maneuvrability = 50;
+		maneuvrability = 70;
 		lockType = 0;
 		airLock = 2;
 		irLock = 1;
@@ -241,16 +241,16 @@ class CfgAmmo
 		nvLock = 0;
 		weaponLockSystem = "2 + 16";
 		initTime = 0;
-		maxSpeed = 1100;
+		maxSpeed = 1400;
 		thrust = 500;
 		thrustTime = 3;
 		trackOversteer = 1;
 		trackLead = 0.9;
-		missileLockCone = 40;
+		missileLockCone = 32;
 		missileKeepLockedCone = 120;
 		missileLockMinDistance = 100;
-		missileLockMaxDistance = 3500;
-		missileLockMaxSpeed = 600;
+		missileLockMaxDistance = 4000;
+		missileLockMaxSpeed = 2000;
 		aiAmmoUsageFlags = "256";
 		class Components
 		{
@@ -264,7 +264,7 @@ class CfgAmmo
 						class AirTarget
 						{
 							minRange = 100;
-							maxRange = 3500;
+							maxRange = 4000;
 							objectDistanceLimitCoef = -1;
 							viewDistanceLimitCoef = -1;
 						};
@@ -275,17 +275,17 @@ class CfgAmmo
 							objectDistanceLimitCoef = -1;
 							viewDistanceLimitCoef = -1;
 						};
-						angleRangeHorizontal = 60;
-						angleRangeVertical = 60;
-						groundNoiseDistanceCoef = 0.2;
-						maxGroundNoiseDistance = 50;
+						angleRangeHorizontal = 90;
+						angleRangeVertical = 90;
+						groundNoiseDistanceCoef = 0.05;
+						maxGroundNoiseDistance = 10;
 						minSpeedThreshold = 30;
 						maxSpeedThreshold = 40;
 						minTrackableSpeed = -1e+010;
-						maxTrackableSpeed = 1000;
-						minTrackableATL = 10;
+						maxTrackableSpeed = 2000;
+						minTrackableATL = 2;
 						maxTrackableATL = 1e+010;
-						typeRecognitionDistance = 3500;
+						typeRecognitionDistance = 4000;
 						allowsMarking = 1;
 						animDirection = "";
 						aimDown = 0;
@@ -400,16 +400,16 @@ class CfgMagazines
 		mass = 125;
 	};
 
-	// V-wing swarm missiles: 12 per magazine, streamed while the trigger is held
-	class 885th_VWING_12Rnd_Swarm_Missile : 3AS_1Rnd_Discord_Missile
+	// V-wing swarm missiles: 20 per magazine, streamed while the trigger is held
+	class 885th_VWING_20Rnd_Swarm_Missile : 3AS_1Rnd_Discord_Missile
 	{
 		scope = 2;
-		displayName = "[885th] Swarm Missiles x12";
+		displayName = "[885th] Swarm Missiles x20";
 		displayNameShort = "SWARM";
-		descriptionShort = "12 short-range IR air-to-air missiles, rapid fire";
+		descriptionShort = "20 IR air-to-air missiles, 4 km, rapid fire, twin launch (left + right wing, 10 launches)";
 		displayNameMFDFormat = "SWARM";
 		ammo = "885th_VWING_Swarm_Missile";
-		count = 12;
+		count = 20;
 		initSpeed = 0;
 	};
 };
@@ -506,14 +506,17 @@ class CfgWeapons
 	};
 
 	// ---- V-wing swarm launcher: fast lock, hold the trigger to stream missiles ----
-	// 0.75 s lock, ~7 missiles a second (0.15 s), 5 s to load the next magazine.
-	// A full stream outnumbers the target's flares: each missile rolls its own
+	// Every shot is a twin launch: one missile from each wing at the same
+	// instant (BPD_fnc_vwingSwarmTwin, Fired XEH; each launch takes 2 rounds,
+	// so 20 = 10 launches). 0.4 s lock,
+	// ~7 launches a second (0.15 s), 4 km, 5 s to load the next magazine. A full
+	// stream outnumbers the target's flares: each missile rolls its own
 	// countermeasure check, so some get through even when it pops flares.
 	class 885th_VWING_SwarmLauncher : 3AS_Discord_Missile_Weapon
 	{
 		displayName = "[885th] Swarm Missiles";
-		magazines[] = {"885th_VWING_12Rnd_Swarm_Missile"};
-		weaponLockDelay = 0.75;
+		magazines[] = {"885th_VWING_20Rnd_Swarm_Missile"};
+		weaponLockDelay = 0.4;
 		weaponLockSystem = 2;
 		lockAcquire = 1;
 		cmImmunity = 0.9;
@@ -522,12 +525,12 @@ class CfgWeapons
 		reloadTime = 0.15;
 		magazineReloadTime = 5;
 		aiRateOfFire = 1;
-		aiRateOfFireDistance = 1500;
+		aiRateOfFireDistance = 2000;
 		minRange = 100;
 		minRangeProbab = 0.6;
-		midRange = 1200;
+		midRange = 1500;
 		midRangeProbab = 0.9;
-		maxRange = 3000;
+		maxRange = 4000;
 		maxRangeProbab = 0.7;
 	};
 
@@ -2142,8 +2145,8 @@ class CfgVehicles
 		editorSubcategory = "Sub885thLWFighters";
 		camouflage = 6.0;
 		ejectSpeed[] = { 0, 60, 0 };
-		// Twin laser cannons (3 x 700) + swarm missiles (5 x 12, air only) + 2 flare mags. No AGM / bombs.
-		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","885th_VWING_12Rnd_Swarm_Missile","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
+		// Twin laser cannons (3 x 700) + swarm missiles (6 x 20, air only) + 2 flare mags. No AGM / bombs.
+		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
 		// Short-range, carrier-dependent: less fuel than the 3AS default (2000).
 		// Refuelling while landed also reloads the Q7 damage-control charge.
 		fuelCapacity = 1200;
@@ -2165,7 +2168,7 @@ class CfgVehicles
 						class GroundTarget { minRange=3000; maxRange=3000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
 						angleRangeHorizontal=360;
 						angleRangeVertical=360;
-						maxTrackableSpeed=600;
+						maxTrackableSpeed=2000;
 						typeRecognitionDistance=2000;
 						maxFogSeeThrough=0.995;
 					};
@@ -2175,7 +2178,7 @@ class CfgVehicles
 						class GroundTarget { minRange=4000; maxRange=4000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
 						angleRangeHorizontal=360;
 						angleRangeVertical=360;
-						maxTrackableSpeed=400;
+						maxTrackableSpeed=2000;
 						typeRecognitionDistance=2000;
 					};
 					class PassiveRadarSensorComponent: SensorTemplatePassiveRadar
@@ -4468,6 +4471,17 @@ class Extended_Hit_EventHandlers
 		class 885th_VWING_AIEject
 		{
 			hit = "params ['_v']; private _d = driver _v; if (local _v && {alive _v} && {damage _v >= 0.75} && {alive _d} && {!isPlayer _d} && {speed _v > 1} && {!(_v getVariable ['BPD_vwing_aiEjected', false])}) then { _v setVariable ['BPD_vwing_aiEjected', true]; [_v, _d] call BPD_fnc_vwingEject; };";
+		};
+	};
+};
+// V-wing swarm missiles: every shot is a twin launch, left + right wing at once
+class Extended_Fired_EventHandlers
+{
+	class 885th_VWING
+	{
+		class 885th_VWING_SwarmTwin
+		{
+			fired = "_this call BPD_fnc_vwingSwarmTwin;";
 		};
 	};
 };
