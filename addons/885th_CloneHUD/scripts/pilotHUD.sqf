@@ -535,7 +535,9 @@ BPD_CloneHUD_fnc_phudDraw = {
 			if (_name == "") then { _name = _wn; };
 			private _rnd = _ws param [4, 0];
 			if (!isNil "BPD_CloneHUD_fnc_turretRounds") then { _rnd = [_veh, _turret, _rnd] call BPD_CloneHUD_fnc_turretRounds; };
-			_st pushBack format ["%1 %2", toUpper (_name select [0, 18]), _rnd];
+			private _rld = if (isNil "BPD_CloneHUD_fnc_reloadInfo" || {!(missionNamespace getVariable ["BPD_CloneHUD_AMMO_RELOAD", true])}) then { "" } else {
+				[[_veh, _turret] call BPD_CloneHUD_fnc_reloadInfo] call BPD_CloneHUD_fnc_reloadText };
+			_st pushBack format ["%1 %2%3", toUpper (_name select [0, 18]), _rnd, ["", "  " + _rld] select (_rld != "")];
 		};
 	};
 	if (_isRotor && {isAutoHoverOn _veh}) then { _st pushBack "AUTO HOVER"; };

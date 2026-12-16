@@ -212,6 +212,16 @@ HUD_ENABLED = true; // safe default in case onChanged hasn't resolved yet by the
 ] call CBA_fnc_addSetting;
 
 [
+	"BPD_CloneHUD_AMMO_RELOAD",
+	"CHECKBOX",
+	["Reload Countdown","While a weapon reloads, shows RELOAD 2.4s: on the ammo counter (in place of the fire mode / zeroing), and for pilots on the cockpit weapon readouts. The first reload of a hand weapon is timed as it goes; after that its length is known."],
+	["885th Clone HUD","1. What's On Screen"],
+	true,
+	nil,
+	{}
+] call CBA_fnc_addSetting;
+
+[
 	"BPD_CloneHUD_FLASH",
 	"LIST",
 	["Flashing Effects","How much the glitch / static effects flicker (Haywire When Down, Vital Signs Lost, helm cam signal loss). Reduced: slow, smooth changes with no blackout frames. Off: no flicker at all - effects fade in and out steadily. Pick Off or Reduced if flashing lights bother you."],

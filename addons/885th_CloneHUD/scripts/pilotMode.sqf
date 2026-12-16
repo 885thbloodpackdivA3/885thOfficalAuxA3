@@ -314,7 +314,9 @@ BPD_CloneHUD_fnc_flightText = {
 				_wn = toUpper ((((_wn select [0, 18]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
 				private _rnd = _ws param [4, 0];
 				if (!isNil "BPD_CloneHUD_fnc_turretRounds") then { _rnd = [_veh, _turret, _rnd] call BPD_CloneHUD_fnc_turretRounds; };
-				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2", _wn, _rnd]] call _row);
+				private _rld = if (isNil "BPD_CloneHUD_fnc_reloadInfo" || {!(missionNamespace getVariable ["BPD_CloneHUD_AMMO_RELOAD", true])}) then { "" } else {
+					[[_veh, _turret] call BPD_CloneHUD_fnc_reloadInfo] call BPD_CloneHUD_fnc_reloadText };
+				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2%3", _wn, _rnd, ["", format ["  <t color='#ffb347'>%1</t>", _rld]] select (_rld != "")]] call _row);
 			};
 		};
 	};
