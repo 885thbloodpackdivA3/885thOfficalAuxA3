@@ -312,7 +312,9 @@ BPD_CloneHUD_fnc_flightText = {
 				private _wn = getText (configFile >> "CfgWeapons" >> _w >> "displayName");
 				if (_wn == "") then { _wn = _w; };
 				_wn = toUpper ((((_wn select [0, 18]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
-				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2", _wn, _ws param [4, 0]]] call _row);
+				private _rnd = _ws param [4, 0];
+				if (!isNil "BPD_CloneHUD_fnc_turretRounds") then { _rnd = [_veh, _turret, _rnd] call BPD_CloneHUD_fnc_turretRounds; };
+				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2", _wn, _rnd]] call _row);
 			};
 		};
 	};

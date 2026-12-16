@@ -75,6 +75,7 @@ BPD_CloneHUD_fnc_pdlCursorHostile = {
 // TAKEN / CLEAR only react to a deliberate lock. Held until you lock
 // something else, lock on nothing, it dies, goes past 8 km or you get out.
 BPD_CloneHUD_pdlLocked = objNull;
+BPD_CloneHUD_pdlLockSrc = "";	// key, fire or dwell - the log ignores dwell
 BPD_CloneHUD_pdlLockActions = ["LockTarget", "LockTargets", "LockEmptyTarget", "NextTarget", "PrevTarget", "VehLockTargets"];
 
 BPD_CloneHUD_fnc_pdlLockKey = {
@@ -85,6 +86,19 @@ BPD_CloneHUD_fnc_pdlLockKey = {
 	[] spawn {
 		sleep 0.25;
 		BPD_CloneHUD_pdlLocked = call BPD_CloneHUD_fnc_pdlCursorHostile;
+		BPD_CloneHUD_pdlLockSrc = "key";
+		// locked a friendly (crewed, friendly side): warn, once per target per 30 s
+		private _ct = vehicle cursorTarget;
+		if (isNull BPD_CloneHUD_pdlLocked && {!isNull _ct} && {alive _ct} && {_ct != objectParent player}
+			&& {count crew _ct > 0} && {((side group player) getFriend (side group ((crew _ct) select 0))) >= 0.6}) then {
+			private _k = "ff_" + hashValue _ct;
+			if (diag_tickTime - (missionNamespace getVariable [_k, -100]) > 30) then {
+				missionNamespace setVariable [_k, diag_tickTime];
+				private _cs = [_ct] call BPD_CloneHUD_fnc_iffName;
+				[format ["<t color='#4ce64c' font='PuristaBold'>FRIENDLY - DO NOT ENGAGE</t>  %1  %2", _cs, [player distance _ct] call BPD_CloneHUD_fnc_pdlDistText], "bpdFF_" + hashValue _ct, 6] call HUD_fnc_addSystemMessage;
+				playSound "threat_detector";
+			};
+		};
 	};
 };
 
@@ -101,6 +115,7 @@ BPD_CloneHUD_fnc_pdlDwellTick = {
 	};
 	if (!isNull _c && {diag_tickTime > BPD_CloneHUD_pdlDwellAt + 1.5} && {!(_c isEqualTo BPD_CloneHUD_pdlLocked)}) then {
 		BPD_CloneHUD_pdlLocked = _c;
+		BPD_CloneHUD_pdlLockSrc = "dwell";
 	};
 };
 
@@ -131,7 +146,10 @@ BPD_CloneHUD_fnc_pdlFired = {
 	if (!isNull _proj) then {
 		private _ft = missileTarget _proj;
 		if (isNull _ft) then { _ft = call BPD_CloneHUD_fnc_pdlCursorHostile; };
-		if (!isNull _ft && {alive _ft}) then { BPD_CloneHUD_pdlLocked = vehicle _ft; };
+		if (!isNull _ft && {alive _ft}) then {
+			if !((vehicle _ft) isEqualTo BPD_CloneHUD_pdlLocked && {BPD_CloneHUD_pdlLockSrc != "dwell"}) then { BPD_CloneHUD_pdlLockSrc = "fire"; };
+			BPD_CloneHUD_pdlLocked = vehicle _ft;
+		};
 	};
 	if (diag_tickTime < BPD_CloneHUD_pdlNext) exitWith {};
 	if (isNull _proj || {!(call BPD_CloneHUD_fnc_pdlCanSend)}) exitWith {};
@@ -207,55 +225,83 @@ BPD_CloneHUD_fnc_pdlReceive = {
 	BPD_CloneHUD_pdlTracks set [_name, [_sender, _who, _kind, _tObj, _tPos, _tName, diag_tickTime + (missionNamespace getVariable ["BPD_CloneHUD_PDL_TIME", 6])]];
 };
 
-// Lock log - every 0.5 s from the loop below. When you hold a target:
-//   "LOCK  AAT 2.1 km - SCANNING..."   (after 0.5 s on it)
-//   then on the same log line after ~1 s:
-//   "FREE TO ENGAGE  AAT 2.1 km"  or  "VIPER 2 ENGAGING  AAT 2.1 km"
-// and again if that changes while you hold it (a wingman joins / drops).
+// Lock log - every 0.5 s from the loop below. Quiet by design:
+//   - you lock a target: ONE line, once -
+//       "VIPER 1  LOCK  AAT 2.1 km - CLEAR TO ENGAGE"   or
+//       "VIPER 1  LOCK  AAT 2.1 km - TARGETED BY VIPER 2 (MSL)"
+//     Locking the same target again within 2 minutes says nothing.
+//   - after that, only updates from the other pilots (squad / callsigned)
+//     on YOUR target, once each, when it has held for 1 s:
+//       "VIPER 3 (GUN) ENGAGING YOUR TARGET  AAT 2.1 km"
+//       "VIPER 3 OFF TARGET - CLEAR TO ENGAGE  AAT 2.1 km"
 BPD_CloneHUD_pdlScanTgt = objNull;
 BPD_CloneHUD_pdlScanAt = 0;
-BPD_CloneHUD_pdlScanState = "";	// "" new, "SCAN" shown, else the last result shown
+BPD_CloneHUD_pdlScanState = "";		// "" new lock, "DONE" announced / skipped
+BPD_CloneHUD_pdlScanWho = [];		// other pilots on your target, as last reported
+BPD_CloneHUD_pdlScanPend = [[], 0];	// a change waiting to hold for 1 s
+BPD_CloneHUD_pdlSaid = createHashMap;	// hashValue target -> when its lock line was shown
 
 BPD_CloneHUD_fnc_pdlScanTick = {
 	private _tg = objNull;
 	if ((missionNamespace getVariable ["BPD_CloneHUD_PDL", true])
 		&& {missionNamespace getVariable ["BPD_CloneHUD_PDL_LOG", true]}
-		&& {call BPD_CloneHUD_fnc_isPilotHelmet}) then { _tg = call BPD_CloneHUD_fnc_pdlMyTarget; };
+		&& {call BPD_CloneHUD_fnc_isPilotHelmet}
+		&& {BPD_CloneHUD_pdlLockSrc != "dwell"}) then { _tg = call BPD_CloneHUD_fnc_pdlMyTarget; };
 	if !(_tg isEqualTo BPD_CloneHUD_pdlScanTgt) exitWith {
 		BPD_CloneHUD_pdlScanTgt = _tg;
 		BPD_CloneHUD_pdlScanAt = diag_tickTime;
 		BPD_CloneHUD_pdlScanState = "";
+		BPD_CloneHUD_pdlScanPend = [[], 0];
 	};
-	if (isNull _tg || {diag_tickTime < BPD_CloneHUD_pdlScanAt + 0.4}) exitWith {};
+	if (isNull _tg || {diag_tickTime < BPD_CloneHUD_pdlScanAt + 0.6}) exitWith {};
 	if (isNil "BPD_CloneHUD_fnc_hudUp" || {!(call BPD_CloneHUD_fnc_hudUp)}) exitWith {};
+	private _jam = call BPD_CloneHUD_fnc_pdlJammed;
 	private _what = format ["%1  %2", [_tg] call BPD_CloneHUD_fnc_pdlTgtName, [player distance _tg] call BPD_CloneHUD_fnc_pdlDistText];
-	// your callsign up front, so every line reads "<callsign> ..."
-	private _me = player getVariable ["BPD_CloneHUD_callsign", ""];
-	if (_me isNotEqualTo "") then { _me = format ["<t color='#6ec6ff' font='PuristaBold'>%1</t>  ", _me]; };
-	if (BPD_CloneHUD_pdlScanState isEqualTo "") exitWith {
-		BPD_CloneHUD_pdlScanState = "SCAN";
-		[format ["%1<t color='#6ec6ff' font='PuristaBold'>LOCK</t>  %2  <t color='#8aa0a8'>- SCANNING...</t>", _me, _what], "bpdLockScan", 6] call HUD_fnc_addSystemMessage;
-		playSound "click";
-	};
-	if (diag_tickTime < BPD_CloneHUD_pdlScanAt + 1.4) exitWith {};
-	private _line = if (call BPD_CloneHUD_fnc_pdlJammed) then {
-		format ["%1<t color='#ff3b30' font='PuristaBold'>NO DATALINK</t>  - jammed, can't check wingmen", _me]
-	} else {
+	// the other pilots on it: [[who, kind], ...] sorted by who
+	private _on = [];
+	if (!_jam) then {
 		private _groups = call BPD_CloneHUD_fnc_pdlGroups;
 		private _gi = [_groups, _tg] call BPD_CloneHUD_fnc_pdlFindTarget;
-		if (_gi < 0) then {
-			format ["%1<t color='#3cb371' font='PuristaBold'>CLEAR TO ENGAGE</t>  %2", _me, _what]
-		} else {
-			private _sh = (_groups select _gi) select 4;
-			format ["%1<t color='#ff9f1a' font='PuristaBold'>TARGETED BY %2</t>  %3", _me, (_sh apply { format ["%1 (%2)", _x select 0, _x select 1] }) joinString " + ", _what]
-		};
+		if (_gi >= 0) then { _on = ((_groups select _gi) select 4) apply { [_x select 0, _x select 1] }; };
 	};
-	if (_line isEqualTo BPD_CloneHUD_pdlScanState) exitWith {};
-	private _first = BPD_CloneHUD_pdlScanState isEqualTo "SCAN";
-	BPD_CloneHUD_pdlScanState = _line;
-	// first result replaces the SCANNING line; a later change is a new line
-	[_line, ["bpdLockScan2_" + str diag_tickTime, "bpdLockScan"] select _first, 8] call HUD_fnc_addSystemMessage;
-	playSound (["BPD_CloneHUD_logBell", "threat_detector"] select ((_line find "TARGETED BY") >= 0));
+	_on sort true;
+	private _names = _on apply { _x select 0 };
+	private _fmt = { (_this apply { format ["%1 (%2)", _x select 0, _x select 1] }) joinString " + " };
+
+	// ---- the lock line, once ----
+	if (BPD_CloneHUD_pdlScanState isEqualTo "") exitWith {
+		BPD_CloneHUD_pdlScanState = "DONE";
+		BPD_CloneHUD_pdlScanWho = _names;
+		private _key = hashValue _tg;
+		if (diag_tickTime - (BPD_CloneHUD_pdlSaid getOrDefault [_key, -1000]) < 120) exitWith {};
+		BPD_CloneHUD_pdlSaid set [_key, diag_tickTime];
+		private _me = player getVariable ["BPD_CloneHUD_callsign", ""];
+		if (_me isNotEqualTo "") then { _me = format ["<t color='#6ec6ff' font='PuristaBold'>%1</t>  ", _me]; };
+		private _res = switch (true) do {
+			case (_jam): { "<t color='#ff3b30' font='PuristaBold'>NO DATALINK</t>" };
+			case (_on isEqualTo []): { "<t color='#3cb371' font='PuristaBold'>CLEAR TO ENGAGE</t>" };
+			default { format ["<t color='#ff9f1a' font='PuristaBold'>TARGETED BY %1</t>", _on call _fmt] };
+		};
+		[format ["%1<t color='#6ec6ff' font='PuristaBold'>LOCK</t>  %2  - %3", _me, _what, _res], "bpdLock_" + _key, 8] call HUD_fnc_addSystemMessage;
+		playSound (["BPD_CloneHUD_logBell", "threat_detector"] select (_on isNotEqualTo []));
+	};
+
+	// ---- then only changes from the other pilots ----
+	if (_jam) exitWith {};
+	if (_names isEqualTo BPD_CloneHUD_pdlScanWho) exitWith { BPD_CloneHUD_pdlScanPend = [[], 0]; };
+	if !((BPD_CloneHUD_pdlScanPend select 0) isEqualTo _names) exitWith { BPD_CloneHUD_pdlScanPend = [_names, diag_tickTime]; };
+	if (diag_tickTime < (BPD_CloneHUD_pdlScanPend select 1) + 1) exitWith {};
+	private _added = _on select { !((_x select 0) in BPD_CloneHUD_pdlScanWho) };
+	private _gone = BPD_CloneHUD_pdlScanWho - _names;
+	BPD_CloneHUD_pdlScanWho = _names;
+	BPD_CloneHUD_pdlScanPend = [[], 0];
+	private _line = switch (true) do {
+		case (_added isNotEqualTo []): { format ["<t color='#ff9f1a' font='PuristaBold'>%1 ENGAGING YOUR TARGET</t>  %2", _added call _fmt, _what] };
+		case (_names isEqualTo []): { format ["<t color='#3cb371' font='PuristaBold'>%1 OFF TARGET - CLEAR TO ENGAGE</t>  %2", _gone joinString " + ", _what] };
+		default { format ["<t color='#8aa0a8'>%1 OFF TARGET</t>  %2", _gone joinString " + ", _what] };
+	};
+	[_line, "bpdLockUpd_" + str diag_tickTime, 8] call HUD_fnc_addSystemMessage;
+	playSound (["BPD_CloneHUD_logBell", "threat_detector"] select (_added isNotEqualTo []));
 };
 
 // callsign (pilotCallsign.sqf) beats the fireteam label

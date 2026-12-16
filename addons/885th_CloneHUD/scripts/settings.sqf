@@ -967,7 +967,7 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 	["885th Clone HUD (Server & Advanced)","8. Helmet Lists"],
 	// 885th helmets only (no 3AS stock): every wearable 885th Phase 1 helmet
 	// from 885_Armor.
-	"885th_Nightsingers_P1_Pilot_Helm,885th_Nightsingers_Senior_Pilot_Helm,885th_Nightsingers_Officer_Pilot_Helm,885th_Owl_Pilot_Helm,885th_Najax_P1_ARF_Helm,885th_Najax_Recruit_ARF_Helm",
+	"885th_Owl_Pilot_Helm,885th_Najax_P1_ARF_Helm,885th_Najax_Recruit_ARF_Helm",
 	True,
 	{
 		call HUD_merge_helmet_arrays;
@@ -1035,7 +1035,7 @@ BPD_CloneHUD_ACE_COMPACT_ENABLED = false; // safe default in case onChanged hasn
 		"885th_BARC_Helm,885th_Maverick_BARC_Helm,885th_Thunder_P2_BARC_Helm,885th_Crimz_BARC_Helm"],
 	["BPD_CloneHUD_PILOT_HELMETS", "Pilot life indicator helmets | comma-separated classnames",
 		"Troopers in these helmets get the Pilot figure (pilot helmet and chest life-support box on Phase 2 armor) as their life indicator. The helmet must also be in the Phase 1 or Phase 2 list.",
-		"885th_Nightsingers_P1_Pilot_Helm,885th_Nightsingers_Senior_Pilot_Helm,885th_Nightsingers_Officer_Pilot_Helm,885th_Owl_Pilot_Helm,885th_Nightsingers_P2_Pilot_Helm,885th_Nightsingers_P2_Pilot_Senior_Helm,885th_Nightsingers_P2_Pilot_Officer_Helm,885th_Kings_Pilot_Helm,885th_Cerberus_P3_Pilot_Helm,885th_Nightsingers_P3_Pilot_Helm,885th_Nightsingers_P3_Senior_Pilot_Helm,885th_Nightsingers_P3_Officer_Pilot_Helm"],
+		"885th_Owl_Pilot_Helm,885th_Nightsingers_P2_Pilot_Helm,885th_Nightsingers_P2_Pilot_Senior_Helm,885th_Nightsingers_P2_Pilot_Officer_Helm,885th_Kings_Pilot_Helm,885th_Cerberus_P3_Pilot_Helm,885th_Nightsingers_P3_Pilot_Helm,885th_Nightsingers_P3_Senior_Pilot_Helm,885th_Nightsingers_P3_Officer_Pilot_Helm"],
 	["BPD_CloneHUD_AIRBORNE_HELMETS", "Airborne life indicator helmets | comma-separated classnames",
 		"Troopers in these helmets get the Airborne figure (airborne helmet on Phase 2 armor) as their life indicator. The helmet must also be in the Phase 1 or Phase 2 list.",
 		"885th_AB_Helm,885th_Fyrnock_QRF_Air_Helm,885th_Nexu_QRF_Air_Helm"],
@@ -1542,13 +1542,11 @@ private _pl = ["885th Clone HUD","13. Pilot"];
 ["BPD_CloneHUD_RADAR","CHECKBOX",["Radar Scope","Pilot HUD: a heading-up radar scope in the corner - contacts from the aircraft's own sensors (red enemy, blue friendly, yellow unknown), squadmates and callsigned pilots, wingman targets and your target. Scope range: 'Cycle Pilot Radar Range' keybind."],_pl,true,nil,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_RADAR_RANGE","LIST",["Radar Start Range","Scope range when you first get in. Change it in flight with the 'Cycle Pilot Radar Range' keybind."],_pl,[[0,1,2,3],["2 km","4 km","8 km","16 km"],2],nil,{}] call CBA_fnc_addSetting;
 // Pilot radar position / size: 2. Layout - Pilot Radar (key PRADAR)
-["BPD_CloneHUD_RADAR_SWEEP","CHECKBOX",["Radar Sweep","A scan beam turns round the scope and flashes each contact as it passes. Contacts (with name and range tags) are always live either way."],_pl,true,nil,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_RADAR_SWEEP_TIME","SLIDER",["Radar Sweep Time (s)","Seconds for one full turn of the beam."],_pl,[1,8,3,1],nil,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_RADAR_LOG","CHECKBOX",["Radar Scan Log","In the aircraft, a radar scan runs on entry and then on a timer: 'RADAR SCAN...' in the message log, then how many aircraft are inside the scope range (hostile / friendly / unknown)."],_pl,true,nil,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_RADAR_LOG_TIME","SLIDER",["Radar Scan Interval (s)","Seconds between radar scan log reports."],_pl,[10,300,60,0],nil,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_RADAR_PING","CHECKBOX",["Radar Sweep Ping","A soft sonar ping each time the beam passes the nose."],_pl,true,nil,{}] call CBA_fnc_addSetting;
-["BPD_CloneHUD_RADAR_BOXES","CHECKBOX",["Radar Target Boxes","Small bracket with name and range on every non-friendly radar contact within scope range."],_pl,true,nil,{}] call CBA_fnc_addSetting;
-// Pilot Callsigns (pilotCallsign.sqf)
+// The pilot radar works in scans: one 2 s scan, a 2 s pause, then a countdown
+// to the next scan. The scope holds what the last scan found in between.
+// The sweep beam is always on (no setting): one turn per 2 s.
+["BPD_CloneHUD_RADAR_PING","CHECKBOX",["Radar Sweep Ping","A soft sonar ping each time the sweep beam passes the nose (every 20 s)."],_pl,true,nil,{}] call CBA_fnc_addSetting;
+["BPD_CloneHUD_RADAR_BOXES","CHECKBOX",["Radar Target Boxes","After each scan, a small bracket with name and range on every non-friendly contact it found, for a few seconds."],_pl,true,nil,{}] call CBA_fnc_addSetting;// Pilot Callsigns (pilotCallsign.sqf)
 ["BPD_CloneHUD_CS","CHECKBOX",["Pilot Callsigns","Pilot helmets can set a callsign (ACE self-interaction > Clone HUD > Pilot Callsign...). Other pilots get an ONLINE / OFFLINE notice, see it over the aircraft on the Pilot HUD and next to the pilot on the map, and the Pilot Datalink uses it. Server setting."],_pl,true,true,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_CS_NOTIFY","LIST",["Callsign Notices","Which pilots get the ONLINE / OFFLINE notice. Server setting."],_pl,[[0,1],["All friendly pilots","Own squad pilots"],0],true,{}] call CBA_fnc_addSetting;
 ["BPD_CloneHUD_CS_MAP","LIST",["Callsigns on Map","Callsigns written next to the pilot / their aircraft on the main map and the Tac Map, like the blue force tracker. Server setting."],_pl,[[2,1,0],["Everyone","Pilots only","Off"],0],true,{}] call CBA_fnc_addSetting;

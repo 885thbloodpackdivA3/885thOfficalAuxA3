@@ -263,6 +263,18 @@ BPD_CloneHUD_fnc_ammoVitals = {
 	[_frac, _parts joinString "<t color='#8aa0a8'>  ·  </t>", _rgba]
 };
 
+// Rounds left in the magazine that's actually loaded on a vehicle turret.
+// weaponState's count can stick on a full spare when a turret carries
+// several identical magazines (e.g. V-wing 6 x 20 swarm missiles), so read
+// the loaded one: currentMagazineDetailTurret gives "Name(18/20)[id/cr:..]".
+// params: [vehicle, turretPath, fallback]
+BPD_CloneHUD_fnc_turretRounds = {
+	params ["_veh", "_turret", "_fallback"];
+	private _m = (_veh currentMagazineDetailTurret _turret) regexFind ["\((\d+)/\d+\)\[", 0];
+	if (_m isEqualTo []) exitWith { _fallback };
+	parseNumber (((_m select 0) select 1) select 0)
+};
+
 // [weaponClass, roundsInMag, spareMags] for whatever the player is firing
 BPD_CloneHUD_fnc_ammoState = {
 	private _veh = vehicle player;
@@ -272,7 +284,7 @@ BPD_CloneHUD_fnc_ammoState = {
 		private _ws = weaponState [_veh, _turret];
 		if ((_ws select 0) == "") exitWith { ["", "---", "--"] };
 		private _mags = { _x in (_ws select 3) } count (_veh magazinesTurret [_turret, false]);
-		[_ws select 0, _ws select 4, 0 max (_mags - 1)]
+		[_ws select 0, [_veh, _turret, _ws select 4] call BPD_CloneHUD_fnc_turretRounds, 0 max (_mags - 1)]
 	};
 	private _ws = weaponState player;
 	if ((_ws select 0) == "") exitWith { ["", "---", "--"] };

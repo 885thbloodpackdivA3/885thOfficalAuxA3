@@ -127,7 +127,7 @@ HUD_fnc_system =
 						if ((weaponState [(vehicle player),_bpdTurret] select 0) != "") then {
 							_compatibleMagazines = (weaponState [(vehicle player),_bpdTurret] select 3);
 							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [_bpdTurret,false]);
-							_currentAmmo = (weaponState [(vehicle player),_bpdTurret] select 4);
+							_currentAmmo = [(vehicle player), _bpdTurret, (weaponState [(vehicle player),_bpdTurret] select 4)] call (missionNamespace getVariable ["BPD_CloneHUD_fnc_turretRounds", { _this select 2 }]);
 							if (_availableMagCount > 0) then {
 								_availableMagCount = _availableMagCount - 1;
 							};
@@ -191,7 +191,7 @@ HUD_fnc_system =
 						if ((weaponState [(vehicle player),_bpdTurret] select 0) != "") then {
 							_compatibleMagazines = (weaponState [(vehicle player),_bpdTurret] select 3);
 							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [_bpdTurret,false]);
-							_currentAmmo = (weaponState [(vehicle player),_bpdTurret] select 4);
+							_currentAmmo = [(vehicle player), _bpdTurret, (weaponState [(vehicle player),_bpdTurret] select 4)] call (missionNamespace getVariable ["BPD_CloneHUD_fnc_turretRounds", { _this select 2 }]);
 							if (_availableMagCount > 0) then {
 								_availableMagCount = _availableMagCount - 1;
 							};
@@ -255,7 +255,7 @@ HUD_fnc_system =
 						if ((weaponState [(vehicle player),_bpdTurret] select 0) != "") then {
 							_compatibleMagazines = (weaponState [(vehicle player),_bpdTurret] select 3);
 							_availableMagCount = {_x in _compatibleMagazines} count ((vehicle player) magazinesTurret [_bpdTurret,false]);
-							_currentAmmo = (weaponState [(vehicle player),_bpdTurret] select 4);
+							_currentAmmo = [(vehicle player), _bpdTurret, (weaponState [(vehicle player),_bpdTurret] select 4)] call (missionNamespace getVariable ["BPD_CloneHUD_fnc_turretRounds", { _this select 2 }]);
 							if (_availableMagCount > 0) then {
 								_availableMagCount = _availableMagCount - 1;
 							};

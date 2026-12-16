@@ -533,7 +533,9 @@ BPD_CloneHUD_fnc_phudDraw = {
 		if (_wn != "") then {
 			private _name = getText (configFile >> "CfgWeapons" >> _wn >> "displayName");
 			if (_name == "") then { _name = _wn; };
-			_st pushBack format ["%1 %2", toUpper (_name select [0, 18]), _ws param [4, 0]];
+			private _rnd = _ws param [4, 0];
+			if (!isNil "BPD_CloneHUD_fnc_turretRounds") then { _rnd = [_veh, _turret, _rnd] call BPD_CloneHUD_fnc_turretRounds; };
+			_st pushBack format ["%1 %2", toUpper (_name select [0, 18]), _rnd];
 		};
 	};
 	if (_isRotor && {isAutoHoverOn _veh}) then { _st pushBack "AUTO HOVER"; };
