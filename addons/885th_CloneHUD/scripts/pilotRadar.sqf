@@ -51,6 +51,10 @@ BPD_CloneHUD_rdrSet = [];				// painted contacts (world target boxes)
 // live but dropped 4 s after it's lost. Enemy radar warning can't see you.
 BPD_CloneHUD_rdrPassiveRange = 3000;
 BPD_CloneHUD_rdrPassiveHold = 4;
+// missiles in the air near you (refreshed 4x a second)
+BPD_CloneHUD_ms = [];
+BPD_CloneHUD_msAt = -1;
+BPD_CloneHUD_msVeh = objNull;
 
 BPD_CloneHUD_fnc_radarRange = {
 	if (BPD_CloneHUD_radarIdx < 0) then {
@@ -377,6 +381,34 @@ BPD_CloneHUD_fnc_radarDraw = {
 		} forEach [[0, 0.9, _dots], [5, 0.3, 12], [10, 0.12, 12]];
 	};
 
+	// ---- from the default SENS panel: the active radar's cone, and dotted
+	// rings where the IR / visual sensors run out (only when that's inside
+	// the scope). Read from the aircraft's own sensor config. ----
+	private _cfgS = configOf _veh >> "Components" >> "SensorsManagerComponent" >> "Components";
+	if (_act) then {
+		private _ang = getNumber (_cfgS >> "ActiveRadarSensorComponent" >> "angleRangeHorizontal");
+		if (_ang > 0 && {_ang < 360}) then {
+			private _sec = (((round (_ang / 15)) * 15) max 15) min 345;
+			["cone", 28150, format ["\A3\ui_f\data\IGUI\RscCustomInfo\Sensors\Sectors\sector%1_ca.paa", _sec],
+				[_hud select 0, _hud select 1, _hud select 2, 0.16], [_scx - _rx, _scy - _ry, 2 * _rx, 2 * _ry]] call BPD_CloneHUD_fnc_rdrPic;
+		};
+	};
+	{
+		_x params ["_cls", "_lbl", "_k", "_lb"];
+		private _mr = getNumber (_cfgS >> _cls >> "AirTarget" >> "maxRange");
+		if (_mr > 0 && {_mr < _range * 0.97}) then {
+			private _fr = _mr / _range;
+			private _dw = pixelW * 2.5;
+			for "_i" from 0 to 35 do {
+				["arc" + _k + str _i, 28151, "#(argb,8,8,3)color(1,1,1,1)", [_grey select 0, _grey select 1, _grey select 2, 0.35],
+					[[_i * 10 + 5, _fr] call _at, _dw] call _sq] call BPD_CloneHUD_fnc_rdrPic;
+			};
+			([_lb, _fr] call _at) params ["_ax", "_ay"];
+			["arcL" + _k, 28152, _lbl, [_grey select 0, _grey select 1, _grey select 2, 0.6],
+				[_ax + 0.003 * safezoneW, _ay - 0.01 * safezoneH, 0.04 * safezoneW, 0.02 * safezoneH], 0.5 * _scl, "left"] call BPD_CloneHUD_fnc_rdrText;
+		};
+	} forEach [["IRSensorComponent", "IR", "i", 45], ["VisualSensorComponent", "VIS", "v", 135]];
+
 	// contacts
 	private _myPos = getPosASLVisual _veh;
 	private _relB = { ((((_myPos getDir _this) - _hdg) + 720) mod 360) };
@@ -466,6 +498,53 @@ BPD_CloneHUD_fnc_radarDraw = {
 		[_bp, [_o, _isAir, _remote, _rl] call BPD_CloneHUD_fnc_rdrIcon, _bc, ([0.08, 0.1] select _isAir) + 0.02 * _flash, _lbl,
 			[0, (getDir _o) - _hdg] select _isAir] call _blip;
 	} forEach _list;
+	// ---- missiles, like the default SENS panel: red flashing = coming for
+	// you, blue = yours, yellow = anyone else's. Drawn where they are. ----
+	if (diag_tickTime > BPD_CloneHUD_msAt + 0.25 || {!(BPD_CloneHUD_msVeh isEqualTo _veh)}) then {
+		BPD_CloneHUD_msAt = diag_tickTime;
+		BPD_CloneHUD_msVeh = _veh;
+		BPD_CloneHUD_ms = ((_veh nearObjects ["MissileBase", _range min 8000]) select { alive _x }) select [0, 16];
+	};
+	private _blink = 0.55 + 0.45 * sin (_now * 900);
+	private _mTex = "\A3\ui_f\data\IGUI\RscCustomInfo\Sensors\Threats\missile_ca.paa";
+	{
+		if (!isNull _x) then {
+			private _inc = (missileTarget _x) isEqualTo _veh;
+			private _own = ((getShotParents _x) param [0, objNull]) isEqualTo _veh;
+			private _mc = switch (true) do {
+				case (_inc): { [1, 0.2, 0.15, _blink] };
+				case (_own): { [0.3, 0.6, 1, 0.8] };
+				default { [0.95, 0.85, 0.3, 0.7] };
+			};
+			[getPosASLVisual _x, _mTex, _mc, [0.08, 0.12] select _inc, "", (getDirVisual _x) - _hdg] call _blip;
+		};
+	} forEach BPD_CloneHUD_ms;
+	// ---- threats on the ring's edge, pointing where they are: orange =
+	// locking / marking you, red = missile inbound (getSensorThreats where the
+	// game has it, plus any missile homing on you) ----
+	if (isNil "BPD_CloneHUD_threatsFn") then {
+		BPD_CloneHUD_threatsFn = if ((supportInfo "u:getSensorThreats") isNotEqualTo []) then { compile "getSensorThreats _this" } else { {[]} };
+	};
+	private _thr = [];	// [object, 0 lock/mark | 1 missile]
+	{
+		private _ent = _x;
+		if (_ent isEqualType []) then {
+			private _src = (_ent select { _x isEqualType objNull }) param [0, objNull];
+			private _ty = toLower str (_ent select { !(_x isEqualType objNull) });
+			if (!isNull _src && {alive _src}) then { _thr pushBack [_src, [0, 1] select ((_ty find "missile") >= 0)]; };
+		};
+	} forEach (_veh call BPD_CloneHUD_threatsFn);
+	{ if (!isNull _x && {(missileTarget _x) isEqualTo _veh}) then { _thr pushBack [_x, 1]; }; } forEach BPD_CloneHUD_ms;
+	{
+		_x params ["_src", "_kind"];
+		if (_forEachIndex < 8) then {
+			private _rb = (getPosASLVisual _src) call _relB;
+			["thr" + str _forEachIndex, 28160, ["\A3\ui_f\data\IGUI\RscCustomInfo\Sensors\Threats\locking_ca.paa", _mTex] select _kind,
+				[[1, 0.6, 0.1, 0.95], [1, 0.2, 0.15, _blink]] select _kind,
+				[[_rb, 1.06] call _at, 0.13 * _rx] call _sq, _rb] call BPD_CloneHUD_fnc_rdrPic;
+		};
+	} forEach _thr;
+
 	// wingman targets (Pilot Datalink)
 	if (!isNil "BPD_CloneHUD_fnc_pdlGroups" && {missionNamespace getVariable ["BPD_CloneHUD_PDL", true]}) then {
 		{
@@ -478,12 +557,54 @@ BPD_CloneHUD_fnc_radarDraw = {
 	if (!isNil "BPD_CloneHUD_fnc_pdlMyTarget") then {
 		private _mine = call BPD_CloneHUD_fnc_pdlMyTarget;
 		if (!isNull _mine) then {
-			[getPosASLVisual _mine, "\A3\ui_f\data\IGUI\RscCustomInfo\Sensors\Targets\AssignedTarget_ca.paa", [1, 1, 1, 1], 0.2, ""] call _blip;
+			// dotted line from you to it, like the default panel's lock line
+			private _mf = ((_myPos distance2D (getPosASLVisual _mine)) / _range) min 1;
+			private _mb = (getPosASLVisual _mine) call _relB;
+			for "_i" from 1 to 12 do {
+				["lkl" + str _i, 28165, "#(argb,8,8,3)color(1,1,1,1)", [1, 1, 1, 0.45], [[_mb, _mf * _i / 13] call _at, pixelW * 2.5] call _sq] call BPD_CloneHUD_fnc_rdrPic;
+			};
+			[getPosASLVisual _mine,"\A3\ui_f\data\IGUI\RscCustomInfo\Sensors\Targets\AssignedTarget_ca.paa", [1, 1, 1, 1], 0.2, ""] call _blip;
 		};
 	};
 
 	call BPD_CloneHUD_fnc_rdrHideUnused;
 	BPD_CloneHUD_rdrDrawnAt = diag_tickTime;
+};
+
+// ---- Pilot HUD on: Arma's own SENS panel stays closed, our scope replaces
+// it. Whenever a side panel (left / right) is on the sensor page it's
+// switched to the empty page (or the minimap if the aircraft has no empty
+// page). When the Pilot HUD goes off, the panel comes back as it was. ----
+BPD_CloneHUD_sensHidden = [];	// panels we switched off ("left" / "right")
+BPD_CloneHUD_sensVeh = objNull;
+if (hasInterface) then {
+	[] spawn {
+		while {true} do {
+			sleep 0.25;
+			private _veh = vehicle player;
+			private _on = (missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false]) && {_veh isKindOf "Air"}
+				&& {missionNamespace getVariable ["BPD_CloneHUD_RADAR", true]};
+			if !(_veh isEqualTo BPD_CloneHUD_sensVeh) then {
+				BPD_CloneHUD_sensHidden = [];
+				BPD_CloneHUD_sensVeh = _veh;
+			};
+			if (_on) then {
+				{
+					private _pnl = _x;
+					if ("SensorsDisplayComponent" in (infoPanel _pnl)) then {
+						if (setInfoPanel [_pnl, "EmptyDisplay"] || {setInfoPanel [_pnl, "MinimapDisplay"]}) then {
+							BPD_CloneHUD_sensHidden pushBackUnique _pnl;
+						};
+					};
+				} forEach ["left", "right"];
+			} else {
+				if (BPD_CloneHUD_sensHidden isNotEqualTo []) then {
+					{ setInfoPanel [_x, "SensorDisplay"]; } forEach BPD_CloneHUD_sensHidden;
+					BPD_CloneHUD_sensHidden = [];
+				};
+			};
+		};
+	};
 };
 
 // ---- leaving the aircraft / radar off: forget what the sweep painted ----
