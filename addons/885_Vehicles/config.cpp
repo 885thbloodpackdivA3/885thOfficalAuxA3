@@ -530,6 +530,12 @@ class CfgWeapons
 		weaponLockDelay = 0.4;
 		weaponLockSystem = 2;
 		lockAcquire = 1;
+		// After a fight the engine keeps your last target selected and keeps
+		// trying to lock it, even off the nose or out of the cone, so the
+		// "locking" beep looped with nothing being locked. The lock HUD's
+		// closing arrows show locking now; only the LOCKED tone (inherited)
+		// still plays, and only on a real lock.
+		lockingTargetSound[] = {"", 0, 1};
 		cmImmunity = 0.9;
 		autoFire = 1;
 		burst = 1;
