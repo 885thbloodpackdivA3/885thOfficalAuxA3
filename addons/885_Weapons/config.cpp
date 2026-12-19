@@ -33,7 +33,7 @@ class CfgPatches
 			"885th_DC17A",
 			"885th_DC15P",
 			"885th_DCFG",
-			"885th_DC21", 
+			"885th_DC21",
 			"885th_DC15HR",
 			"885th_DC19",
 			"885th_DC19FS",
@@ -79,7 +79,8 @@ class CfgPatches
 			"885th_773_Firepuncher_MKII",
 			"885th_773_FireSpitter",
 			"885th_773_FireSpitter_MKII",
-			"885th_FusionCutter_F"
+			"885th_FusionCutter_F",
+			"885th_DC21_Projector"
 		};
 		magazines[] = {
 			"885th_dc_cell_blue",
@@ -8556,8 +8557,10 @@ class CfgWeapons
 		ace_overheating_barrelMass = 1;
 		ace_barrelLength = 114.3;
 		ace_barrelTwist = 0;
-		cursor="";
-		cursorAim="gl";
+		cursor="arifle";
+		cursorAim="CursorAim";
+		cursorAimOn="";
+		cursorSize=1;
 		scope = 2;
 		displayName = "[885th] DC-17S Dual Blaster Pistols";
 		model="\3AS\3AS_Weapons\Republic\DC17S\3AS_DC17S_Dual_F.p3d";
@@ -8643,6 +8646,25 @@ class CfgWeapons
 		fireLightDiffuse[]={7,36,190,1};
 		fireLightIntensity=0.02;
 		flashSize=0.1;
+		class WeaponSlotsInfo: WeaponSlotsInfo
+		{
+			mass=44;
+			// No attachments: the 3AS dual model has one proxy per slot, so anything
+			// fitted would only show on one of the two pistols. Empty lists also stop the
+			// base DC-17S muzzle slot (3AS barrel) from being inherited.
+			class MuzzleSlot: MuzzleSlot
+			{
+				compatibleItems[]={};
+			};
+			class CowsSlot: CowsSlot
+			{
+				compatibleItems[]={};
+			};
+			class PointerSlot: PointerSlot
+			{
+				compatibleItems[]={};
+			};
+		};
 	};
 	class 885th_DC17S_Dual_W: 885th_DC17S_Dual_F
 	{
@@ -9240,15 +9262,16 @@ class CfgWeapons
 			class CowsSlot: CowsSlot
 			{
 				linkProxy="\A3\data_f\proxies\weapon_slots\TOP";
-				compatibleItems[]={};
+				compatibleItems[]=
+				{
+					// Projected holo reticle (custom) - the DC-21's only sight
+					"885th_DC21_Projector"
+				};
 			};
 			class PointerSlot: PointerSlot
 			{
 				linkProxy="\A3\data_f\proxies\weapon_slots\SIDE";
-				compatibleItems[]=
-				{
-					"acc_flashlight_pistol"
-				};
+				compatibleItems[]={};
 			};
 			class UnderBarrelSlot: UnderBarrelSlot
 			{
@@ -20201,6 +20224,46 @@ class CfgWeapons
 					memoryPointCamera="eye";
 					visionMode[]={};
 					discretefov[]={};
+				};
+			};
+		};
+	};
+	// DC-21 projected sight: no housing, just a collimator pane that draws a DC-17m-style
+	// ring reticle at infinity (same technique as LS/JLTS projected sights).
+	class 885th_DC21_Projector: ItemCore
+	{
+		author="885th Bloodpack Division";
+		scope=2;
+		displayName="[885th] DC-21 Holo Projector";
+		descriptionShort="Projects a holographic targeting reticle ahead of the DC-21.";
+		picture="\885_Weapons\DC21Projector\data\dc21_projector_reticle_ca.paa";
+		model="\885_Weapons\DC21Projector\885th_dc21_projector.p3d";
+		weaponInfoType="RscWeaponZeroing";
+		inertia=0.0;
+		class ItemInfo: InventoryOpticsItem_Base_F
+		{
+			mass=2;
+			optics=1;
+			opticType=1;
+			modelOptics="\A3\Weapons_F\empty";
+			class OpticsModes
+			{
+				class Projector
+				{
+					opticsID=1;
+					useModelOptics=0;
+					opticsPPEffects[]={""};
+					opticsFlare=0;
+					opticsDisablePeripherialVision=0;
+					opticsZoomMin=0.25;
+					opticsZoomMax=1.25;
+					opticsZoomInit=0.75;
+					memoryPointCamera="eye";
+					visionMode[]={};
+					distanceZoomMin=50;
+					distanceZoomMax=100;
+					discreteDistance[]={50,100};
+					discreteDistanceInitIndex=0;
 				};
 			};
 		};
