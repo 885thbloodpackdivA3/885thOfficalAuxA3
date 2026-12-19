@@ -38,6 +38,49 @@ BPD_CloneHUD_phudG = 1;
 BPD_CloneHUD_phudPrevV = [0, 0, 0];
 BPD_CloneHUD_phudVeh = objNull;
 BPD_CloneHUD_phudThreats = [];	// [object, time, isMissile]
+
+// ---- Pilot waypoint. In the cockpit the "cursors" HUD layer has to stay on
+// (lock brackets, target boxes), and Arma draws its own custom waypoint
+// marker in that layer - so it kept turning up over the HUD's. While the
+// Pilot HUD is on, Shift+click on the map sets the HUD's OWN waypoint
+// instead (Arma's is left alone); Shift+click on it again clears it, as in
+// vanilla. Shift+click on an old Arma waypoint (with no pilot one set)
+// still lets Arma remove it. Local to you, like Arma's. ----
+BPD_CloneHUD_pilotWpt = [];
+BPD_CloneHUD_fnc_wptPos = {
+	if (BPD_CloneHUD_pilotWpt isNotEqualTo []) exitWith { BPD_CloneHUD_pilotWpt };
+	customWaypointPosition
+};
+BPD_CloneHUD_fnc_wptMapDraw = {
+	params ["_mc"];
+	if (BPD_CloneHUD_pilotWpt isEqualTo []) exitWith {};
+	_mc drawIcon ["\a3\ui_f\data\igui\cfg\cursors\select_target_ca.paa", [0.95, 0.85, 0.35, 1], BPD_CloneHUD_pilotWpt, 26, 26, 0, "PILOT WPT", 2, 0.05, "PuristaMedium", "right"];
+};
+if (hasInterface) then {
+	["BPD_CloneHUD_pilotWptClick", "onMapSingleClick", {
+		params [["_units", []], ["_pos", [0, 0, 0]], ["_alt", false], ["_shift", false]];
+		if (!_shift || {_alt} || {!(missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false])}) exitWith { false };
+		private _mc = (findDisplay 12) displayCtrl 51;
+		if (isNull _mc) exitWith { false };
+		if !(_mc getVariable ["bpdWptDraw", false]) then {
+			_mc setVariable ["bpdWptDraw", true];
+			_mc ctrlAddEventHandler ["Draw", { [_this select 0] call BPD_CloneHUD_fnc_wptMapDraw; }];
+		};
+		// close to a waypoint on screen? (2% of the screen)
+		private _near = {
+			params ["_wp"];
+			if (count _wp < 2 || {_wp isEqualTo [0, 0, 0]}) exitWith { false };
+			((_mc ctrlMapWorldToScreen _wp) distance2D (_mc ctrlMapWorldToScreen _pos)) < 0.02
+		};
+		if (BPD_CloneHUD_pilotWpt isNotEqualTo [] && {[BPD_CloneHUD_pilotWpt] call _near}) exitWith {
+			BPD_CloneHUD_pilotWpt = [];
+			true
+		};
+		if (BPD_CloneHUD_pilotWpt isEqualTo [] && {[customWaypointPosition] call _near}) exitWith { false };
+		BPD_CloneHUD_pilotWpt = [_pos select 0, _pos select 1, 0];
+		true
+	}] call BIS_fnc_addStackedEventHandler;
+};
 BPD_CloneHUD_phudShownAt = -1;	// diag_tickTime of the last frame drawn (the flight readout trims itself while the HUD is up)
 
 BPD_CloneHUD_fnc_phudColor = {
@@ -343,7 +386,7 @@ BPD_CloneHUD_fnc_phudDraw = {
 	// ---- waypoint (Shift+click on the map) ----
 	private _wpBrg = -1;
 	if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_WPT", true]) then {
-		private _wpos = customWaypointPosition;
+		private _wpos = call BPD_CloneHUD_fnc_wptPos;
 		if (count _wpos >= 2 && {!(_wpos isEqualTo [0, 0, 0])}) then {
 			private _wAGL = [_wpos select 0, _wpos select 1, 2];
 			private _dist = _veh distance2D _wAGL;

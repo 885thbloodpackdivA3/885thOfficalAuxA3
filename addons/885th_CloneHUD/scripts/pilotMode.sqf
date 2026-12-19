@@ -249,7 +249,7 @@ BPD_CloneHUD_fnc_flightText = {
 		};
 		// custom waypoint (Shift+click on the map): range, bearing, ETA
 		if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_WPT", true]) then {
-			private _wpos = customWaypointPosition;
+			private _wpos = call (missionNamespace getVariable ["BPD_CloneHUD_fnc_wptPos", { customWaypointPosition }]);
 			if (count _wpos >= 2 && {!(_wpos isEqualTo [0, 0, 0])}) then {
 				private _dist = _veh distance2D _wpos;
 				private _dTxt = if (_dist >= 1000) then { format ["%1 km", (round (_dist / 100)) / 10] } else { format ["%1 m", round _dist] };
