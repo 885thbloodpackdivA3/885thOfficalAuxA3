@@ -8649,24 +8649,20 @@ class CfgWeapons
 		class WeaponSlotsInfo: WeaponSlotsInfo
 		{
 			mass=44;
-			// 3AS dual model has one MUZZLE proxy -> barrel shows on one pistol
+			// No attachments: the 3AS dual model has one proxy per slot, so anything
+			// fitted would only show on one of the two pistols. Empty lists also stop the
+			// base DC-17S muzzle slot (3AS barrel) from being inherited.
 			class MuzzleSlot: MuzzleSlot
 			{
-				linkProxy="\A3\data_f\proxies\weapon_slots\MUZZLE";
-				compatibleItems[]={"3AS_muzzle_DC17S_F"};
+				compatibleItems[]={};
 			};
-			// No SIDE proxy on the dual model; render the laser on its UNDERBARREL proxy instead
+			class CowsSlot: CowsSlot
+			{
+				compatibleItems[]={};
+			};
 			class PointerSlot: PointerSlot
 			{
-				linkProxy="\A3\data_f_mark\proxies\weapon_slots\UNDERBARREL";
-				compatibleItems[]=
-				{
-					"acc_pointer_IR",
-					"ace_acc_pointer_red",
-					"ace_acc_pointer_green"
-				};
-				iconPosition[]={0.47,0.55000001};
-				iconScale=0.30000001;
+				compatibleItems[]={};
 			};
 		};
 	};
@@ -9268,33 +9264,14 @@ class CfgWeapons
 				linkProxy="\A3\data_f\proxies\weapon_slots\TOP";
 				compatibleItems[]=
 				{
-					// Projected holo reticle (custom)
-					"885th_DC21_Projector",
-					// Pistol-size red dots
-					"optic_MRD",
-					"optic_MRD_black",
-					"optic_Yorris",
-					// Holo sights (compact SMG + full size)
-					"optic_Holosight_smg",
-					"optic_Holosight_smg_blk_F",
-					"optic_Holosight_smg_khk_F",
-					"optic_Holosight",
-					"optic_Holosight_blk_F",
-					"optic_Holosight_khk_F",
-					"885th_reflex_Optic"
+					// Projected holo reticle (custom) - the DC-21's only sight
+					"885th_DC21_Projector"
 				};
 			};
 			class PointerSlot: PointerSlot
 			{
 				linkProxy="\A3\data_f\proxies\weapon_slots\SIDE";
-				compatibleItems[]=
-				{
-					"acc_flashlight_pistol",
-					"acc_flashlight",
-					"acc_pointer_IR",
-					"ace_acc_pointer_red",
-					"ace_acc_pointer_green"
-				};
+				compatibleItems[]={};
 			};
 			class UnderBarrelSlot: UnderBarrelSlot
 			{
@@ -20251,8 +20228,8 @@ class CfgWeapons
 			};
 		};
 	};
-	// DC-21 projected sight: no housing, just a collimator pane that draws a blue Republic
-	// chevron reticle at infinity (same technique as LS/JLTS projected sights).
+	// DC-21 projected sight: no housing, just a collimator pane that draws a DC-17m-style
+	// ring reticle at infinity (same technique as LS/JLTS projected sights).
 	class 885th_DC21_Projector: ItemCore
 	{
 		author="885th Bloodpack Division";
