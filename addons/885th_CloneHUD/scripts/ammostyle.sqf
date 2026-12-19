@@ -234,8 +234,14 @@ BPD_CloneHUD_fnc_ammoLayout = {
 	private _wn = _ctrls getOrDefault ["wname", controlNull];
 	if (!isNull _wn) then {
 		(_rects getOrDefault ["weap", [0, 0, 0, 0]]) params ["_wx", "_wy", "_ww", "_wh"];
-		private _r = [_wx, _wy + _wh * 0.3, _ww, _wh * 0.4] call _toScreen;
+		// widened into the gap left of the picture spot (Style B: up to the
+		// countermeasure count), one line; the draw shrinks long names to fit
+		private _gx = ((_rects getOrDefault ["grenN", [0, 0, 0, 0]]) select 0) + ((_rects getOrDefault ["grenN", [0, 0, 0, 0]]) select 2);
+		private _x0 = if (_gx > 0 && {_gx < _wx}) then { _gx + 4 } else { _wx };
+		private _r = [_x0, _wy + _wh * 0.3, (_wx + _ww) - _x0, _wh * 0.4] call _toScreen;
 		_wn ctrlSetPosition _r;
+		_wn setVariable ["bpdBaseH", (_r select 3) * 0.7];
+		_wn setVariable ["bpdName", ""];	// re-fit the name at the new size
 		_wn ctrlSetFontHeight ((_r select 3) * 0.7);
 		_wn ctrlCommit 0;
 	};
@@ -497,8 +503,18 @@ BPD_CloneHUD_fnc_ammoUpdate = {
 		if (_on) then {
 			private _nm = getText (configFile >> "CfgWeapons" >> _weap >> "displayName");
 			if (_nm == "") then { _nm = _weap; };
-			_nm = toUpper ((((_nm select [0, 22]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
-			_wnC ctrlSetStructuredText parseText format ["<t align='center' valign='middle' font='PuristaBold' color='#b4c8cd'>%1</t>", _nm];
+			_nm = toUpper (_nm select [0, 30]);
+			if (_nm != (_wnC getVariable ["bpdName", ""])) then {
+				_wnC setVariable ["bpdName", _nm];
+				// one line: shrink the font until the whole name fits the box
+				// (PuristaBold capitals run about 0.6 of the font height wide)
+				private _r = ctrlPosition _wnC;
+				private _base = _wnC getVariable ["bpdBaseH", (_r select 3) * 0.7];
+				private _tw = (count _nm) * 0.6 * _base * (pixelW / pixelH);
+				_wnC ctrlSetFontHeight (_base * (((_r select 2) * 0.95 / (_tw max 0.0001)) min 1));
+				_wnC ctrlSetStructuredText parseText format ["<t align='center' valign='middle' font='PuristaBold' color='#b4c8cd'>%1</t>",
+					((_nm regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]];
+			};
 		};
 		if (ctrlShown _wnC != _on) then { _wnC ctrlShow _on; };
 	};

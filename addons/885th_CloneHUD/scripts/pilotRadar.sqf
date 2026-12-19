@@ -114,8 +114,8 @@ BPD_CloneHUD_fnc_radarContacts = {
 	_out
 };
 
-// the vanilla sensor display's colours: enemy red, friendly green, unknown yellow
-BPD_CloneHUD_radarColors = [[0.95, 0.2, 0.15, 1], [0.3, 0.9, 0.3, 1], [0.95, 0.85, 0.3, 1]];
+// scope colours: enemy red, friendly blue, unknown yellow
+BPD_CloneHUD_radarColors = [[0.95, 0.2, 0.15, 1], [0.3, 0.6, 1, 1], [0.95, 0.85, 0.3, 1]];
 
 // IFF name for a friendly aircraft: "<callsign> · <squad>", or
 // "<pilot name> · <squad>" if nobody aboard set a callsign; the aircraft
@@ -285,6 +285,11 @@ BPD_CloneHUD_fnc_radarDraw = {
 	private _hud = [_col select 0, _col select 1, _col select 2, 1];
 	private _jam = (missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2;
 	private _range = call BPD_CloneHUD_fnc_radarRange;
+	// RDR OFF (passive) only sees 3 km: scale the scope to that, so close
+	// contacts spread out instead of piling up on your own ship
+	if (!_jam && {!isVehicleRadarOn _veh}) then { _range = _range min BPD_CloneHUD_rdrPassiveRange; };
+	// smooth heading (render frame), the same one the contacts are turned by
+	private _hdg = getDirVisual _veh;
 	private _now = diag_tickTime;
 
 	// panel, range rings (the vanilla sensor display's circles), own ship
@@ -393,9 +398,10 @@ BPD_CloneHUD_fnc_radarDraw = {
 			};
 		} forEach _live;
 		// drop what the beam crosses that it didn't see again, the dead, and the stale
+		// (where it is now: painted contacts are tracked, see below)
 		{
-			_y params ["_cn", "_pp", "_pt"];
-			if (!alive (_cn select 0) || {_now - _pt > 2.2 * _T20} || {_pt != _now && {(_pp call _relB) call _inSpan}}) then { _drop pushBack _x; };
+			_y params ["_cn", "", "_pt"];
+			if (!alive (_cn select 0) || {_now - _pt > 2.2 * _T20} || {_pt != _now && {((getPosASLVisual (_cn select 0)) call _relB) call _inSpan}}) then { _drop pushBack _x; };
 		} forEach BPD_CloneHUD_rdrPaint;
 	} else {
 		// RDR OFF (passive): live, short range, only what something other
@@ -414,8 +420,13 @@ BPD_CloneHUD_fnc_radarDraw = {
 	};
 	{ BPD_CloneHUD_rdrPaint deleteAt _x; } forEach _drop;
 	BPD_CloneHUD_rdrSet = (values BPD_CloneHUD_rdrPaint) apply { _x select 0 };
-	// what to draw: [contact, posASL, paintedAt]
-	private _list = (values BPD_CloneHUD_rdrPaint) + ((_live select { _x call _isLink }) apply { [_x, getPosASLVisual (_x select 0), -1] });
+	// what to draw: [contact, posASL, paintedAt]. Once the beam has painted a
+	// contact it is TRACKED: drawn where it really is every frame (an aircraft
+	// at 800 km/h covers 4 km in one 20 s turn - a frozen blip was way off).
+	// The beam still decides what's on the scope: it adds new contacts and
+	// drops the ones it no longer sees.
+	private _list = ((values BPD_CloneHUD_rdrPaint) apply { [_x select 0, getPosASLVisual ((_x select 0) select 0), _x select 2] })
+		+ ((_live select { _x call _isLink }) apply { [_x, getPosASLVisual (_x select 0), -1] });
 	_list = [_list, [], { _myPos distance2D (_x select 1) }, "ASCEND"] call BIS_fnc_sortBy;
 	private _bi = 0;
 	private _tags = 0;
