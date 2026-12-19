@@ -226,10 +226,14 @@ class CfgAmmo
 	class 885th_VWING_Swarm_Missile : 3AS_Discord_Missile
 	{
 		warheadName = "HE";
-		hit = 170;
-		indirectHit = 75;
-		indirectHitRange = 6;
-		proximityExplosionDistance = 10;
+		// Proximity fuse: most missiles burst next to the target, not on it, so
+		// the blast (indirectHit) does the real work. Was 170 / 75 / 6 m / 10 m
+		// fuse - a burst 10 m out did little, and a kill took too many missiles.
+		// Now about 1-2 twin launches for a fighter.
+		hit = 350;
+		indirectHit = 220;
+		indirectHitRange = 8;
+		proximityExplosionDistance = 6;
 		cmImmunity = 0.9;
 		lockSeekRadius = 0;
 		timeToLive = 8;
@@ -248,7 +252,7 @@ class CfgAmmo
 		trackLead = 0.9;
 		missileLockCone = 32;
 		missileKeepLockedCone = 120;
-		missileLockMinDistance = 100;
+		missileLockMinDistance = 50;
 		missileLockMaxDistance = 4000;
 		missileLockMaxSpeed = 2000;
 		aiAmmoUsageFlags = "256";
@@ -258,20 +262,27 @@ class CfgAmmo
 			{
 				class Components
 				{
+					// Arma files a target seen against terrain (below your
+					// horizon: look-down, low flyers, hovering gunships) as a
+					// GroundTarget, against the sky as an AirTarget. GroundTarget
+					// was 0 m, so anything under the nose never locked. Both
+					// ranges now 50 m - 4 km; airLock = 2 still means aircraft only.
+					// Speed thresholds 0/1: slow or hovering helicopters aren't lost
+					// in ground clutter.
 					class IRSensorComponent
 					{
 						componentType = "IRSensorComponent";
 						class AirTarget
 						{
-							minRange = 100;
+							minRange = 50;
 							maxRange = 4000;
 							objectDistanceLimitCoef = -1;
 							viewDistanceLimitCoef = -1;
 						};
 						class GroundTarget
 						{
-							minRange = 0;
-							maxRange = 0;
+							minRange = 50;
+							maxRange = 4000;
 							objectDistanceLimitCoef = -1;
 							viewDistanceLimitCoef = -1;
 						};
@@ -279,8 +290,8 @@ class CfgAmmo
 						angleRangeVertical = 90;
 						groundNoiseDistanceCoef = 0.05;
 						maxGroundNoiseDistance = 10;
-						minSpeedThreshold = 30;
-						maxSpeedThreshold = 40;
+						minSpeedThreshold = 0;
+						maxSpeedThreshold = 1;
 						minTrackableSpeed = -1e+010;
 						maxTrackableSpeed = 2000;
 						minTrackableATL = 2;
@@ -2165,7 +2176,9 @@ class CfgVehicles
 					class IRSensorComponent: SensorTemplateIR
 					{
 						class AirTarget { minRange=8000; maxRange=8000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
-						class GroundTarget { minRange=3000; maxRange=3000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
+						// look-down (aircraft seen against terrain): out to the 4 km
+						// swarm range, not capped by the player's object view distance
+						class GroundTarget { minRange=4000; maxRange=4000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
 						angleRangeHorizontal=360;
 						angleRangeVertical=360;
 						maxTrackableSpeed=2000;

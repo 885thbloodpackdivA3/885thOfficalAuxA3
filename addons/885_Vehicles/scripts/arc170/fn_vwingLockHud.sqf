@@ -4,7 +4,7 @@
 
 	While you fly an 885th V-wing with the swarm launcher selected:
 	  1. LOCKING - when an enemy aircraft sits inside the lock cone (32 deg,
-	     100 m - 4 km), four white arrows appear around it and close in over
+	     50 m - 4 km), four white arrows appear around it and close in over
 	     0.4 s (the launcher's weaponLockDelay).
 	  2. LOCKED  - a red dashed ring snaps tight round the target and slowly
 	     turns; a "NAME  range" tag and LOCKED show beside it.
@@ -34,7 +34,7 @@ private _off = {
 	if (isNull _this || {!alive _this} || {!(_this isKindOf "Air")} || {(side group _this) getFriend (side group player) >= 0.6}) exitWith { -1 };
 	private _tp = getPosASLVisual _this;
 	private _d = _myPos distance _tp;
-	if (_d < 100 || {_d > 4000}) exitWith { -1 };
+	if (_d < 50 || {_d > 4000}) exitWith { -1 };
 	acos ((_fwd vectorDotProduct (vectorNormalized (_tp vectorDiff _myPos))) min 1)
 };
 
