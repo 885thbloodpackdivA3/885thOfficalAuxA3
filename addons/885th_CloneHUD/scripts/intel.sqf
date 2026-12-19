@@ -42,7 +42,9 @@ BPD_CloneHUD_intelTypes = [
 	// label, color hex, rgba, icon, sound
 	["INTEL",     "#6ec6ff", [0.43, 0.78, 1, 0.95],   "\A3\ui_f\data\map\markers\military\unknown_CA.paa",   "typing_1"],
 	["PRIORITY",  "#ff8c1a", [1, 0.55, 0.1, 0.95],    "\A3\ui_f\data\map\markers\military\warning_CA.paa",   "threat_detector"],
-	["OBJECTIVE", "#3cb371", [0.24, 0.7, 0.44, 0.95], "\A3\ui_f\data\map\markers\military\objective_CA.paa", "typing_1"]
+	["OBJECTIVE", "#3cb371", [0.24, 0.7, 0.44, 0.95], "\A3\ui_f\data\map\markers\military\objective_CA.paa", "typing_1"],
+	// added last so the type index other clients send stays the same
+	["ENEMY",     "#ff3b30", [1, 0.23, 0.19, 0.95],   "\A3\ui_f\data\map\markers\military\destroy_CA.paa",   "threat_detector"]
 ];
 
 BPD_CloneHUD_fnc_hudUp = {
@@ -142,6 +144,16 @@ BPD_CloneHUD_fnc_senderLabel = {
 	};
 };
 
+// How far a ping / Send Intel aim ray reaches (server setting, engine cap 5 km).
+BPD_CloneHUD_fnc_markRange = {
+	(missionNamespace getVariable ["BPD_CloneHUD_MARK_RANGE", 5000]) min 5000 max 100
+};
+// Second object the aim ray skips: the drone you're looking through (UAV
+// terminal), so the ray doesn't stop on the drone's own hull.
+BPD_CloneHUD_fnc_markIgnore2 = {
+	[objNull, cameraOn] select (cameraOn != vehicle player)
+};
+
 // ------------------------------------------------------------
 //  Spotting pings
 // ------------------------------------------------------------
@@ -156,9 +168,10 @@ BPD_CloneHUD_fnc_pingSend = {
 	};
 	BPD_CloneHUD_pingNext = diag_tickTime + 1.5;
 
+	private _range = call BPD_CloneHUD_fnc_markRange;
 	private _start = AGLToASL (positionCameraToWorld [0, 0, 0]);
-	private _end = AGLToASL (positionCameraToWorld [0, 0, 2000]);
-	private _hits = lineIntersectsSurfaces [_start, _end, vehicle player, objNull, true, 1, "VIEW", "FIRE"];
+	private _end = AGLToASL (positionCameraToWorld [0, 0, _range]);
+	private _hits = lineIntersectsSurfaces [_start, _end, vehicle player, call BPD_CloneHUD_fnc_markIgnore2, true, 1, "VIEW", "FIRE"];
 	private _obj = objNull;
 	private _pos = [];
 	if (count _hits > 0) then {
@@ -168,7 +181,7 @@ BPD_CloneHUD_fnc_pingSend = {
 	};
 	// aiming close to a unit counts even if the ray slipped past it
 	private _ct = cursorTarget;
-	if (!isNull _ct && {alive _ct} && {_ct isKindOf "AllVehicles"} && {(isNull _obj) || {!(_obj isKindOf "AllVehicles")}} && {player distance _ct < 2000}) then {
+	if (!isNull _ct && {alive _ct} && {_ct isKindOf "AllVehicles"} && {(isNull _obj) || {!(_obj isKindOf "AllVehicles")}} && {(positionCameraToWorld [0, 0, 0]) distance _ct < _range}) then {
 		_obj = _ct;
 		_pos = AGLToASL (_ct modelToWorld [0, 0, 1]);
 	};
@@ -206,9 +219,15 @@ BPD_CloneHUD_fnc_pingReceive = {
 	_data params ["_sender", "_name", "_groupId", "_kind", "_desc", "_pos"];
 	if !(call BPD_CloneHUD_fnc_hudUp) exitWith {};
 	if ((missionNamespace getVariable ["BPD_CloneHUD_jamTier", 0]) >= 2) exitWith {}; // datalink jammed
+	// "All friendlies in range": own squad always gets it; everyone else by
+	// distance to the sender (default) or to the pinged spot (old behaviour).
 	if ((missionNamespace getVariable ["BPD_CloneHUD_PING_SCOPE", 0]) == 1
 		&& {_sender != player}
-		&& {(getPosASL player) distance _pos > (missionNamespace getVariable ["BPD_CloneHUD_PING_RANGE", 800])}) exitWith {};
+		&& {isNull _sender || {group _sender != group player}}
+		&& {
+			private _ref = if ((missionNamespace getVariable ["BPD_CloneHUD_PING_RANGE_FROM", 0]) == 0 && {!isNull _sender}) then { getPosASL _sender } else { _pos };
+			(getPosASL player) distance _ref > (missionNamespace getVariable ["BPD_CloneHUD_PING_RANGE", 800])
+		}) exitWith {};
 
 	private _style = switch (_kind) do {
 		case "CONTACT":  { ["#ff5a4a", [1, 0.35, 0.29, 0.95], "\A3\ui_f\data\map\markers\military\destroy_CA.paa"] };
@@ -225,6 +244,25 @@ BPD_CloneHUD_fnc_pingReceive = {
 
 	private _dur = missionNamespace getVariable ["BPD_CloneHUD_PING_DURATION", 20];
 	BPD_CloneHUD_intelMarkers set ["ping_" + _name, [_pos, _icon, _rgba, format ["%1 %2", _kind, _desc], diag_tickTime + _dur]];
+
+	// main map marker (per player), one per sender - a new ping replaces it.
+	// Cleared by the map-marker expiry loop below.
+	if (missionNamespace getVariable ["BPD_CloneHUD_PING_MAP", true]) then {
+		private _key = "ping_" + _name;
+		private _old = BPD_CloneHUD_intelMapMarkers getOrDefault [_key, []];
+		if (_old isNotEqualTo []) then { deleteMarkerLocal (_old select 0); };
+		(switch (_kind) do {
+			case "CONTACT":  { ["hd_destroy", "ColorRed"] };
+			case "FRIENDLY": { ["hd_dot", "ColorBlue"] };
+			case "CIVILIAN": { ["hd_dot", "ColorYellow"] };
+			default          { ["hd_flag", "ColorWhite"] };
+		}) params ["_mType", "_mCol"];
+		private _mk = createMarkerLocal ["bpdPing_" + _name, ASLToAGL _pos];
+		_mk setMarkerTypeLocal _mType;
+		_mk setMarkerColorLocal _mCol;
+		_mk setMarkerTextLocal format ["%1 %2 (%3, %4)", _kind, _desc select [0, 32], _name, [daytime, "HH:MM"] call BIS_fnc_timeToString];
+		BPD_CloneHUD_intelMapMarkers set [_key, [_mk, diag_tickTime + (missionNamespace getVariable ["BPD_CloneHUD_PING_MAP_TIME", 90])]];
+	};
 };
 
 // ------------------------------------------------------------
@@ -266,7 +304,8 @@ BPD_CloneHUD_intelDurations = [
 BPD_CloneHUD_intelMapStyle = [
 	["hd_unknown", "ColorBlue"],
 	["hd_warning", "ColorOrange"],
-	["hd_objective", "ColorGreen"]
+	["hd_objective", "ColorGreen"],
+	["hd_destroy", "ColorRed"]
 ];
 
 BPD_CloneHUD_intelReceived = createHashMap;	// id -> [type, text, label, markPos] (what this client got)
@@ -376,7 +415,7 @@ BPD_CloneHUD_fnc_intelResolve = {
 	};
 
 	private _safe = [_text] call BPD_CloneHUD_fnc_intelEscape;
-	private _what = ["INTEL RESOLVED", "OBJECTIVE COMPLETE"] select (_type == 2);
+	private _what = switch (_type) do { case 2: {"OBJECTIVE COMPLETE"}; case 3: {"THREAT NEUTRALISED"}; default {"INTEL RESOLVED"}; };
 	private _line = format ["<t color='#3cb371' font='PuristaBold'>%1</t>  %2%3", _what, _safe, (if (_by isEqualTo "") then {""} else { format ["<t color='#8aa0a8'> - %1</t>", _by] })];
 	[_line] call BPD_CloneHUD_fnc_intelLogAdd;
 	// the 3D marker turns green and reads COMPLETE for a while
@@ -395,7 +434,7 @@ BPD_CloneHUD_fnc_intelResolve = {
 	};
 	// the game's own task-complete card + sound
 	if (missionNamespace getVariable ["BPD_CloneHUD_OBJ_NOTIFY", true]) then {
-		["TaskSucceeded", ["", (["Intel resolved: ", ""] select (_type == 2)) + (_text select [0, 80])]] call BIS_fnc_showNotification;
+		["TaskSucceeded", ["", ((switch (_type) do { case 2: {""}; case 3: {"Threat neutralised: "}; default {"Intel resolved: "}; })) + (_text select [0, 80])]] call BIS_fnc_showNotification;
 	} else {
 		playSound "BPD_CloneHUD_logBell";
 	};
@@ -582,7 +621,7 @@ BPD_CloneHUD_fnc_intelDialog = {
 
 // Opened from the ACE menu: marker defaults to where you're aiming.
 BPD_CloneHUD_fnc_intelDialogPlayer = {
-	private _hits = lineIntersectsSurfaces [AGLToASL (positionCameraToWorld [0,0,0]), AGLToASL (positionCameraToWorld [0,0,3000]), vehicle player, objNull, true, 1, "VIEW", "FIRE"];
+	private _hits = lineIntersectsSurfaces [AGLToASL (positionCameraToWorld [0,0,0]), AGLToASL (positionCameraToWorld [0,0,call BPD_CloneHUD_fnc_markRange]), vehicle player, call BPD_CloneHUD_fnc_markIgnore2, true, 1, "VIEW", "FIRE"];
 	private _pos = if (count _hits > 0) then { (_hits select 0) select 0 } else { [] };
 	[_pos, false] call BPD_CloneHUD_fnc_intelDialog;
 };
@@ -618,16 +657,31 @@ BPD_CloneHUD_fnc_intelDialogPlayer = {
 		private _pool = uiNamespace getVariable ["BPD_CloneHUD_intelMarkerCtrls", []];
 		if (count _pool > 0 && {isNull ((_pool select 0) select 0)}) then { _pool = []; uiNamespace setVariable ["BPD_CloneHUD_intelMarkerCtrls", _pool]; }; // layer was recreated
 		private _used = 0;
-		if (count BPD_CloneHUD_intelMarkers > 0 && {call BPD_CloneHUD_fnc_hudUp}) then {
+		if (call BPD_CloneHUD_fnc_hudUp) then {
 			private _disp = uiNamespace getVariable ["BPD_CloneHUD_INDICATOR_BASE", displayNull];
 			private _now = diag_tickTime;
 			private _dead = [];
+			// [posASL, icon, rgba, label, seconds left]
+			private _items = [];
 			{
 				_y params ["_pos", "_icon", "_rgba", "_label", "_expiry"];
-				if (_now > _expiry) then { _dead pushBack _x; } else {
-					private _scr = worldToScreen (ASLToAGL _pos);
-					if (!isNull _disp && {_scr isNotEqualTo []}) then {
-						private _left = _expiry - _now;
+				if (_now > _expiry) then { _dead pushBack _x; } else { _items pushBack [_pos, _icon, _rgba, _label, _expiry - _now]; };
+			} forEach BPD_CloneHUD_intelMarkers;
+			{ BPD_CloneHUD_intelMarkers deleteAt _x; } forEach _dead;
+			// Custom waypoint (Shift+click on the map). Arma's own marker sits in
+			// the showHUD "cursors" layer, which Smart / Hide crosshair turns off.
+			// 1 = only while that layer is off, 2 = always (on foot), 0 = off.
+			private _wm = missionNamespace getVariable ["BPD_CloneHUD_HUD_WAYPOINT", 1];
+			if (_wm > 0 && {vehicle player == player} && {_wm == 2 || {!(shownHUD param [7, true])}}) then {
+				private _w = customWaypointPosition;
+				if (count _w >= 2 && {!(_w isEqualTo [0, 0, 0])}) then {
+					_items pushBack [AGLToASL [_w select 0, _w select 1, 1.5], "\a3\ui_f\data\igui\cfg\cursors\select_target_ca.paa", [0.95, 0.85, 0.35, 0.95], "WPT", 1e9];
+				};
+			};
+			{
+				_x params ["_pos", "_icon", "_rgba", "_label", "_left"];
+				private _scr = worldToScreen (ASLToAGL _pos);
+				if (!isNull _disp && {_scr isNotEqualTo []}) then {
 						private _col = +_rgba;
 						if (_left < 3) then { _col set [3, (_col select 3) * (_left / 3)]; }; // fade out
 						if (_used >= count _pool) then {
@@ -654,10 +708,8 @@ BPD_CloneHUD_fnc_intelDialogPlayer = {
 						_t ctrlSetPosition [_sx - 0.15 * safezoneW, _sy + _h / 2, 0.3 * safezoneW, 0.03 * safezoneH];
 						_t ctrlCommit 0;
 						_t ctrlShow true;
-					};
 				};
-			} forEach BPD_CloneHUD_intelMarkers;
-			{ BPD_CloneHUD_intelMarkers deleteAt _x; } forEach _dead;
+			} forEach _items;
 		};
 		// hide unused controls from the pool
 		for "_i" from _used to (count _pool - 1) do {

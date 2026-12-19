@@ -410,7 +410,7 @@ class CfgVehicles
 		weapons[] += {"885th_DC17S_F"};
 		magazines[] += {MAG_6("885th_dc17s_cell")};
 		respawnMagazines[] += {MAG_6("885th_dc17s_cell")};
-		linkedItems[] += {"885th_Nightsingers_P1_Pilot_Helm","885th_vest_base"};
-		respawnLinkedItems[] += {"885th_Nightsingers_P1_Pilot_Helm","885th_vest_base"};
+		linkedItems[] += {"885th_Nightsingers_P2_Pilot_Helm","885th_vest_base"};
+		respawnLinkedItems[] += {"885th_Nightsingers_P2_Pilot_Helm","885th_vest_base"};
 	};
 };

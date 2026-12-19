@@ -13,6 +13,12 @@
          it - no network traffic and no fighting the physics owner.
 */
 
+// V-wing swarm missile lock-on HUD (players only, every frame)
+if (hasInterface) then {
+    if (!isNil "BPD_vwing_lockHudEH") then { removeMissionEventHandler ["Draw3D", BPD_vwing_lockHudEH]; };
+    BPD_vwing_lockHudEH = addMissionEventHandler ["Draw3D", { call BPD_fnc_vwingLockHud; }];
+};
+
 if (!isNil "BPD_arc_ownerPFH") then { [BPD_arc_ownerPFH] call CBA_fnc_removePerFrameHandler; };
 if (!isNil "BPD_arc_clientPFH") then { [BPD_arc_clientPFH] call CBA_fnc_removePerFrameHandler; };
 

@@ -38,6 +38,49 @@ BPD_CloneHUD_phudG = 1;
 BPD_CloneHUD_phudPrevV = [0, 0, 0];
 BPD_CloneHUD_phudVeh = objNull;
 BPD_CloneHUD_phudThreats = [];	// [object, time, isMissile]
+
+// ---- Pilot waypoint. In the cockpit the "cursors" HUD layer has to stay on
+// (lock brackets, target boxes), and Arma draws its own custom waypoint
+// marker in that layer - so it kept turning up over the HUD's. While the
+// Pilot HUD is on, Shift+click on the map sets the HUD's OWN waypoint
+// instead (Arma's is left alone); Shift+click on it again clears it, as in
+// vanilla. Shift+click on an old Arma waypoint (with no pilot one set)
+// still lets Arma remove it. Local to you, like Arma's. ----
+BPD_CloneHUD_pilotWpt = [];
+BPD_CloneHUD_fnc_wptPos = {
+	if (BPD_CloneHUD_pilotWpt isNotEqualTo []) exitWith { BPD_CloneHUD_pilotWpt };
+	customWaypointPosition
+};
+BPD_CloneHUD_fnc_wptMapDraw = {
+	params ["_mc"];
+	if (BPD_CloneHUD_pilotWpt isEqualTo []) exitWith {};
+	_mc drawIcon ["\a3\ui_f\data\igui\cfg\cursors\select_target_ca.paa", [0.95, 0.85, 0.35, 1], BPD_CloneHUD_pilotWpt, 26, 26, 0, "PILOT WPT", 2, 0.05, "PuristaMedium", "right"];
+};
+if (hasInterface) then {
+	["BPD_CloneHUD_pilotWptClick", "onMapSingleClick", {
+		params [["_units", []], ["_pos", [0, 0, 0]], ["_alt", false], ["_shift", false]];
+		if (!_shift || {_alt} || {!(missionNamespace getVariable ["BPD_CloneHUD_pilotMode", false])}) exitWith { false };
+		private _mc = (findDisplay 12) displayCtrl 51;
+		if (isNull _mc) exitWith { false };
+		if !(_mc getVariable ["bpdWptDraw", false]) then {
+			_mc setVariable ["bpdWptDraw", true];
+			_mc ctrlAddEventHandler ["Draw", { [_this select 0] call BPD_CloneHUD_fnc_wptMapDraw; }];
+		};
+		// close to a waypoint on screen? (2% of the screen)
+		private _near = {
+			params ["_wp"];
+			if (count _wp < 2 || {_wp isEqualTo [0, 0, 0]}) exitWith { false };
+			((_mc ctrlMapWorldToScreen _wp) distance2D (_mc ctrlMapWorldToScreen _pos)) < 0.02
+		};
+		if (BPD_CloneHUD_pilotWpt isNotEqualTo [] && {[BPD_CloneHUD_pilotWpt] call _near}) exitWith {
+			BPD_CloneHUD_pilotWpt = [];
+			true
+		};
+		if (BPD_CloneHUD_pilotWpt isEqualTo [] && {[customWaypointPosition] call _near}) exitWith { false };
+		BPD_CloneHUD_pilotWpt = [_pos select 0, _pos select 1, 0];
+		true
+	}] call BIS_fnc_addStackedEventHandler;
+};
 BPD_CloneHUD_phudShownAt = -1;	// diag_tickTime of the last frame drawn (the flight readout trims itself while the HUD is up)
 
 BPD_CloneHUD_fnc_phudColor = {
@@ -260,35 +303,39 @@ BPD_CloneHUD_fnc_phudDraw = {
 	};
 	BPD_CloneHUD_phudPrevV = _v;
 
+	// ---- radar scope (pilotRadar.sqf) - drawn first, so in a busy frame
+	// (ladder, datalink, target boxes) the engine never drops its ring ----
+	if (!isNil "BPD_CloneHUD_fnc_radarDraw") then { [_veh] call BPD_CloneHUD_fnc_radarDraw; };
+
 	// ================= CONFORMAL =================
 
 	// ---- horizon + pitch ladder ----
 	if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_LADDER", true]) then {
 		private _f = [sin _hdg, cos _hdg, 0];
 		private _r = [cos _hdg, -(sin _hdg), 0];
-		private _z = [0, 0, 1];
+		private _zu = [0, 0, 1];
 		private _p0 = 5 * round (_pitch / 5);
 		for "_k" from -3 to 3 do {
-			private _p = _p0 + 5 * _k;
-			if (abs _p <= 85) then {
-				private _c = (_f vectorMultiply (cos _p)) vectorAdd (_z vectorMultiply (sin _p));
+			private _pa = _p0 + 5 * _k;
+			if (abs _pa <= 85) then {
+				private _c = (_f vectorMultiply (cos _pa)) vectorAdd (_zu vectorMultiply (sin _pa));
 				if (_c call _seen) then {
-					if (_p == 0) then {
+					if (_pa == 0) then {
 						// horizon: long, open in the middle for the flight path marker
 						{
 							[_c vectorAdd (_r vectorMultiply (_x select 0)), _c vectorAdd (_r vectorMultiply (_x select 1))] call _WL;
 						} forEach [[-0.7, -0.35], [-0.35, -0.06], [0.06, 0.35], [0.35, 0.7]];
 					} else {
-						private _up = (_f vectorMultiply (-(sin _p))) vectorAdd (_z vectorMultiply (cos _p));
-						private _major = (_p mod 10) == 0;
+						private _up = (_f vectorMultiply (-(sin _pa))) vectorAdd (_zu vectorMultiply (cos _pa));
+						private _major = (_pa mod 10) == 0;
 						private _in = 0.045;
 						private _out = [0.1, 0.15] select _major;
-						private _tick = _up vectorMultiply ([0.022, -0.022] select (_p > 0));	// end ticks point at the horizon
+						private _tick = _up vectorMultiply ([0.022, -0.022] select (_pa > 0));	// end ticks point at the horizon
 						{
 							private _s = _x;
 							private _a = _c vectorAdd (_r vectorMultiply (_s * _in));
 							private _b = _c vectorAdd (_r vectorMultiply (_s * _out));
-							if (_p > 0) then {
+							if (_pa > 0) then {
 								[_a, _b] call _WL;
 							} else {
 								// dashed below the horizon
@@ -297,7 +344,7 @@ BPD_CloneHUD_fnc_phudDraw = {
 							};
 							[_b, _b vectorAdd _tick] call _WL;
 							if (_major) then {
-								drawIcon3D ["", _col, (_c vectorAdd (_r vectorMultiply (_s * (_out + 0.04)))) call _W, 0, 0, 0, str (abs _p), 0, _ts * 0.8, _font, "center"];
+								drawIcon3D ["", _col, (_c vectorAdd (_r vectorMultiply (_s * (_out + 0.04)))) call _W, 0, 0, 0, str (abs _pa), 0, _ts * 0.8, _font, "center"];
 							};
 						} forEach [-1, 1];
 					};
@@ -339,7 +386,7 @@ BPD_CloneHUD_fnc_phudDraw = {
 	// ---- waypoint (Shift+click on the map) ----
 	private _wpBrg = -1;
 	if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_WPT", true]) then {
-		private _wpos = customWaypointPosition;
+		private _wpos = call BPD_CloneHUD_fnc_wptPos;
 		if (count _wpos >= 2 && {!(_wpos isEqualTo [0, 0, 0])}) then {
 			private _wAGL = [_wpos select 0, _wpos select 1, 2];
 			private _dist = _veh distance2D _wAGL;
@@ -365,14 +412,21 @@ BPD_CloneHUD_fnc_phudDraw = {
 		drawIcon3D ["\a3\ui_f\data\igui\cfg\cursors\select_target_ca.paa", _red, ASLToAGL getPosASLVisual _o, 1, 1, 45, ["LAUNCH", "MSL"] select _isM, 0, _ts * 0.8, _font, "center", true];
 	} forEach BPD_CloneHUD_phudThreats;
 
+	// ---- squad datalink: what wingmen are engaging (pilotDatalink.sqf) ----
+	if (!isNil "BPD_CloneHUD_fnc_pdlDraw") then { [_veh, _ts, _font, _lw] call BPD_CloneHUD_fnc_pdlDraw; };
+	// ---- other pilots' callsigns over their aircraft (pilotCallsign.sqf) ----
+	if (!isNil "BPD_CloneHUD_fnc_csDraw3D") then { [_veh, _ts, _font] call BPD_CloneHUD_fnc_csDraw3D; };
+	// ---- radar target boxes (pilotRadar.sqf) ----
+	if (!isNil "BPD_CloneHUD_fnc_radarBoxes") then { [_veh] call BPD_CloneHUD_fnc_radarBoxes; };
+
 	// ================= HELMET-FIXED =================
 
 	// ---- heading tape ----
 	private _hy = 0.82;
 	private _pd = 0.013;	// HUD units per degree
-	for "_t" from (5 * ceil ((_hdg - 22) / 5)) to (_hdg + 22) step 5 do {
-		private _x0 = (_t - _hdg) * _pd;
-		private _n = round ((((_t mod 360) + 360) mod 360));
+	for "_tk" from (5 * ceil ((_hdg - 22) / 5)) to (_hdg + 22) step 5 do {
+		private _x0 = (_tk - _hdg) * _pd;
+		private _n = round ((((_tk mod 360) + 360) mod 360));
 		if (_n == 360) then { _n = 0; };
 		private _maj = (_n mod 10) == 0;
 		[[_x0, _hy], [_x0, _hy + ([0.015, 0.03] select _maj)]] call _L;
@@ -522,7 +576,11 @@ BPD_CloneHUD_fnc_phudDraw = {
 		if (_wn != "") then {
 			private _name = getText (configFile >> "CfgWeapons" >> _wn >> "displayName");
 			if (_name == "") then { _name = _wn; };
-			_st pushBack format ["%1 %2", toUpper (_name select [0, 18]), _ws param [4, 0]];
+			private _rnd = _ws param [4, 0];
+			if (!isNil "BPD_CloneHUD_fnc_turretRounds") then { _rnd = [_veh, _turret, _rnd] call BPD_CloneHUD_fnc_turretRounds; };
+			private _rld = if (isNil "BPD_CloneHUD_fnc_reloadInfo" || {!(missionNamespace getVariable ["BPD_CloneHUD_AMMO_RELOAD", true])}) then { "" } else {
+				[[_veh, _turret] call BPD_CloneHUD_fnc_reloadInfo] call BPD_CloneHUD_fnc_reloadText };
+			_st pushBack format ["%1 %2%3", toUpper (_name select [0, 18]), _rnd, ["", "  " + _rld] select (_rld != "")];
 		};
 	};
 	if (_isRotor && {isAutoHoverOn _veh}) then { _st pushBack "AUTO HOVER"; };

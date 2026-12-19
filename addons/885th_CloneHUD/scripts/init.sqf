@@ -46,7 +46,7 @@ isNil {
 		"icon2d", "layout", "ammoStyle", "hudEventhandler", "hudBootUp", "hudInit",
 		"systemMessages", "updateDamageIndicator", "squadMed", "teamList",
 		"radar", "system", "vanillaHud", "ctab", "intel", "comms", "jamming",
-		"mineDetect", "visorCrack", "killCounter", "downed", "emp", "crosshair", "pilotMode", "pilotHUD", "immersive", "callout"
+		"mineDetect", "visorCrack", "killCounter", "downed", "emp", "crosshair", "pilotMode", "pilotHUD", "pilotDatalink", "pilotCallsign", "pilotRadar", "immersive", "callout"
 	];
 };
 
@@ -222,6 +222,11 @@ HUD_SUIT_LABEL = "[UNKNOWN]";
 ["885th BPD Clone HUD","BPD_CloneHUD_killKey", "Show / Hide Kill Counter", {
 	if (isNil "BPD_CloneHUD_fnc_killToggle") exitWith {false};
 	call BPD_CloneHUD_fnc_killToggle
+}, "", [0, [false, false, false]]] call CBA_fnc_addKeybind; // unbound by default
+
+["885th BPD Clone HUD","BPD_CloneHUD_radarRangeKey", "Cycle Pilot Radar Range", {
+	if (isNil "BPD_CloneHUD_fnc_radarCycle") exitWith {false};
+	call BPD_CloneHUD_fnc_radarCycle
 }, "", [0, [false, false, false]]] call CBA_fnc_addKeybind; // unbound by default
 
 // ============================================================

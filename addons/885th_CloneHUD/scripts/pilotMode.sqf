@@ -249,7 +249,7 @@ BPD_CloneHUD_fnc_flightText = {
 		};
 		// custom waypoint (Shift+click on the map): range, bearing, ETA
 		if (missionNamespace getVariable ["BPD_CloneHUD_PILOT_HUD_WPT", true]) then {
-			private _wpos = customWaypointPosition;
+			private _wpos = call (missionNamespace getVariable ["BPD_CloneHUD_fnc_wptPos", { customWaypointPosition }]);
 			if (count _wpos >= 2 && {!(_wpos isEqualTo [0, 0, 0])}) then {
 				private _dist = _veh distance2D _wpos;
 				private _dTxt = if (_dist >= 1000) then { format ["%1 km", (round (_dist / 100)) / 10] } else { format ["%1 m", round _dist] };
@@ -312,7 +312,11 @@ BPD_CloneHUD_fnc_flightText = {
 				private _wn = getText (configFile >> "CfgWeapons" >> _w >> "displayName");
 				if (_wn == "") then { _wn = _w; };
 				_wn = toUpper ((((_wn select [0, 18]) regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]);
-				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2", _wn, _ws param [4, 0]]] call _row);
+				private _rnd = _ws param [4, 0];
+				if (!isNil "BPD_CloneHUD_fnc_turretRounds") then { _rnd = [_veh, _turret, _rnd] call BPD_CloneHUD_fnc_turretRounds; };
+				private _rld = if (isNil "BPD_CloneHUD_fnc_reloadInfo" || {!(missionNamespace getVariable ["BPD_CloneHUD_AMMO_RELOAD", true])}) then { "" } else {
+					[[_veh, _turret] call BPD_CloneHUD_fnc_reloadInfo] call BPD_CloneHUD_fnc_reloadText };
+				_lines pushBack (["WPN", format ["<t size='0.8'>%1</t>  %2%3", _wn, _rnd, ["", format ["  <t color='#ffb347'>%1</t>", _rld]] select (_rld != "")]] call _row);
 			};
 		};
 	};

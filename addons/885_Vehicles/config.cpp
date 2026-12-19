@@ -36,7 +36,8 @@ class Cfgpatches
 			"885th_Main_Turret",
 			"885th_Commander_Turret",
 			"885th_RocketPod",
-			"885th_AA_Launcher"};
+			"885th_AA_Launcher",
+			"885th_VWING_SwarmLauncher"};
 	};
 };
 class ls_impulsor_base;
@@ -216,6 +217,95 @@ class CfgAmmo
 			};
 		};
 	};
+
+	// V-wing swarm missile: fast, short-range dogfight missile on the 3AS Discord
+	// model (blue trail). Streamed in rapid fire to swarm a target. Tuned fast
+	// (little time to react), mainly for use against AI. Each missile is a bit
+	// lighter than a single big AA missile; the stream is what kills, and it
+	// overwhelms flares (each missile ignores them 90% of the time).
+	class 885th_VWING_Swarm_Missile : 3AS_Discord_Missile
+	{
+		warheadName = "HE";
+		// Proximity fuse: most missiles burst next to the target, not on it, so
+		// the blast (indirectHit) does the real work. Was 170 / 75 / 6 m / 10 m
+		// fuse - a burst 10 m out did little, and a kill took too many missiles.
+		// Now about 1-2 twin launches for a fighter.
+		hit = 350;
+		indirectHit = 220;
+		indirectHitRange = 8;
+		proximityExplosionDistance = 6;
+		cmImmunity = 0.9;
+		lockSeekRadius = 0;
+		timeToLive = 8;
+		maneuvrability = 70;
+		lockType = 0;
+		airLock = 2;
+		irLock = 1;
+		laserLock = 0;
+		nvLock = 0;
+		weaponLockSystem = "2 + 16";
+		initTime = 0;
+		maxSpeed = 1400;
+		thrust = 500;
+		thrustTime = 3;
+		trackOversteer = 1;
+		trackLead = 0.9;
+		missileLockCone = 32;
+		missileKeepLockedCone = 120;
+		missileLockMinDistance = 50;
+		missileLockMaxDistance = 4000;
+		missileLockMaxSpeed = 2000;
+		aiAmmoUsageFlags = "256";
+		class Components
+		{
+			class SensorsManagerComponent
+			{
+				class Components
+				{
+					// Arma files a target seen against terrain (below your
+					// horizon: look-down, low flyers, hovering gunships) as a
+					// GroundTarget, against the sky as an AirTarget. GroundTarget
+					// was 0 m, so anything under the nose never locked. Both
+					// ranges now 50 m - 4 km; airLock = 2 still means aircraft only.
+					// Speed thresholds 0/1: slow or hovering helicopters aren't lost
+					// in ground clutter.
+					class IRSensorComponent
+					{
+						componentType = "IRSensorComponent";
+						class AirTarget
+						{
+							minRange = 50;
+							maxRange = 4000;
+							objectDistanceLimitCoef = -1;
+							viewDistanceLimitCoef = -1;
+						};
+						class GroundTarget
+						{
+							minRange = 50;
+							maxRange = 4000;
+							objectDistanceLimitCoef = -1;
+							viewDistanceLimitCoef = -1;
+						};
+						angleRangeHorizontal = 90;
+						angleRangeVertical = 90;
+						groundNoiseDistanceCoef = 0.05;
+						maxGroundNoiseDistance = 10;
+						minSpeedThreshold = 0;
+						maxSpeedThreshold = 1;
+						minTrackableSpeed = -1e+010;
+						maxTrackableSpeed = 2000;
+						minTrackableATL = 2;
+						maxTrackableATL = 1e+010;
+						typeRecognitionDistance = 4000;
+						allowsMarking = 1;
+						animDirection = "";
+						aimDown = 0;
+						color[] = {0, 1, 1, 1};
+					};
+				};
+			};
+		};
+	};
 };
 
 class CfgMagazines
@@ -320,6 +410,19 @@ class CfgMagazines
 		pylonWeapon = "885th_AA_Launcher";
 		mass = 125;
 	};
+
+	// V-wing swarm missiles: 20 per magazine, streamed while the trigger is held
+	class 885th_VWING_20Rnd_Swarm_Missile : 3AS_1Rnd_Discord_Missile
+	{
+		scope = 2;
+		displayName = "[885th] Swarm Missiles x20";
+		displayNameShort = "SWARM";
+		descriptionShort = "20 IR air-to-air missiles, 4 km, rapid fire, twin launch (left + right wing, 10 launches)";
+		displayNameMFDFormat = "SWARM";
+		ammo = "885th_VWING_Swarm_Missile";
+		count = 20;
+		initSpeed = 0;
+	};
 };
 
 class CfgWeapons
@@ -411,6 +514,41 @@ class CfgWeapons
 		midRangeProbab = 0.95;
 		maxRange = 2000;
 		maxRangeProbab = 0.85;
+	};
+
+	// ---- V-wing swarm launcher: fast lock, hold the trigger to stream missiles ----
+	// Every shot is a twin launch: one missile from each wing at the same
+	// instant (BPD_fnc_vwingSwarmTwin, Fired XEH; each launch takes 2 rounds,
+	// so 20 = 10 launches). 0.4 s lock,
+	// ~7 launches a second (0.15 s), 4 km, 5 s to load the next magazine. A full
+	// stream outnumbers the target's flares: each missile rolls its own
+	// countermeasure check, so some get through even when it pops flares.
+	class 885th_VWING_SwarmLauncher : 3AS_Discord_Missile_Weapon
+	{
+		displayName = "[885th] Swarm Missiles";
+		magazines[] = {"885th_VWING_20Rnd_Swarm_Missile"};
+		weaponLockDelay = 0.4;
+		weaponLockSystem = 2;
+		lockAcquire = 1;
+		// After a fight the engine keeps your last target selected and keeps
+		// trying to lock it, even off the nose or out of the cone, so the
+		// "locking" beep looped with nothing being locked. The lock HUD's
+		// closing arrows show locking now; only the LOCKED tone (inherited)
+		// still plays, and only on a real lock.
+		lockingTargetSound[] = {"", 0, 1};
+		cmImmunity = 0.9;
+		autoFire = 1;
+		burst = 1;
+		reloadTime = 0.15;
+		magazineReloadTime = 5;
+		aiRateOfFire = 1;
+		aiRateOfFireDistance = 2000;
+		minRange = 100;
+		minRangeProbab = 0.6;
+		midRange = 1500;
+		midRangeProbab = 0.9;
+		maxRange = 4000;
+		maxRangeProbab = 0.7;
 	};
 
 	class 885th_HRB_127 : HMG_127 {
@@ -1975,11 +2113,33 @@ class CfgVehicles
 		scopeCurator = 2;
 		// Lore: Kuat Systems Engineering Alpha-3 Nimbus-class V-wing. Short-range,
 		// carrier-launched Republic interceptor: fastest and lightest Republic fighter,
-		// twin laser cannons only (no missiles, no ground attack), Q7 astromech.
-		// Flight model stays the 3AS one (maxSpeed 1100 vs ARC-170 738).
+		// twin laser cannons + short-range swarm missiles for dogfighting (no ground
+		// attack), Q7 astromech. Flight model stays the 3AS one (maxSpeed 1100 vs ARC-170 738).
 		displayname = "[885th] Alpha-3 Nimbus V-Wing";
+		// The inherited Buzzard ejection seat (bis_fnc_planeEjection) needs seat-rail
+		// animations and memory points the 3AS model doesn't have: the pilot got stuck
+		// in a seat glued inside the jet. Disable it; BPD_fnc_vwingEject does the eject.
+		class EjectionSystem
+		{
+			EjectionSeatEnabled = 0;
+		};
 		class UserActions : UserActions
 		{
+			// Same class name as the vanilla Buzzard action, so this replaces it
+			// (keeps the default Eject key binding).
+			class Plane_Fighter_03_Eject
+			{
+				priority = 0.05;
+				shortcut = "Eject";
+				displayName = "$STR_A3_action_eject";
+				condition = "player in this && {speed this > 1}";
+				statement = "[this, player] call BPD_fnc_vwingEject";
+				position = "pilotcontrol";
+				radius = 10;
+				onlyForPlayer = 1;
+				showWindow = 0;
+				hideOnUse = 1;
+			};
 			// Emergency repair (scripts\arc170, shared with the ARC-170): patches hull +
 			// components up to the CBA cap. 1 charge, reloaded by refueling while landed.
 			// Shown as the Q7 astromech's damage control. Bindable as "Use Action 14".
@@ -2002,8 +2162,8 @@ class CfgVehicles
 		editorSubcategory = "Sub885thLWFighters";
 		camouflage = 6.0;
 		ejectSpeed[] = { 0, 60, 0 };
-		// Guns only: the twin laser cannons (3 x 700) + 2 flare mags. No missiles / AGM.
-		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
+		// Twin laser cannons (3 x 700) + swarm missiles (6 x 20, air only) + 2 flare mags. No AGM / bombs.
+		magazines[] ={"3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","3AS_Vwing_700Rnd_Medium_shells","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","885th_VWING_20Rnd_Swarm_Missile","120Rnd_CMFlare_Chaff_Magazine","120Rnd_CMFlare_Chaff_Magazine"};
 		// Short-range, carrier-dependent: less fuel than the 3AS default (2000).
 		// Refuelling while landed also reloads the Q7 damage-control charge.
 		fuelCapacity = 1200;
@@ -2022,10 +2182,12 @@ class CfgVehicles
 					class IRSensorComponent: SensorTemplateIR
 					{
 						class AirTarget { minRange=8000; maxRange=8000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
-						class GroundTarget { minRange=3000; maxRange=3000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
+						// look-down (aircraft seen against terrain): out to the 4 km
+						// swarm range, not capped by the player's object view distance
+						class GroundTarget { minRange=4000; maxRange=4000; objectDistanceLimitCoef=-1; viewDistanceLimitCoef=1; };
 						angleRangeHorizontal=360;
 						angleRangeVertical=360;
-						maxTrackableSpeed=600;
+						maxTrackableSpeed=2000;
 						typeRecognitionDistance=2000;
 						maxFogSeeThrough=0.995;
 					};
@@ -2035,7 +2197,7 @@ class CfgVehicles
 						class GroundTarget { minRange=4000; maxRange=4000; objectDistanceLimitCoef=1; viewDistanceLimitCoef=1; };
 						angleRangeHorizontal=360;
 						angleRangeVertical=360;
-						maxTrackableSpeed=400;
+						maxTrackableSpeed=2000;
 						typeRecognitionDistance=2000;
 					};
 					class PassiveRadarSensorComponent: SensorTemplatePassiveRadar
@@ -2076,7 +2238,7 @@ class CfgVehicles
 		armorAvionics = 1.0;
 		crew = "885th_Pilot";
 		cost = 1000;
-		weapons[] = {"3AS_Vwing_Medium_Cannon", "CMFlareLauncher"};
+		weapons[] = {"3AS_Vwing_Medium_Cannon", "885th_VWING_SwarmLauncher", "CMFlareLauncher"};
 		textureList[] = {
 			"885th_LC",
 			1,
@@ -4316,6 +4478,29 @@ class Extended_Init_EventHandlers
 		class 885th_VWING_Repair
 		{
 			init = "[_this select 0] call BPD_fnc_vwingInit";
+		};
+	};
+};
+// AI pilots: the vanilla hit handler's AI eject goes through the disabled
+// Buzzard seat, so eject them here instead once the jet is badly damaged.
+class Extended_Hit_EventHandlers
+{
+	class 885th_VWING
+	{
+		class 885th_VWING_AIEject
+		{
+			hit = "params ['_v']; private _d = driver _v; if (local _v && {alive _v} && {damage _v >= 0.75} && {alive _d} && {!isPlayer _d} && {speed _v > 1} && {!(_v getVariable ['BPD_vwing_aiEjected', false])}) then { _v setVariable ['BPD_vwing_aiEjected', true]; [_v, _d] call BPD_fnc_vwingEject; };";
+		};
+	};
+};
+// V-wing swarm missiles: every shot is a twin launch, left + right wing at once
+class Extended_Fired_EventHandlers
+{
+	class 885th_VWING
+	{
+		class 885th_VWING_SwarmTwin
+		{
+			fired = "_this call BPD_fnc_vwingSwarmTwin;";
 		};
 	};
 };

@@ -355,4 +355,6 @@ class CfgSounds
 	// Pilot HUD warning tones (pilotHUD.sqf): high = PULL UP / MISSILE, low = the rest
 	class BPD_CloneHUD_pilotWarnHigh { sound[] = { "\885th_CloneHUD\sounds\pilot_warn_high.wav", 0.35, 1 }; titles[] = {}; };
 	class BPD_CloneHUD_pilotWarnLow  { sound[] = { "\885th_CloneHUD\sounds\pilot_warn_low.wav", 0.2, 1 }; titles[] = {}; };
+	// Pilot radar sweep ping, once per turn of the beam (pilotRadar.sqf). Synthesized.
+	class BPD_CloneHUD_radarPing     { sound[] = { "\885th_CloneHUD\sounds\radar_ping.wav", 0.12, 1 }; titles[] = {}; };
 };
